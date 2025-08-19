@@ -3,26 +3,44 @@ Group_10
 
 COSC345-Software enginnering group 10 project repository
 
+## Install / run
+
 ### Setup:
 
-1. (optional) Setup Python Virtual Environment for project
-```
+1. (optional) Setup Python Virtual Environment for project for managing dependencies:
+```bash
 conda create --name cosc345_proj python=3.13
 conda activate cosc345_proj
 ```
-2. Install dependencies
-```
-pip install "fastapi[standard]"
-pip install ultralytics # provides yolo
+2. Install dependencies:
+```bash
+pip install "fastapi[standard]" # for web server
+pip install ultralytics # provides yolo AI
+pip install jinja2 # templating engine to make webpages dynamic
 ```
 
 ### How to run:
 Start the server:
-```
+```bash
 fastapi dev main.py
 ```
 
-Send a file to the API (use a separate terminal window or program):
+The home page should be available at [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+
+To test the AI image detector, send a post request with image file to [http://127.0.0.1:8000/upload-image](http://127.0.0.1:8000/upload-image). You can do that with this command (the AI should detect a "humerus fracture" with the test image I've provided):
 ```
 curl -X POST "http://127.0.0.1:8000/upload-image/"   -H "accept: application/json"   -H "Content-Type: multipart/form-data"   -F "file=@uploads/test_img.png"
+```
+
+## Project Structure
+```text
+Xray_AI_Project/
+│
+├── controllers/ # API and page routing
+├── models/ # database models and AI models
+├── views/ # HTML templates (extend 'base.html')
+├── static/ # Static assets (CSS, JS, images)
+├── uploads/ # Uploaded images dir - we might want to change this?
+├── main.py # Main application entrypoint
+└── README.md # Project documentation
 ```
