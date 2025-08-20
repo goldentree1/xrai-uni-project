@@ -40,7 +40,7 @@
 #         raise HTTPException(status_code=500, detail=f"Inference failed: {e}")
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from controllers import homepage_controller, xrai_controller, loginpage_controller
+from controllers import homepage_controller, xrai_controller, loginpage_controller, signup_page_controller
 
 app = FastAPI()
 
@@ -51,4 +51,4 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(homepage_controller.router)
 app.include_router(xrai_controller.router)
 app.include_router(loginpage_controller.router)
-
+app.include_router(signup_page_controller.router)
