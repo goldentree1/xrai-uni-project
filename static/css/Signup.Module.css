@@ -1,0 +1,101 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh; /* full screen height */
+    display: flex;
+    justify-content: center; /* horizontal center */
+    align-items: center;     /* vertical center */
+    background-color: #f7f7f7;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 700px;
+    padding: 30px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.form-container input,
+.form-container button {
+    width: 100%;            /* make both inputs & button same width */
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* include padding in width */
+}
+
+.form-container button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.form-container button:hover {
+    background-color: #45a049;
+}
+
+/* Style select like inputs */
+.form-container select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+    background-color: white;
+    -webkit-appearance: none; /* removes default arrow in Safari */
+    -moz-appearance: none;    /* removes default arrow in Firefox */
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Optional: add custom arrow */
+.form-container select::-ms-expand {
+    display: none; /* hide arrow in IE */
+}
+
+/* Style options (text inside dropdown) */
+.form-container select option {
+    padding: 10px;
+    font-size: 16px;
+}
+
+
+/* Flex container for multiple selects/inputs in a row */
+.form-row {
+    display: flex;
+    gap: 10px; /* space between fields */
+}
+
+/* Make both selects share space equally */
+.form-row select {
+    flex: 1;
+    width: auto; /* let flex control width */
+}
