@@ -1,0 +1,52 @@
+.homepage-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .homepage-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827; /* gray-900 */
+    margin-bottom: 2rem;
+  }
+  
+  .homepage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: 100%;
+    max-width: 64rem; /* ~1024px */
+  }
+  
+  @media (min-width: 768px) {
+    .homepage-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  .homepage-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: box-shadow 0.2s ease;
+    text-align: left;
+  }
+  
+  .homepage-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  .homepage-card h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  .homepage-card p {
+    color: #4b5563; /* gray-600 */
+  }
+  
