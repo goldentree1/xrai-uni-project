@@ -17,6 +17,9 @@ conda activate cosc345_proj
 pip install "fastapi[standard]" # for web server
 pip install ultralytics # provides yolo AI
 pip install jinja2 # templating engine to make webpages dynamic
+pip install sqlalchemy # for sql in python  
+pip install psycopg2 # for interacting with postgresSQL with python
+pip install python-dotenv # for enviroment file
 ```
 
 ### How to run:
