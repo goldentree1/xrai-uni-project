@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from controllers import homepage_controller, xrai_controller, loginpage_controller, signup_page_controller, user_controller
+from controllers import homepage_controller, xrai_controller, loginpage_controller, signup_page_controller
 
 
-from controllers.user_routes import router as user_router
+from routes.user_routes import router as user_router
 
 app = FastAPI()
 

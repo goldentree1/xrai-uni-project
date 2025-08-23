@@ -8,8 +8,8 @@ class UserCreate(BaseModel):
     last_name: Optional[str]
     date_of_birth: date
     address: Optional[str]
-    doctor: bool
-    patient: bool
+    doctor: Optional[bool] = False
+    patient: Optional[bool] = False
     email: str
     gender: str
 

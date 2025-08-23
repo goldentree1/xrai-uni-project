@@ -10,33 +10,33 @@
 <body>
     <div class="form-container">
         <h2>Sign Up</h2>
-        <form method="post" action="/SignUp">
+        <form action="/users/signup" method="post" id="signup-form">
             <label for="email">Email:</label>
-            <input type="text" name="email" placeholder="Email" required>
+            <input type="text" id="email" placeholder="Email" required>
 
-            <label for="password">Password:</label>
-            <input type="password" name="password" placeholder="Password" required>
+            <!-- <label for="password">Password:</label>
+            <input type="password" name="password" placeholder="Password" required> -->
 
             <label for="first_name">First Name:</label>
-            <input type="text" name="first_name" placeholder="First Name" required>
+            <input type="text" id="first_name" placeholder="First Name" required>
 
             <label for="last_name">Last Name:</label>
-            <input type="text" name="last_name" placeholder="Last Name" required>
+            <input type="text" id="last_name" placeholder="Last Name" required>
 
             <label for="date_of_birth">Date of birth:</label>
-            <input type="date" name="date_of_birth" required>
+            <input type="date" id="date_of_birth" required>
 
             <label for="address">Address:</label>
-            <input type="text" name="address" required>
+            <input type="text" id="address" required>
 
             <div class="form-row">
-                <select name="role" required>
+                <select id="role" required>
                     <option value="">Select Role</option>
                     <option value="doctor">Doctor</option>
                     <option value="patient">Patient</option>
                 </select>
 
-                <select name="gender">
+                <select id="gender" required>
                     <option value="">Select Gender</option>
                     <option value="M">Male</option>
                     <option value="F">Female</option>
@@ -46,6 +46,45 @@
 
             <button type="submit">Sign Up</button>
         </form>
+
+        <script>
+            document.getElementById("signup-form").addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const data = {
+                    email: document.getElementById("email").value,
+                    first_name: document.getElementById("first_name").value,
+                    last_name: document.getElementById("last_name").value,
+                    date_of_birth: document.getElementById("date_of_birth").value,
+                    address: document.getElementById("address").value,
+                    role: document.getElementById("role").value,
+                    gender: document.getElementById("gender").value,
+                };
+
+                const response = await fetch("/users/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data),
+                });
+
+                if (response.ok) {
+                    alert("Signup success!");
+                } else {
+                    const error = await response.json();
+
+                    // If detail is an array of objects (validation errors)
+                    let message = "";
+                    if (Array.isArray(error.detail)) {
+                        message = error.detail.map(e => e.msg).join(", ");
+                    } else {
+                        message = error.detail;
+                    }
+
+                    alert("Error: " + message);
+                }
+            });
+        </script>
+
         <p>Already have an account? <a href="/login">Login</a></p>
     </div>
 </body>
