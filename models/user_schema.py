@@ -3,7 +3,7 @@ from datetime import date
 from typing import Optional
 
 class UserCreate(BaseModel):
-    user_id:int
+    # user_id:int
     first_name: str
     last_name: Optional[str]
     date_of_birth: date
@@ -14,7 +14,7 @@ class UserCreate(BaseModel):
     gender: str
 
 class UserResponse(BaseModel):
-    user_id: int
+    # user_id: int
     first_name: str
     last_name: Optional[str]
     date_of_birth: date
