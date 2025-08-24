@@ -2,13 +2,14 @@ from fastapi import APIRouter, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
 from models.user_model import User, Doctor
 from models.user_auth_model import UserAuth
-from models.user_schema import UserCreate, UserResponse
+from models.user_schema import UserCreate, UserResponse, UserLogin, LoginResponse
 from database.db import get_db
 from controllers.user_controller import create_user
 import bcrypt
 
 router = APIRouter(prefix="/users", tags=["users"])
 
+# User sign up 
 @router.post("/signup", response_model=UserResponse)
 async def signup(request: Request, db: Session = Depends(get_db)):
     data = await request.json()
@@ -80,3 +81,48 @@ async def signup(request: Request, db: Session = Depends(get_db)):
     db.refresh(db_auth)
 
     return db_user
+
+# User login
+@router.post("/login", response_model=LoginResponse)
+def login(credentials: UserLogin, request: Request, db: Session = Depends(get_db)):
+    # Look up auth record
+    db_auth = db.query(UserAuth).filter(UserAuth.username == credentials.username).first()
+    if not db_auth:
+        raise HTTPException(status_code=400, detail="Invalid username or password")
+
+    # Verify password
+    if not bcrypt.checkpw(credentials.password.encode("utf-8"), db_auth.password_hash.encode("utf-8")):
+        raise HTTPException(status_code=400, detail="Invalid username or password")
+
+    # Fetch user profile
+    user = db.query(User).filter(User.user_id == db_auth.user_id).first()
+    role = "doctor" if user.doctor else "patient" if user.patient else "unknown"
+
+    # ✅ Save in session
+    request.session["user"] = {
+        "user_id": user.user_id,
+        "username": db_auth.username,
+        "email": user.email,
+        "role": role
+    }
+
+    return LoginResponse(
+        user_id=user.user_id,
+        username=db_auth.username,
+        email=user.email,
+        role=role
+    )
+
+# logs out user
+@router.post("/logout")
+def logout(request: Request):
+    request.session.clear()
+    return {"message": "Logged out successfully"}
+
+# gets session 
+@router.get("/me")
+def get_me(request: Request):
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not logged in")
+    return user

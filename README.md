@@ -21,6 +21,7 @@ pip install sqlalchemy # for sql in python
 pip install psycopg2 # for interacting with postgresSQL with python
 pip install python-dotenv # for enviroment file
 pip install bcrypt # for encrypting passwords
+pip install itsdangerous # for storing user in session
 ```
 
 ### How to run:

@@ -23,7 +23,17 @@ class UserSignup(BaseModel):
     doctor: Optional[bool] = False
     patient: Optional[bool] = False
     username: str
-    password: str 
+    password: str
+
+class UserLogin(BaseModel):
+    username: str
+    password: str
+
+class LoginResponse(BaseModel):
+    user_id: int
+    username: str
+    email: str
+    role: str  
 
 class UserResponse(BaseModel):
     # user_id: int
