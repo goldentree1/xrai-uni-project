@@ -13,6 +13,18 @@ class UserCreate(BaseModel):
     email: str
     gender: str
 
+class UserSignup(BaseModel):
+    first_name: str
+    last_name: Optional[str] = None
+    date_of_birth: date
+    address: Optional[str] = None
+    email: str
+    gender: str
+    doctor: Optional[bool] = False
+    patient: Optional[bool] = False
+    username: str
+    password: str 
+
 class UserResponse(BaseModel):
     # user_id: int
     first_name: str
