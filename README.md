@@ -20,6 +20,7 @@ pip install jinja2 # templating engine to make webpages dynamic
 pip install sqlalchemy # for sql in python  
 pip install psycopg2 # for interacting with postgresSQL with python
 pip install python-dotenv # for enviroment file
+pip install bcrypt # for encrypting passwords
 ```
 
 ### How to run:
