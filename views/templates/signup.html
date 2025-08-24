@@ -47,14 +47,17 @@
                 </select>
             </div>
 
-            <!-- Healthcare provider dropdown (hidden by default) -->
+            <!-- Specialization (visible only for Doctor) -->
+            <div class="form-row" id="specialization-container" style="display:none;">
+                <label for="specialization">Specialization:</label>
+                <input type="text" id="specialization" placeholder="Specialization">
+            </div>
+
+            <!-- Healthcare provider dropdown (will populate dynamically) -->
             <div class="form-row" id="healthcare-container" style="display:none;">
                 <label for="healthcare_provider">Healthcare Provider:</label>
                 <select id="healthcare_provider">
                     <option value="">Select Provider</option>
-                    <!-- Add options dynamically or hardcode for now -->
-                    <option value="1">Provider A</option>
-                    <option value="2">Provider B</option>
                 </select>
             </div>
 
@@ -64,11 +67,33 @@
         <script>
             const roleSelect = document.getElementById("role");
             const healthcareContainer = document.getElementById("healthcare-container");
+            const specializationContainer = document.getElementById("specialization-container");
+            const healthcareSelect = document.getElementById("healthcare_provider");
 
-            // Show healthcare provider dropdown only if Doctor or Patient is selected
-            roleSelect.addEventListener("change", () => {
-                if (roleSelect.value === "doctor" || roleSelect.value === "patient") {
+            roleSelect.addEventListener("change", async () => {
+                const role = roleSelect.value;
+
+                // Show specialization only for Doctor
+                specializationContainer.style.display = role === "doctor" ? "block" : "none";
+
+                // Show healthcare provider for Doctor or Patient
+                if (role === "doctor" || role === "patient") {
                     healthcareContainer.style.display = "block";
+
+                    // Fetch providers from backend API
+                    const res = await fetch("/providers"); // You need a backend endpoint that returns providers
+                    if (res.ok) {
+                        const providers = await res.json();
+                        // Clear current options
+                        healthcareSelect.innerHTML = '<option value="">Select Provider</option>';
+                        // Populate dropdown
+                        providers.forEach(p => {
+                            const opt = document.createElement("option");
+                            opt.value = p.healthcare_id;
+                            opt.textContent = p.healthcare_name;
+                            healthcareSelect.appendChild(opt);
+                        });
+                    }
                 } else {
                     healthcareContainer.style.display = "none";
                 }
@@ -89,16 +114,14 @@
                     gender: document.getElementById("gender").value,
                 };
 
-                // Include healthcare_provider if role is doctor
-                if (data.role === "doctor" || data.role === "patient") {
-                    const provider = document.getElementById("healthcare_provider").value;
-                    if (!provider) {
-                        alert("Please select a healthcare provider");
-                        return;
-                    }
-                    data.healthcare_provider_id = parseInt(provider);
+                if (data.role === "doctor") {
+                    data.specialization = document.getElementById("specialization").value;
+                    data.healthcare_provider_id = parseInt(healthcareSelect.value); // doctor field
                 }
 
+                if (data.role === "patient") {
+                    data.patient_healthcare_provider_id = parseInt(healthcareSelect.value); // patient field
+                }
 
                 const response = await fetch("/users/signup", {
                     method: "POST",

@@ -6,7 +6,7 @@ from sqlalchemy import func
 import bcrypt
 from models.user_auth_model import UserAuth
 
-def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = None, patient_healthcare_provider_id: int = None) -> User:
+def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = None, patient_healthcare_provider_id: int = None, specialization: str = "") -> User:
 
     max_id = db.query(func.max(User.user_id)).scalar() or 0
     new_id = max_id + 1
@@ -32,7 +32,7 @@ def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = Non
         new_doctor = Doctor(
             user_id=db_user.user_id,
             heathcare_provider=healthcare_provider_id,
-            role="Doctor"
+            role=specialization
         )
         db.add(new_doctor)
         db.commit()

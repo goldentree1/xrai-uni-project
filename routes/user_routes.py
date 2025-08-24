@@ -43,7 +43,9 @@ async def signup(request: Request, db: Session = Depends(get_db)):
     db_user = create_user(
         db,
         UserCreate(**data),  # create the Pydantic model
-        healthcare_provider_id=data.get("healthcare_provider_id")  # optional int
+        healthcare_provider_id=data.get("healthcare_provider_id"),  # optional int
+        patient_healthcare_provider_id=data.get("patient_healthcare_provider_id"),
+        specialization=data.get("specialization", "")
     )
 
 
