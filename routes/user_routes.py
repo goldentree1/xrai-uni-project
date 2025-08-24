@@ -63,15 +63,18 @@ async def signup(request: Request, db: Session = Depends(get_db)):
 
 
     # Create user_auth entry
-    # salt = bcrypt.gensalt()
-    # password_hash = bcrypt.hashpw(password.encode("utf-8"), salt)
-    # db_auth = UserAuth(
-    #     user_id=db_user.user_id,
-    #     username=username,
-    #     password_hash=password_hash.decode("utf-8"),
-    # )
-    # db.add(db_auth)
-    # db.commit()
-    # db.refresh(db_auth)
+    salt = bcrypt.gensalt()
+    password_hash = bcrypt.hashpw(password.encode("utf-8"), salt)
+    db_auth = UserAuth(
+        user_id=db_user.user_id,
+        username=username,
+        password_hash=password_hash.decode("utf-8"),
+        email = db_user.email, 
+        password_salt = salt.decode("utf-8")
+
+    )
+    db.add(db_auth)
+    db.commit()
+    db.refresh(db_auth)
 
     return db_user
