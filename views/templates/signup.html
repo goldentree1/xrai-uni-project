@@ -65,9 +65,9 @@
             const roleSelect = document.getElementById("role");
             const healthcareContainer = document.getElementById("healthcare-container");
 
-            // Show healthcare provider dropdown only if Doctor is selected
+            // Show healthcare provider dropdown only if Doctor or Patient is selected
             roleSelect.addEventListener("change", () => {
-                if (roleSelect.value === "doctor") {
+                if (roleSelect.value === "doctor" || roleSelect.value === "patient") {
                     healthcareContainer.style.display = "block";
                 } else {
                     healthcareContainer.style.display = "none";
@@ -90,7 +90,7 @@
                 };
 
                 // Include healthcare_provider if role is doctor
-                if (data.role === "doctor") {
+                if (data.role === "doctor" || data.role === "patient") {
                     const provider = document.getElementById("healthcare_provider").value;
                     if (!provider) {
                         alert("Please select a healthcare provider");
@@ -98,6 +98,7 @@
                     }
                     data.healthcare_provider_id = parseInt(provider);
                 }
+
 
                 const response = await fetch("/users/signup", {
                     method: "POST",

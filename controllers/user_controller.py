@@ -1,12 +1,12 @@
 from sqlalchemy.orm import Session
-from models.user_model import User, Doctor
+from models.user_model import User, Doctor, Patient
 from models.user_schema import UserCreate, UserSignup
 from sqlalchemy import func
 
 import bcrypt
 from models.user_auth_model import UserAuth
 
-def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = None) -> User:
+def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = None, patient_healthcare_provider_id: int = None) -> User:
 
     max_id = db.query(func.max(User.user_id)).scalar() or 0
     new_id = max_id + 1
@@ -35,6 +35,15 @@ def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = Non
             role="Doctor"
         )
         db.add(new_doctor)
+        db.commit()
+
+    if user.patient:
+        new_patient = Patient(
+            user_id=db_user.user_id,
+            patientnotes=None,  # could extend schema to accept notes
+            healthcare_provider=patient_healthcare_provider_id
+        )
+        db.add(new_patient)
         db.commit()
 
     return db_user
