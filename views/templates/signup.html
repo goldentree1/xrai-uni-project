@@ -131,6 +131,7 @@
 
                 if (response.ok) {
                     alert("Signup success!");
+                    window.location.href = "/"; 
                 } else {
                     const error = await response.json();
                     let message = "";

@@ -4,6 +4,51 @@
     </div>
   
     <div class="flex items-center gap-6">
+
+       {% if request.session.get("user") %}
+            <button 
+                id="logout-btn"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+                Logout
+            </button>
+        {% else %}
+            <a href="/login" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+                Login
+            </a>
+        {% endif %}
+
     </div>
   </nav>
   
+
+  
+<!-- for logging out the user  -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+      const logoutBtn = document.getElementById("logout-btn");
+      if (!logoutBtn) return;
+
+      logoutBtn.addEventListener("click", async () => {
+          // Optional confirmation
+          const confirmLogout = confirm("Are you sure you want to log out?");
+          if (!confirmLogout) return;
+
+          try {
+              const res = await fetch("/users/logout", {
+                  method: "POST",
+                  credentials: "include"
+              });
+
+              if (res.ok) {
+                  alert("Logged out successfully!");
+                  window.location.href = "/"; // redirect after logout
+              } else {
+                  alert("Error logging out");
+              }
+          } catch (err) {
+              console.error(err);
+              alert("Error logging out");
+          }
+      });
+  });
+</script>
