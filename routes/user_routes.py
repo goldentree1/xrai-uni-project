@@ -1,15 +1,16 @@
 from fastapi import APIRouter, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
-from models.user_model import User
+from models.user_model import User, Doctor
+from models.user_auth_model import UserAuth
 from models.user_schema import UserCreate, UserResponse
 from database.db import get_db
 from controllers.user_controller import create_user
+import bcrypt
 
 router = APIRouter(prefix="/users", tags=["users"])
 
 @router.post("/signup", response_model=UserResponse)
 async def signup(request: Request, db: Session = Depends(get_db)):
-    # Get raw JSON data
     data = await request.json()
 
     # Convert role to booleans
@@ -19,15 +20,58 @@ async def signup(request: Request, db: Session = Depends(get_db)):
     data["doctor"] = role == "doctor"
     data["patient"] = role == "patient"
 
-    # Remove role before creating UserCreate
-    data.pop("role", None)
-
-    # Create Pydantic object
-    user = UserCreate(**data)
+    # Extract auth fields
+    username = data.get("username")
+    password = data.get("password")
+    if not username or not password:
+        raise HTTPException(status_code=400, detail="Username and password are required")
 
     # Check email uniqueness
-    existing_user = db.query(User).filter(User.email == user.email).first()
-    if existing_user:
+    if db.query(User).filter(User.email == data["email"]).first():
         raise HTTPException(status_code=400, detail="Email already registered")
 
-    return create_user(db, user)
+    # Check username uniqueness
+    if db.query(UserAuth).filter(UserAuth.username == username).first():
+        raise HTTPException(status_code=400, detail="Username already taken")
+
+    # Remove fields not in UserCreate
+    data.pop("role", None)
+    data.pop("username", None)
+    data.pop("password", None)
+
+    # Create user profile
+    db_user = create_user(
+        db,
+        UserCreate(**data),  # create the Pydantic model
+        healthcare_provider_id=data.get("healthcare_provider_id")  # optional int
+    )
+
+
+    # if role == "doctor":
+    #     healthcare_provider_id = data.get("healthcare_provider_id")
+    #     if not healthcare_provider_id:
+    #         raise HTTPException(status_code=400, detail="Healthcare provider required for doctor")
+
+    #     doctor_entry = Doctor(
+    #         user_id=db_user.user_id,
+    #         heathcare_provider=healthcare_provider_id,  # matches model
+    #         role="Doctor"
+    #     )
+    #     db.add(doctor_entry)
+    #     db.commit()
+    #     db.refresh(doctor_entry)
+
+
+    # Create user_auth entry
+    # salt = bcrypt.gensalt()
+    # password_hash = bcrypt.hashpw(password.encode("utf-8"), salt)
+    # db_auth = UserAuth(
+    #     user_id=db_user.user_id,
+    #     username=username,
+    #     password_hash=password_hash.decode("utf-8"),
+    # )
+    # db.add(db_auth)
+    # db.commit()
+    # db.refresh(db_auth)
+
+    return db_user

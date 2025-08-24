@@ -11,17 +11,21 @@
     <div class="form-container">
         <h2>Sign Up</h2>
         <form action="/users/signup" method="post" id="signup-form">
-            <label for="email">Email:</label>
-            <input type="text" id="email" placeholder="Email" required>
 
-            <!-- <label for="password">Password:</label>
-            <input type="password" name="password" placeholder="Password" required> -->
+            <label for="username">Username:</label>
+            <input type="text" id="username" placeholder="Username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Password" required>
 
             <label for="first_name">First Name:</label>
             <input type="text" id="first_name" placeholder="First Name" required>
 
             <label for="last_name">Last Name:</label>
             <input type="text" id="last_name" placeholder="Last Name" required>
+
+            <label for="email">Email:</label>
+            <input type="text" id="email" placeholder="Email" required>
 
             <label for="date_of_birth">Date of birth:</label>
             <input type="date" id="date_of_birth" required>
@@ -43,15 +47,39 @@
                 </select>
             </div>
 
+            <!-- Healthcare provider dropdown (hidden by default) -->
+            <div class="form-row" id="healthcare-container" style="display:none;">
+                <label for="healthcare_provider">Healthcare Provider:</label>
+                <select id="healthcare_provider">
+                    <option value="">Select Provider</option>
+                    <!-- Add options dynamically or hardcode for now -->
+                    <option value="1">Provider A</option>
+                    <option value="2">Provider B</option>
+                </select>
+            </div>
 
             <button type="submit">Sign Up</button>
         </form>
 
         <script>
+            const roleSelect = document.getElementById("role");
+            const healthcareContainer = document.getElementById("healthcare-container");
+
+            // Show healthcare provider dropdown only if Doctor is selected
+            roleSelect.addEventListener("change", () => {
+                if (roleSelect.value === "doctor") {
+                    healthcareContainer.style.display = "block";
+                } else {
+                    healthcareContainer.style.display = "none";
+                }
+            });
+
             document.getElementById("signup-form").addEventListener("submit", async (e) => {
                 e.preventDefault();
 
                 const data = {
+                    username: document.getElementById("username").value,
+                    password: document.getElementById("password").value,
                     email: document.getElementById("email").value,
                     first_name: document.getElementById("first_name").value,
                     last_name: document.getElementById("last_name").value,
@@ -60,6 +88,16 @@
                     role: document.getElementById("role").value,
                     gender: document.getElementById("gender").value,
                 };
+
+                // Include healthcare_provider if role is doctor
+                if (data.role === "doctor") {
+                    const provider = document.getElementById("healthcare_provider").value;
+                    if (!provider) {
+                        alert("Please select a healthcare provider");
+                        return;
+                    }
+                    data.healthcare_provider_id = parseInt(provider);
+                }
 
                 const response = await fetch("/users/signup", {
                     method: "POST",
@@ -71,15 +109,12 @@
                     alert("Signup success!");
                 } else {
                     const error = await response.json();
-
-                    // If detail is an array of objects (validation errors)
                     let message = "";
                     if (Array.isArray(error.detail)) {
                         message = error.detail.map(e => e.msg).join(", ");
                     } else {
                         message = error.detail;
                     }
-
                     alert("Error: " + message);
                 }
             });
