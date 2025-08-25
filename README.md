@@ -24,6 +24,18 @@ pip install bcrypt # for encrypting passwords
 pip install itsdangerous # for storing user in session
 ```
 
+3. Set up an enviroment file: 
+```
+DB_CONNECTION=replace with database
+DB_HOST=replace with database url
+DB_PORT=replace with database port
+DB_DATABASE=replace with database name
+DB_USERNAME=replace with your user name
+DB_PASSWORD=replace with your password
+DB_SCHEMA=replace with the schema
+SECRET_KEY=replace with a secret key
+```
+
 ### How to run:
 Start the server:
 ```bash
