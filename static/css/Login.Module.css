@@ -1,10 +1,10 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    height: 100vh; /* full screen height */
+    height: 100vh; 
     display: flex;
-    justify-content: center; /* horizontal center */
-    align-items: center;     /* vertical center */
+    justify-content: center; 
+    align-items: center;    
     background-color: #f7f7f7;
 }
 
@@ -39,16 +39,16 @@ input {
 
 .form-container input,
 .form-container button {
-    width: 100%;            /* make both inputs & button same width */
+    width: 100%;            
     padding: 10px;
     margin-top: 10px;
     border: 1px solid #ddd;
     border-radius: 4px;
-    box-sizing: border-box; /* include padding in width */
+    box-sizing: border-box;
 }
 
 .form-container button {
-    background-color: #4CAF50;
+    background-color: #3b82f6;
     color: white;
     border: none;
     cursor: pointer;
@@ -56,5 +56,5 @@ input {
 }
 
 .form-container button:hover {
-    background-color: #45a049;
+    background-color: #3b82f6;
 }
