@@ -1,43 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>X-Ray AI - Home</title>
+{% extends "base.html" %}
 
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-  <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}">
-</head>
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
-
-  {% include "navbar.html" %}
-
-  <section class="homepage-wrapper py-20">
+{% block content %}
+<section class="homepage-wrapper py-20">
+  {% if not user %}
     <h1 class="homepage-title">Welcome to X-RAI</h1>
-
+    <p><a href="/login" class="text-blue-600 underline">Login</a> to access your dashboard.</p>
+  {% elif user.doctor %}
+    <h1 class="homepage-title">Doctor Dashboard</h1>
     <div class="homepage-grid">
       <a href="/xray" class="homepage-card">
         <img src="/static/images/homepage-xray.jpeg" alt="X-ray" class="card-image">
         <h2>X-ray Software</h2>
         <p>Upload and analyze X-ray images with AI-powered detection.</p>
       </a>
-    
       <a href="/patients" class="homepage-card">
         <img src="/static/images/homepage-patients.jpeg" alt="Patients" class="card-image">
         <h2>Patients Data</h2>
         <p>View and manage all of your patients x-ray uploads.</p>
       </a>
-    
       <a href="/profile" class="homepage-card">
         <img src="/static/images/homepage-profile.jpg" alt="Profile" class="card-image">
         <h2>Profile</h2>
         <p>Update account information and customize your preferences.</p>
       </a>
     </div>
-    
-  </section>
-
-</body>
-</html>
+  {% elif user.patient %}
+    <h1 class="homepage-title">Patient Dashboard</h1>
+    <div class="homepage-grid">
+      <a href="/profile" class="homepage-card">
+        <img src="/static/images/homepage-profile.jpg" alt="Profile" class="card-image">
+        <h2>Profile</h2>
+        <p>Update account information and see your medical history.</p>
+      </a>
+      <a href="/my-reports" class="homepage-card">
+        <img src="/static/images/homepage-patients.jpeg" alt="Reports" class="card-image">
+        <h2>My Reports</h2>
+        <p>View your uploaded X-ray scans and AI results.</p>
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
