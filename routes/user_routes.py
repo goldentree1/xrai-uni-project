@@ -1,11 +1,11 @@
-from fastapi import APIRouter, HTTPException, Depends, Request
+from fastapi import APIRouter, Form, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
 from models.user_model import User
 from models.user_auth_model import UserAuth
 from models.user_schema import UserCreate, UserResponse, UserLogin, LoginResponse
 from database.db import get_db
 from controllers.user_controller import create_user
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 import bcrypt
 
@@ -133,3 +133,48 @@ def profile(request: Request, db: Session = Depends(get_db)):
         "profile.html",
         {"request": request, "current_user": user}
     )
+
+
+@router.post("/update-profile")
+def update_profile(
+    request: Request,
+    first_name: str = Form(...),
+    last_name: str = Form(None),
+    email: str = Form(...),
+    date_of_birth: str = Form(...),
+    gender: str = Form(None),
+    address: str = Form(None),
+    db: Session = Depends(get_db)
+):
+    # check user auth - redirect if not logged in
+    user_session = request.session.get("user")
+    if not user_session:
+        return RedirectResponse(url="/signup")
+
+    user = db.query(User).filter(User.user_id == user_session["user_id"]).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    # updates
+    user.first_name = first_name
+    user.last_name = last_name
+    user.email = email
+    user.date_of_birth = date_of_birth
+    user.gender = gender
+    user.address = address
+
+    db.commit()
+    db.refresh(user)
+
+    # update session
+    role = "doctor" if user.doctor else "patient"
+    request.session["user"] = {
+        **request.session["user"],   # force cookie refresh
+        "username": user_session.get("username"),
+        "email": user.email,
+        "role": role
+    }
+
+    # redirect back to profile
+    return RedirectResponse(url="/profile", status_code=303)
+
