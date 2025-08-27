@@ -1,15 +1,19 @@
 from fastapi import APIRouter, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
-from models.user_model import User, Doctor
+from models.user_model import User
 from models.user_auth_model import UserAuth
 from models.user_schema import UserCreate, UserResponse, UserLogin, LoginResponse
 from database.db import get_db
 from controllers.user_controller import create_user
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 import bcrypt
 
 router = APIRouter(prefix="/users", tags=["users"])
+templates = Jinja2Templates(directory="views/templates")
 
-# User sign up 
+
+# -------------------- SIGNUP --------------------
 @router.post("/signup", response_model=UserResponse)
 async def signup(request: Request, db: Session = Depends(get_db)):
     data = await request.json()
@@ -43,27 +47,11 @@ async def signup(request: Request, db: Session = Depends(get_db)):
     # Create user profile
     db_user = create_user(
         db,
-        UserCreate(**data),  # create the Pydantic model
-        healthcare_provider_id=data.get("healthcare_provider_id"),  # optional int
+        UserCreate(**data),
+        healthcare_provider_id=data.get("healthcare_provider_id"),
         patient_healthcare_provider_id=data.get("patient_healthcare_provider_id"),
         specialization=data.get("specialization", "")
     )
-
-
-    # if role == "doctor":
-    #     healthcare_provider_id = data.get("healthcare_provider_id")
-    #     if not healthcare_provider_id:
-    #         raise HTTPException(status_code=400, detail="Healthcare provider required for doctor")
-
-    #     doctor_entry = Doctor(
-    #         user_id=db_user.user_id,
-    #         heathcare_provider=healthcare_provider_id,  # matches model
-    #         role="Doctor"
-    #     )
-    #     db.add(doctor_entry)
-    #     db.commit()
-    #     db.refresh(doctor_entry)
-
 
     # Create user_auth entry
     salt = bcrypt.gensalt()
@@ -72,9 +60,8 @@ async def signup(request: Request, db: Session = Depends(get_db)):
         user_id=db_user.user_id,
         username=username,
         password_hash=password_hash.decode("utf-8"),
-        email = db_user.email, 
-        password_salt = salt.decode("utf-8")
-
+        email=db_user.email,
+        password_salt=salt.decode("utf-8")
     )
     db.add(db_auth)
     db.commit()
@@ -82,7 +69,8 @@ async def signup(request: Request, db: Session = Depends(get_db)):
 
     return db_user
 
-# User login
+
+# -------------------- LOGIN --------------------
 @router.post("/login", response_model=LoginResponse)
 def login(credentials: UserLogin, request: Request, db: Session = Depends(get_db)):
     # Look up auth record
@@ -98,7 +86,7 @@ def login(credentials: UserLogin, request: Request, db: Session = Depends(get_db
     user = db.query(User).filter(User.user_id == db_auth.user_id).first()
     role = "doctor" if user.doctor else "patient" if user.patient else "unknown"
 
-    # ✅ Save in session
+    # Save in session
     request.session["user"] = {
         "user_id": user.user_id,
         "username": db_auth.username,
@@ -113,16 +101,35 @@ def login(credentials: UserLogin, request: Request, db: Session = Depends(get_db
         role=role
     )
 
-# logs out user
+
+# -------------------- LOGOUT --------------------
 @router.post("/logout")
 def logout(request: Request):
     request.session.clear()
     return {"message": "Logged out successfully"}
 
-# gets session 
+
+# -------------------- GET CURRENT USER --------------------
 @router.get("/me")
 def get_me(request: Request):
     user = request.session.get("user")
     if not user:
         raise HTTPException(status_code=401, detail="Not logged in")
     return user
+
+
+# -------------------- PROFILE PAGE --------------------
+@router.get("/profile", response_class=HTMLResponse)
+def profile(request: Request, db: Session = Depends(get_db)):
+    user_session = request.session.get("user")
+    if not user_session:
+        raise HTTPException(status_code=401, detail="Not logged in")
+
+    user = db.query(User).filter(User.user_id == user_session["user_id"]).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    return templates.TemplateResponse(
+        "profile.html",
+        {"request": request, "current_user": user}
+    )

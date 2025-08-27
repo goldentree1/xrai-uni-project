@@ -1,31 +1,28 @@
-from fastapi import APIRouter, Request, Form, Depends
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import APIRouter, Request, Depends
+from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-from utils.auth import get_current_user
-from models.user_model import update_user  
+from sqlalchemy.orm import Session
+from database.db import get_db
+from models.user_model import User
 
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")
 
 
+def get_current_user_from_session(request: Request, db: Session = Depends(get_db)):
+    """Retrieve current user from session"""
+    user_session = request.session.get("user")
+    if not user_session:
+        return None
+    return db.query(User).filter(User.user_id == user_session["user_id"]).first()
+
+
 @router.get("/profile", response_class=HTMLResponse)
-async def profile_get(request: Request, user=Depends(get_current_user)):
+def profile_page(request: Request, user: User = Depends(get_current_user_from_session)):
     if not user:
-        return RedirectResponse(url="/login")
-    return templates.TemplateResponse("profile.html", {"request": request, "user": user})
+        return HTMLResponse("Not logged in", status_code=401)
 
-
-@router.post("/profile", response_class=HTMLResponse)
-async def profile_post(
-    request: Request,
-    first_name: str = Form(...),
-    last_name: str = Form(...),
-    email: str = Form(...),
-    user=Depends(get_current_user)
-):
-    if not user:
-        return RedirectResponse(url="/login")
-    
-    await update_user(user.user_id, first_name, last_name, email)
-    
-    return RedirectResponse(url="/profile", status_code=303)
+    return templates.TemplateResponse(
+        "profile.html",
+        {"request": request, "user": user}
+    )

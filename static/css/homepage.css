@@ -1,97 +1,93 @@
 .homepage-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-  
-  .homepage-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #111827; 
-    margin-bottom: 2rem;
-    justify-content: center;
-  }
-  
-  .homepage-grid {
-    display: grid;
-    gap: 1rem;
-    width: 80%;
-    justify-items: center; 
-  }
-  
-  @media (min-width: 768px) {
-    .homepage-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  
-  .homepage-card {
-    position: relative;
-    width: 20rem;
-    height: 22rem;
-    border-radius: 1rem;
-    overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    transition: box-shadow 0.2s ease, transform 0.3s ease;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center; 
-    background-color: #111827;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
+.homepage-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827; 
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.homepage-grid {
+  display: grid;
+  gap: 2rem;
+  width: 80%;
+  justify-items: center; 
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.patient-grid {
+  gap: 0rem; 
+  width: 60%;
+}
+
+.homepage-card {
+  position: relative;
+  width: 20rem;
+  height: 22rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: box-shadow 0.2s ease, transform 0.3s ease;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  background-color: #111827;
+}
 
 .card-image {
-    position: absolute;
-    inset: 0; 
-    width: 100%;
-    height: 100%;
-    object-fit: cover; 
-    z-index: 0;     
+  position: absolute;
+  inset: 0; 
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  z-index: 0;     
 }
 
 /* Overlay */
 .homepage-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.3); 
-    backdrop-filter: blur(2px);  
-    z-index: 1;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3); 
+  backdrop-filter: blur(2px);  
+  z-index: 1;
 }
 
 .homepage-card h2,
 .homepage-card p {
-    position: relative;
-    z-index: 2;
-    margin: 0;
-    padding: 0 0.5rem 0.5rem 0.5rem;
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0 0.5rem 0.5rem 0.5rem;
 }
 
 .homepage-card h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .homepage-card p {
-    font-size: 0.875rem;
-    color: #f3f4f6;
+  font-size: 0.875rem;
+  color: #f3f4f6;
 }
 
-
 .homepage-card:hover {
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-    transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transform: translateY(-6px);
 }
 
 .homepage-card:hover .card-image {
-    transform: scale(1.1); 
+  transform: scale(1.1); 
 }
 
 .homepage-card:hover::after {
-    background: rgba(0,0,0,0.15); 
+  background: rgba(0,0,0,0.15); 
 }
-
-  
