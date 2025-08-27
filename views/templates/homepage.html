@@ -51,16 +51,18 @@
     {% elif current_user.patient %}
       <h1 class="homepage-title">Patient Dashboard</h1>
       <div class="homepage-grid patient-grid">
-        <a href="/profile" class="homepage-card">
-          <img src="/static/images/homepage-profile.jpg" alt="Profile" class="card-image">
-          <h2>Profile</h2>
-          <p>Update account information and see your medical history.</p>
-        </a>
+
 
         <a href="/my-reports" class="homepage-card">
           <img src="/static/images/homepage-patients.jpg" alt="Reports" class="card-image">
           <h2>My Reports</h2>
           <p>View your uploaded X-ray scans and AI results.</p>
+        </a>
+
+        <a href="/profile" class="homepage-card">
+          <img src="/static/images/homepage-profile.jpg" alt="Profile" class="card-image">
+          <h2>Profile</h2>
+          <p>Update account information and see your medical history.</p>
         </a>
       </div>
     {% endif %}
