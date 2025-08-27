@@ -40,8 +40,8 @@ def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = Non
     if user.patient:
         new_patient = Patient(
             user_id=db_user.user_id,
-            patientnotes=None,  # could extend schema to accept notes
-            healthcare_provider=patient_healthcare_provider_id
+            patientnotes=None,  
+            healthcare_provider_id=patient_healthcare_provider_id
         )
         db.add(new_patient)
         db.commit()

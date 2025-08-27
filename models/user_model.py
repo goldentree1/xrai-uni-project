@@ -47,22 +47,19 @@ class Doctor(Base):
     __table_args__ = {"schema": SCHEMA}
 
     user_id = Column(Integer, ForeignKey(f"{SCHEMA}.users.user_id"), primary_key=True)
-    healthcare_provider_id = Column(Integer, ForeignKey(f"{SCHEMA}.healthcare_provider.healthcare_id"), nullable=False)
+    heathcare_provider = Column(Integer, ForeignKey(f"{SCHEMA}.healthcare_provider.healthcare_id"), nullable=False)  # <-- keep the typo
     role = Column(String(50))
 
-    # Relationships
     user = relationship("User", back_populates="doctor_profile")
-    provider = relationship("HealthcareProvider", back_populates="doctors")
-
-
+    provider = relationship("HealthcareProvider", back_populates="doctors", foreign_keys=[heathcare_provider])
 # -------------------- Patient --------------------
 class Patient(Base):
     __tablename__ = "patient"
     __table_args__ = {"schema": SCHEMA}
 
     user_id = Column(Integer, ForeignKey(f"{SCHEMA}.users.user_id"), primary_key=True)
-    patient_notes = Column(Text, nullable=True)
-    healthcare_provider_id = Column(Integer, ForeignKey(f"{SCHEMA}.healthcare_provider.healthcare_id"), nullable=True)
+    patientnotes = Column(Text, nullable=True)  # our postgres db has column name patientNotes, 
+    healthcare_provider_id = Column("healthcare_provider", Integer, ForeignKey(f"{SCHEMA}.healthcare_provider.healthcare_id"), nullable=True)
 
     # Relationships
     user = relationship("User", back_populates="patient_profile")
