@@ -1,8 +1,10 @@
-from fastapi import Request
-from models.user_model import get_user_by_id 
+from fastapi import Request, Depends
+from sqlalchemy.orm import Session
+from database.db import get_db
+from models.user_model import User
 
-async def get_current_user(request: Request):
+def get_current_user(request: Request, db: Session = Depends(get_db)):
     user_id = request.session.get("user_id")
     if not user_id:
         return None
-    return await get_user_by_id(user_id) 
+    return db.query(User).filter(User.user_id == user_id).first()
