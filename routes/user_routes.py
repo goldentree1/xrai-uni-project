@@ -5,7 +5,7 @@ from models.user_auth_model import UserAuth
 from models.user_schema import UserCreate, UserResponse, UserLogin, LoginResponse
 from database.db import get_db
 from controllers.user_controller import create_user
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 import bcrypt
 
@@ -178,3 +178,39 @@ def update_profile(
     # redirect back to profile
     return RedirectResponse(url="/profile", status_code=303)
 
+@router.post("/update-password")
+def update_password(
+    request: Request,
+    current_password: str = Form(...),
+    new_password: str = Form(...),
+    confirm_password: str = Form(...),
+    db: Session = Depends(get_db)
+):
+    # Get logged-in user
+    user_session = request.session.get("user")
+    if not user_session:
+        raise HTTPException(status_code=401)
+
+    db_auth = db.query(UserAuth).filter(UserAuth.user_id == user_session["user_id"]).first()
+    if not db_auth:
+        raise HTTPException(status_code=401)
+
+    # Verify current password
+    if not bcrypt.checkpw(current_password.encode("utf-8"), db_auth.password_hash.encode("utf-8")):
+        raise HTTPException(status_code=400)
+
+    # Check new password confirmation
+    if new_password != confirm_password:
+        raise HTTPException(status_code=400)
+
+    # Generate new salt and hash
+    new_salt = bcrypt.gensalt()
+    new_hash = bcrypt.hashpw(new_password.encode("utf-8"), new_salt)
+
+    # Update DB
+    db_auth.password_hash = new_hash.decode("utf-8")
+    db_auth.password_salt = new_salt.decode("utf-8")
+    db.commit()
+    db.refresh(db_auth)
+
+    return JSONResponse({"status": "ok", "message": "Password updated successfully"})

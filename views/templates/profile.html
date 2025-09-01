@@ -34,7 +34,7 @@
         <!-- Email - TODO readonly for now, I believe we would need to create a new thing in user_auth table too -->
         <div>
         <label for="email" class="block font-medium">Email</label>
-        <input type="email" name="email" id="email" value="{{ user.email }}" class="input-field bg-gray-100" readonly>
+        <input type="email" name="email" id="email" value="{{ user.email }}" class="input-field" readonly>
         </div>
 
         <!-- Date of Birth -->
@@ -43,13 +43,12 @@
         <input type="date" name="date_of_birth" id="date_of_birth" value="{{ user.date_of_birth.isoformat() }}" class="input-field">
         </div>
 
-        <!-- Gender -->
+       <!-- Gender -->
         <div>
         <label for="gender" class="block font-medium">Gender</label>
         <select name="gender" id="gender" class="input-field">
-            <option value="" {% if not user.gender %}selected{% endif %}>Select</option>
-            <option value="M" {% if user.gender|upper == "M" %}selected{% endif %}>Male</option>
-            <option value="F" {% if user.gender|upper == "F" %}selected{% endif %}>Female</option>
+            <option value="M" {{ "selected" if user.gender and user.gender.upper() == "M" else "" }}>Male</option>
+            <option value="F" {{ "selected" if user.gender and user.gender.upper() == "F" else "" }}>Female</option>
         </select>
         </div>
 
@@ -65,6 +64,25 @@
         <button type="submit" class="btn-primary">Save Changes</button>
         </div>
     </form>
+
+    </section>
+    <section>
+        <!-- change password + delete -->
+        <div class="flex justify-center items-center pb-8 gap-4">
+            <a href="/profile/changepass" 
+            class="btn-secondary bg-blue-100 text-blue-700 hover:bg-blue-200 px-4 py-2 rounded shadow text-center">
+            Change Password
+            </a>
+
+            <form method="post" action="/users/delete-account" 
+                onsubmit="return confirm('Are you sure you want to delete your account? This cannot be undone.');"
+                class="inline">
+                <button type="submit" 
+                        class="btn-danger bg-red-500 text-white hover:bg-red-600 px-4 py-2 rounded shadow">
+                    Delete Account
+                </button>
+            </form>
+        </div>
 
     </section>
 </body>
