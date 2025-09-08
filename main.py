@@ -1,25 +1,52 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Depends
 from starlette.middleware.sessions import SessionMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+
 import os
 from dotenv import load_dotenv
 
-from fastapi.staticfiles import StaticFiles
-from controllers import homepage_controller, xrai_controller, loginpage_controller, signup_page_controller, profile_controller
-
+# Import controllers and routers
+from controllers import (
+    homepage_controller,
+    xrai_controller,
+    loginpage_controller,
+    signup_page_controller,
+    profile_controller,
+)
 from routes.user_routes import router as user_router
 
-app = FastAPI()
+load_dotenv()
 
-# Load static files like CSS, images, etc.
+app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-app.add_middleware(SessionMiddleware, secret_key=os.getenv("SECRET_KEY"), session_cookie="session_id", max_age=60 * 60, same_site="lax", https_only=False )
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=os.getenv("SECRET_KEY", "supersecret"),
+    session_cookie="session_id",
+    max_age=60 * 60,  # 1 hour
+    same_site="lax",
+    https_only=False,
+)
 
-# Routes
 app.include_router(homepage_controller.router)
 app.include_router(xrai_controller.router)
 app.include_router(loginpage_controller.router)
 app.include_router(signup_page_controller.router)
 app.include_router(profile_controller.router)
-
 app.include_router(user_router)
+
+templates = Jinja2Templates(directory="views/templates")
+
+@app.exception_handler(StarletteHTTPException)
+async def custom_http_exception_handler(request: Request, exc: StarletteHTTPException):
+    if exc.status_code == 404:
+        return templates.TemplateResponse(
+            "404.html",
+            {"request": request},
+            status_code=404
+        )
+    return HTMLResponse(str(exc.detail), status_code=exc.status_code)
