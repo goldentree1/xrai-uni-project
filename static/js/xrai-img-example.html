@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xrai eg</title>
+    <!-- tailwind required for it to work -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <!-- just need a container with relative positioning -->
+    <div id="xrai-img-container" class="mx-auto max-w-2xl bg-gray-800 w-full relative"></div>
+
+    <!-- then import the script (contains 'xraiImg' function)-->
+    <script src="./xrai-img.js"></script>
+    
+    <script>
+        // JSON data from YoloAI
+        const jsonData = {
+            "file": "test_img.png",
+            "results": [{
+                "predictions": [
+                    { "name": "humerus fracture", "class": 4, "confidence": 0.57217, "box": { "x1": 92.85, "y1": 253.86, "x2": 172.48, "y2": 346.16 } },
+                    { "name": "humerus fracture", "class": 4, "confidence": 0.32682, "box": { "x1": 117.29, "y1": 87.32, "x2": 197.77, "y2": 173.53 } }
+                ]
+            }]
+        };
+
+        // DRAW IMAGE!
+        // just provide the containerElement, the AI's JSON data, and the filepath to the image
+        // and the function will draw box outlines and scale them as needed (hopefully... there may be bugs lol)
+        xraiImg(
+            document.getElementById('xrai-img-container'),
+            jsonData,
+            "../../uploads/test_img.png",
+        );
+    </script>
+
+
+
+</body>
+
+</html>
