@@ -1,129 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profile - X-RAI</title>
-<script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Dashboard - X-RAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gray-100 min-h-screen flex flex-col">
 
     {% include "navbar.html" %}
 
-    <section class="max-w-3xl mx-auto mt-12 p-6">
-        <h1 class="text-4xl font-bold text-gray-800 mb-6 text-center">Your Profile</h1>
+    <section class="max-w-5xl mx-auto mt-12 p-6">
 
-        <!-- Profile Card -->
-        <div class="bg-white shadow-lg rounded-xl p-8 flex flex-col items-center">
-            <div class="text-center space-y-1">
-                <p class="text-lg font-semibold text-gray-700">{{ user.first_name }} {{ user.last_name }}</p>
-                <p class="text-gray-500">{{ user.email }}</p>
-                <p class="text-gray-500">DOB: {{ user.date_of_birth.isoformat() }}</p>
-                <p class="text-gray-500">Gender: {{ user.gender.upper() if user.gender else '' }}</p>
-                <p class="text-gray-500">Address: {{ user.address }}</p>
-                <p class="text-gray-500 font-medium">Healthcare Provider: {{ user.healthcare_provider }}</p>
+        <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">Profile Dashboard</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Personal Info Card -->
+            <div class="bg-white shadow-lg rounded-xl p-6 flex flex-col items-center">
+                <div class="mb-4">
+                    <!-- Placeholder avatar -->
+                    <img src="{{ user.avatar_url if user.avatar_url else url_for('static', path='images/avatar-placeholder.png') }}"
+                        alt="Avatar" class="w-24 h-24 rounded-full border-2 border-blue-600">
+                </div>
+                <h2 class="text-xl font-semibold text-gray-700">{{ user.first_name }} {{ user.last_name }}</h2>
+                <p class="text-gray-500 mt-1">{{ user.email }}</p>
+                <p class="text-gray-500 mt-1">DOB: {{ user.date_of_birth.isoformat() }}</p>
+                <p class="text-gray-500 mt-1">Gender: {{ user.gender.upper() if user.gender else '' }}</p>
+                <p class="text-gray-500 mt-1">Address: {{ user.address }}</p>
+                <p class="text-gray-500 font-medium mt-2">Healthcare Provider: {{ user.healthcare_provider }}</p>
+
+                <button id="edit-profile-btn"
+                    class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg shadow hover:bg-blue-700 transition">
+                    Update Details
+                </button>
+            </div>
+            <!-- Actions Card -->
+            <div class="bg-white shadow-lg rounded-xl p-6 flex flex-col justify-center items-center space-y-4">
+                <h2 class="text-2xl font-semibold text-gray-700">Account Actions</h2>
+
+                <a href="/profile/changepass"
+                    class="w-full text-center bg-blue-100 text-blue-700 hover:bg-blue-200 px-4 py-3 rounded-lg shadow transition">
+                    Change Password
+                </a>
+
+                <!-- Dark Mode Switch -->
+                <div class="w-full flex justify-between items-center bg-blue-100 px-4 py-3 rounded-lg shadow transition">
+                    <span class="text-blue-700 font-medium">Dark Mode</span>
+                    <label class="inline-flex relative items-center cursor-pointer">
+                        <input type="checkbox" value="" class="sr-only peer">
+                        <!-- Track -->
+                        <div
+                            class="w-11 h-6 bg-blue-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-400 rounded-full peer peer-checked:bg-blue-600 transition-all duration-200">
+                        </div>
+                        <!-- Knob -->
+                        <div
+                            class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow peer-checked:translate-x-5 transition-transform duration-200">
+                        </div>
+                    </label>
+                </div>
+
+
+                <button class="w-full bg-red-500 text-white hover:bg-red-600 px-4 py-3 rounded-lg shadow transition">
+                    Delete Account
+                </button>
             </div>
 
-            <button id="edit-profile-btn" 
-                    class="mt-6 bg-blue-600 text-white px-6 py-2 rounded-lg shadow hover:bg-blue-700 transition">
-                Update Details
-            </button>
         </div>
 
-        <!-- Edit Form -->
+        <!-- gotta press update details to see this -->
         <form id="profile-edit" method="post" action="/users/update-profile"
-              class="hidden mt-8 bg-white shadow-lg rounded-xl p-8 flex flex-col space-y-4">
-            
+            class="hidden mt-8 bg-white shadow-lg rounded-xl p-8 flex flex-col space-y-4">
+
             <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Edit Profile</h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label for="first_name" class="block font-medium text-gray-700">First Name</label>
                     <input type="text" name="first_name" id="first_name" value="{{ user.first_name }}"
-                           class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label for="last_name" class="block font-medium text-gray-700">Last Name</label>
                     <input type="text" name="last_name" id="last_name" value="{{ user.last_name }}"
-                           class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
             </div>
 
             <div>
                 <label for="email" class="block font-medium text-gray-700">Email</label>
                 <input type="email" name="email" id="email" value="{{ user.email }}"
-                       class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label for="date_of_birth" class="block font-medium text-gray-700">Date of Birth</label>
-                    <input type="date" name="date_of_birth" id="date_of_birth" value="{{ user.date_of_birth.isoformat() }}"
-                           class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="date" name="date_of_birth" id="date_of_birth"
+                        value="{{ user.date_of_birth.isoformat() }}"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
-                    <label for="gender" class="block font-medium text-gray-700">Gender</label>
-                    <select name="gender" id="gender"
+
+                    <div>
+                        <label for="gender" class="block font-medium text-gray-700">Gender</label>
+                        <select name="gender" id="gender"
                             class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="M" {{ "selected" if user.gender and user.gender.upper() == "M" else "" }}>Male</option>
-                        <option value="F" {{ "selected" if user.gender and user.gender.upper() == "F" else "" }}>Female</option>
-                    </select>
-                </div>
-            </div>
+                            <option value="M" {{ "selected" if user.gender=="M" else "" }}>Male</option>
+                            <option value="F" {{ "selected" if user.gender=="F" else "" }}>Female</option>
+                            <option value="NB" {{ "selected" if user.gender=="NB" else "" }}>Non-binary</option>
+                        </select>
+                    </div>
 
-            <div>
-                <label for="address" class="block font-medium text-gray-700">Address</label>
-                <textarea name="address" id="address" rows="2"
-                          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ user.address }}</textarea>
-            </div>
+                    <div>
+                        <label for="address" class="block font-medium text-gray-700">Address</label>
+                        <textarea name="address" id="address" rows="2"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ user.address }}</textarea>
+                    </div>
 
-            <div>
-                <label for="healthcare_provider" class="block font-medium text-gray-700">Healthcare Provider</label>
-                <input type="text" name="healthcare_provider" id="healthcare_provider" 
-                       value="{{ user.healthcare_provider }}" readonly
-                       class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100 cursor-not-allowed">
-            </div>
+                    <div>
+                        <label for="healthcare_provider" class="block font-medium text-gray-700">Healthcare
+                            Provider</label>
+                        <input type="text" id="healthcare_provider"
+                            value="{% if user.doctor %}{{ user.doctor_provider_name }}{% elif user.patient %}{{ user.patient_provider_name }}{% else %}N/A{% endif %}"
+                            readonly
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100 cursor-not-allowed">
+                    </div>
 
-            <div class="flex justify-between mt-4">
-                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg shadow hover:bg-blue-700 transition">
-                    Save Changes
-                </button>
-                <button type="button" id="cancel-edit"
-                        class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg shadow hover:bg-gray-300 transition">
-                    Cancel
-                </button>
-            </div>
+
+
+
+
+                    <div class="flex justify-between mt-4">
+                        <button type="submit"
+                            class="bg-blue-600 text-white px-6 py-2 rounded-lg shadow hover:bg-blue-700 transition">
+                            Save Changes
+                        </button>
+                        <button type="button" id="cancel-edit"
+                            class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg shadow hover:bg-gray-300 transition">
+                            Cancel
+                        </button>
+                    </div>
         </form>
 
-        <!-- Change Password -->
-        <div class="flex justify-center items-center mt-8 gap-4">
-            <a href="/profile/changepass"
-               class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-4 py-2 rounded-lg shadow text-center">
-                Change Password
-            </a>
-        </div>
     </section>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const displayDiv = document.querySelector('.bg-white.shadow-lg.rounded-xl.p-8'); // profile card
-    const editForm = document.getElementById('profile-edit');
-    const editBtn = document.getElementById('edit-profile-btn');
-    const cancelBtn = document.getElementById('cancel-edit');
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileCard = document.querySelector('.grid .bg-white.shadow-lg.rounded-xl.p-6'); // personal info card
+            const editForm = document.getElementById('profile-edit');
+            const editBtn = document.getElementById('edit-profile-btn');
+            const cancelBtn = document.getElementById('cancel-edit');
 
-    editBtn.addEventListener('click', () => {
-        displayDiv.classList.add('hidden');
-        editForm.classList.remove('hidden');
-        window.scrollTo({ top: editForm.offsetTop - 50, behavior: 'smooth' });
-    });
+            editBtn.addEventListener('click', () => {
+                profileCard.classList.add('hidden');
+                editForm.classList.remove('hidden');
+                window.scrollTo({ top: editForm.offsetTop - 50, behavior: 'smooth' });
+            });
 
-    cancelBtn.addEventListener('click', () => {
-        editForm.classList.add('hidden');
-        displayDiv.classList.remove('hidden');
-        window.scrollTo({ top: displayDiv.offsetTop - 50, behavior: 'smooth' });
-    });
-});
-</script>
+            cancelBtn.addEventListener('click', () => {
+                editForm.classList.add('hidden');
+                profileCard.classList.remove('hidden');
+                window.scrollTo({ top: profileCard.offsetTop - 50, behavior: 'smooth' });
+            });
+        });
+    </script>
 
 </body>
+
 </html>
