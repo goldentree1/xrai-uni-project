@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - X-RAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/profile.css') }}">
+
+
+      <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+    
+    {% include "navbar.html" %}
+
+    <section class="profile-wrapper py-10 px-6 max-w-2xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Update Your Password</h1>
+
+    <form method="post" action="/users/update-password" class="space-y-4 bg-white p-6 rounded shadow-md">
+        <!-- Current Password -->
+        <div>
+            <label for="current_password" class="block font-medium">Current Password</label>
+            <input type="password" name="current_password" id="current_password" class="input-field" required>
+        </div>
+
+        <!-- New Password -->
+        <div>
+            <label for="new_password" class="block font-medium">New Password</label>
+            <input type="password" name="new_password" id="new_password" class="input-field" required>
+        </div>
+
+        <!-- Confirm New Password -->
+        <div>
+            <label for="confirm_password" class="block font-medium">Confirm New Password</label>
+            <input type="password" name="confirm_password" id="confirm_password" class="input-field" required>
+        </div>
+
+        <div>
+            <button type="submit" class="btn-primary">Update Password</button>
+        </div>
+    </form>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const form = document.querySelector('form[action="/users/update-password"]');
+
+        form.addEventListener('submit', async (e) => {
+                e.preventDefault(); // stop the default form submission
+
+                const formData = new FormData(form);
+                const payload = {
+                    current_password: formData.get('current_password'),
+                    new_password: formData.get('new_password'),
+                    confirm_password: formData.get('confirm_password')
+                };
+                if(payload.new_password !== payload.confirm_password){
+                    alert("New passwords do not match!");
+                    return;
+                }
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData // send as form
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        alert('Password updated successfully!');
+                        console.log(result)
+                        form.reset();
+                        window.location.href = '/profile';
+                    } else if(response.status === 400) {
+                        alert('Current password was incorrect! Please try again.');
+                    } else if(response.status === 401 ) {
+                        // invalid auth/cookie - redirect to login
+                        window.location.href = '/login';
+                    } else{
+                        alert('Failed to update password due to an unknown error. Please try again.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('An unexpected error occurred.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
