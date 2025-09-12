@@ -15,6 +15,7 @@ from controllers import (
     loginpage_controller,
     signup_page_controller,
     profile_controller,
+    treatment_feedback_controller,
 )
 from routes.user_routes import router as user_router
 
@@ -37,6 +38,7 @@ app.include_router(xrai_controller.router)
 app.include_router(loginpage_controller.router)
 app.include_router(signup_page_controller.router)
 app.include_router(profile_controller.router)
+app.include_router(treatment_feedback_controller.router)
 app.include_router(user_router)
 
 templates = Jinja2Templates(directory="views/templates")

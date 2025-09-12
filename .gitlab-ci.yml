@@ -1,0 +1,71 @@
+image: python:3.13-slim-bullseye
+
+before_script:
+  - apt-get update && apt-get install -y curl git postgresql-client libglib2.0-0 libsm6 libxrender1 libxext6 libgl1
+  - pip install --upgrade pip
+
+
+stages:
+  - clone
+  - build-db
+  - build
+
+clonerepo-job:
+  stage: clone
+  script:
+    - git clone https://lyaan760:${GITBUCKET_ACCESS_TOKEN}@isgb.otago.ac.nz/cosc345/git/COSC345-Group10/Group_10.git project-dir
+    - cd project-dir
+    - echo "Repo sucessfully cloned"
+    - ls -a
+
+
+
+  artifacts:
+    paths:
+      - project-dir/
+
+database-job:
+  stage: build-db
+  script:
+    - cd project-dir
+    - psql "${DATABASE_URL}" -f database/setup.sql
+    - echo "Database built"
+    - psql "${DATABASE_URL}" -f database/data.sql
+    - echo "Data inserted"
+
+
+run-job:
+  stage: build
+  script:
+    - chmod +x install.sh
+    - sh install.sh
+    - echo "Dependencies Installed"
+    - cd project-dir
+
+    - |
+      cat > .env << EOF
+      DB_CONNECTION=${DB_CONNECTION}
+      DB_HOST=${DB_HOST}
+      DB_PORT=${DB_PORT}
+      DB_DATABASE=${DB_DATABASE}
+      DB_USERNAME=${DB_USERNAME}
+      DB_PASSWORD=${DB_PASSWORD}
+      DB_SCHEMA=${DB_SCHEMA}
+      SECRET_KEY=${SECRET_KEY}
+      EOF
+    - echo ".env file created"
+
+
+    - uvicorn main:app --host 127.0.0.1 --port 8080 &
+
+
+    - sleep 10
+    - |
+      code=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 2 --max-time 5 --noproxy '*' http://127.0.0.1:8080/ || echo 000)
+
+      if [ "$code" = "200" ]; then
+        echo "Health Check OK (HTTP 200)"
+      else
+        echo "Health Check failed: got $code"
+        exit 1
+      fi
