@@ -15,6 +15,8 @@
     <h1 class="xray-title mb-8">X-ray Upload</h1>
 
     <div class="bg-gray-50 p-6 rounded-xl shadow-lg w-full">
+
+      <!-- Upload Form -->
       <form id="uploadForm" enctype="multipart/form-data" class="space-y-4 relative">
 
         <!-- Patient search -->
@@ -23,7 +25,7 @@
           <div id="autocomplete-list" class="autocomplete-items"></div>
         </div>
 
-        <!-- Upload notes -->
+        <!-- Notes for entire upload -->
         <textarea name="upload_notes" placeholder="Notes for entire upload..." class="w-full border p-2 rounded"></textarea>
 
         <!-- Image inputs -->
@@ -45,6 +47,7 @@
   </div>
 
 <script>
+// --- Patient search autocomplete ---
 const patientSearch = document.getElementById("patientSearch");
 const autocompleteList = document.getElementById("autocomplete-list");
 let selectedPatientId = null;
@@ -73,7 +76,7 @@ patientSearch.addEventListener("input", async () => {
   } catch(err){ console.error(err); }
 });
 
-// Image Blocks
+// --- Image blocks dynamic add/remove ---
 const imageInputs = document.getElementById("imageInputs");
 document.getElementById("addImage").addEventListener("click", () => {
   const div = document.createElement("div");
@@ -92,7 +95,7 @@ document.getElementById("addImage").addEventListener("click", () => {
   imageInputs.appendChild(div);
 });
 
-// Preview image when selected
+// --- Image preview ---
 imageInputs.addEventListener("change", (e) => {
   if(e.target.tagName === "INPUT" && e.target.type === "file"){
     const file = e.target.files[0];
@@ -103,7 +106,7 @@ imageInputs.addEventListener("change", (e) => {
   }
 });
 
-// Form Submission
+// --- Form submission ---
 const uploadForm = document.getElementById("uploadForm");
 uploadForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -132,19 +135,43 @@ uploadForm.addEventListener("submit", async (event) => {
 
     const resultsDiv = document.getElementById("results");
     resultsDiv.classList.remove("hidden");
+
+    // Whole upload notes editor
     resultsDiv.innerHTML = `
       <h2 class="text-xl font-semibold mb-3">Results</h2>
       <div class="mb-4">
         <label class="font-semibold">Edit Notes for Entire Upload:</label>
         <textarea id="uploadNotesEdit" class="w-full border p-2 rounded">${uploadForm.querySelector("textarea[name='upload_notes']").value}</textarea>
+        <button id="saveUploadNotes" class="mt-2 bg-blue-500 text-white px-4 py-1 rounded hover:bg-blue-600">Save Upload Notes</button>
+        <span id="uploadNotesSaved" class="text-green-600 ml-2 hidden">Saved!</span>
       </div>
     `;
 
-    data.results.forEach(r => {
+    // Save upload notes
+    document.getElementById("saveUploadNotes").addEventListener("click", async () => {
+      const newNotes = document.getElementById("uploadNotesEdit").value;
+      try {
+        const resp = await fetch(`/update-upload-notes/`, {
+          method: "POST",
+          headers: {"Content-Type":"application/x-www-form-urlencoded"},
+          body: new URLSearchParams({
+            upload_id: data.upload_id,
+            note: newNotes
+          })
+        });
+        if(resp.ok){
+          const savedText = document.getElementById("uploadNotesSaved");
+          savedText.classList.remove("hidden");
+          setTimeout(()=>savedText.classList.add("hidden"), 2000);
+        } else alert("Failed to save upload notes.");
+      } catch(err){ console.error(err); alert("Error saving upload notes."); }
+    });
+
+    // Individual images
+    data.results.forEach((r, index) => {
       const div = document.createElement("div");
       div.className = "mb-6";
 
-      // Parse predictions
       let predictions = [];
       try { predictions = JSON.parse(r.predictions || "[]"); } catch(e){ console.error("Invalid JSON", e); }
 
@@ -160,7 +187,9 @@ uploadForm.addEventListener("submit", async (event) => {
       div.innerHTML = `
         <img src="data:image/png;base64,${r.image_base64}" class="w-full h-auto max-h-96 object-contain mb-2">
         <label class="font-semibold">Edit Notes for this Image:</label>
-        <textarea class="w-full border p-2 rounded mb-2">${r.notes}</textarea>
+        <textarea id="imageNotes-${index}" class="w-full border p-2 rounded mb-1">${r.notes}</textarea>
+        <button class="saveImageNotes bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600" data-index="${index}">Save Image Notes</button>
+        <span id="saved-${index}" class="text-green-600 ml-2 hidden">Saved!</span>
         <div class="text-gray-700 mt-2">
           <strong>YOLO Predictions:</strong>
           ${predictionsHtml}
@@ -169,11 +198,44 @@ uploadForm.addEventListener("submit", async (event) => {
       resultsDiv.appendChild(div);
     });
 
+    // Save individual image notes
+    resultsDiv.querySelectorAll(".saveImageNotes").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const index = btn.getAttribute("data-index");
+        const notes = document.getElementById(`imageNotes-${index}`).value;
+        try {
+          const resp = await fetch(`/update-image-notes/`, {
+            method: "POST",
+            headers: {"Content-Type":"application/x-www-form-urlencoded"},
+            body: new URLSearchParams({
+              upload_id: data.upload_id,
+              image_index: index,
+              note: notes
+            })
+          });
+          if(resp.ok){
+            const savedSpan = document.getElementById(`saved-${index}`);
+            savedSpan.classList.remove("hidden");
+            setTimeout(()=>savedSpan.classList.add("hidden"),2000);
+          } else alert("Failed to save image notes.");
+        } catch(err){ console.error(err); alert("Error saving image notes."); }
+      });
+    });
+
+    // New upload button at the very bottom
+    const newUploadBtn = document.createElement("button");
+    newUploadBtn.id = "newUpload";
+    newUploadBtn.textContent = "Do Another Upload";
+    newUploadBtn.className = "mt-4 bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600";
+    newUploadBtn.addEventListener("click", () => location.reload());
+    resultsDiv.appendChild(newUploadBtn);
+
   } catch(err){
     console.error(err);
     alert("Unexpected error during upload.");
   }
 });
 </script>
+
 </body>
 </html>

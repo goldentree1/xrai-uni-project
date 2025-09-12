@@ -13,6 +13,8 @@ from models.user_model import User
 from models.upload_model import Upload, UploadAccess, XrayImage
 from models.yolo_model import model
 from utils.auth import get_current_user
+from fastapi import Form
+
 
 router = APIRouter()
 UPLOAD_DIR = "uploads"
@@ -134,3 +136,36 @@ def upload_image(
     except Exception as e:
         db.rollback()
         return {"status": "error", "detail": str(e)}
+    
+
+    
+
+@router.post("/update-image-notes/")
+def update_image_notes(
+    upload_id: int = Form(...),
+    image_index: int = Form(...),
+    note: str = Form(...),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    xray_images = db.query(XrayImage).filter(XrayImage.upload_id == upload_id).all()
+    if not xray_images or image_index >= len(xray_images):
+        raise HTTPException(404, "Image not found")
+    xray_images[image_index].notes = note
+    db.commit()
+    return {"status": "ok"}
+
+
+@router.post("/update-upload-notes/")
+def update_upload_notes(
+    upload_id: int = Form(...),
+    note: str = Form(...),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    upload = db.query(Upload).filter(Upload.upload_id == upload_id).first()
+    if not upload:
+        raise HTTPException(404, "Upload not found")
+    upload.upload_notes = note
+    db.commit()
+    return {"status": "ok"}
