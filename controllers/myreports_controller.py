@@ -1,19 +1,27 @@
-from fastapi import APIRouter, Depends, HTTPException
+import os
+from fastapi import APIRouter, Request, Depends, HTTPException
+from fastapi.templating import Jinja2Templates
 from sqlalchemy import text
+from sqlalchemy.orm import Session
 from database.db import get_db
-from models.user_model import get_user_by_id 
+from utils.auth import get_current_user
 
 router = APIRouter()
+templates = Jinja2Templates(directory="views/templates")
+SCHEMA = os.getenv("DB_SCHEMA")  # "lyaan760"
 
 @router.get("/my-reports")
-async def my_reports(current_user=Depends(get_user_by_id)):
+def my_reports_page(
+    request: Request,
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
     if not current_user:
         raise HTTPException(status_code=401, detail="Not authenticated")
-
-    if not current_user.get("patient", False):
+    if not current_user.patient:
         raise HTTPException(status_code=403, detail="Not authorized")
 
-    query = text("""
+    query = text(f"""
         SELECT 
             u.upload_id,
             u.upload_name,
@@ -25,18 +33,22 @@ async def my_reports(current_user=Depends(get_user_by_id)):
             xi.prediction,
             xi.bone_name,
             xi.fracture,
-            encode(xi.image_data, 'base64') AS image_base64
-        FROM upload u
-        JOIN upload_access ua ON u.upload_id = ua.upload_id
-        JOIN users p ON ua.user_id = p.user_id
-        JOIN users du ON u.upload_owner = du.user_id
-        LEFT JOIN xray_image xi ON u.upload_id = xi.upload_id
+            encode(xi.image_data, 'base64')::text AS image_base64
+        FROM {SCHEMA}.upload u
+        JOIN {SCHEMA}.upload_access ua ON u.upload_id = ua.upload_id
+        JOIN {SCHEMA}.users p ON ua.user_id = p.user_id
+        JOIN {SCHEMA}.users du ON u.upload_owner = du.user_id
+        LEFT JOIN {SCHEMA}.xray_image xi ON u.upload_id = xi.upload_id
         WHERE p.user_id = :patient_id
         ORDER BY u.upload_date DESC
     """)
 
-    rows = await get_db.fetch_all(query, values={"patient_id": current_user["user_id"]})
-    
+    try:
+        result = db.execute(query, {"patient_id": current_user.user_id})
+        rows = result.mappings().all()  # Use .mappings() to access columns as dict
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Database query failed: {e}")
+
     reports = {}
     for row in rows:
         rid = row["upload_id"]
@@ -59,4 +71,12 @@ async def my_reports(current_user=Depends(get_user_by_id)):
                 "image_base64": row["image_base64"]
             })
 
-    return list(reports.values())
+    return templates.TemplateResponse(
+        "myreports.html",
+        {
+            "request": request,
+            "current_user": current_user,
+            "reports": list(reports.values()),
+            "title": "My X-ray Reports"
+        }
+    )
