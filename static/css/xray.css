@@ -1,70 +1,71 @@
 .xray-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding-top: 3rem;
-  }
-  
-  .xray-title {
-    font-size: 3rem;
-    font-weight: 800;
-    background: linear-gradient(45deg, #3b82f6, #60a5fa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
-    margin-bottom: 2rem;
-    transition: all 0.3s ease-in-out;
-  }
-  
-  .xray-title:hover {
-    transform: scale(1.02);
-    letter-spacing: 0.05em;
-  }
-  
-  .xray-wrapper form {
-    background-color: #f9fafb;
-    padding: 2rem;
-    border-radius: 1rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    width: 100%;
-  }
-  
-  .xray-wrapper input[type="file"],
-  .xray-wrapper input[type="number"],
-  .xray-wrapper textarea {
-    width: 100%;
-    border: 1px solid #d1d5db;
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-  
-  #results pre {
-    background-color: #f3f4f6;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    max-height: 400px;
-    overflow-y: auto;
-  }
-  
-  button:hover {
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-  }
-  
-  .autocomplete-items {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    max-height: 200px;
-    overflow-y: auto;
-    border: 1px solid #d1d5db;
-    background: #fff;
-    z-index: 1000;
-    border-radius: 0.25rem;
-  }
-  
-  .autocomplete-items div:hover {
-    background-color: #e0f2fe;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 3rem;
+}
+.xray-title {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #3b82f6, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  transition: all 0.3s ease-in-out;
+}
+.xray-title:hover {
+  transform: scale(1.02);
+  letter-spacing: 0.05em;
+}
+.xray-wrapper form {
+  background-color: #f9fafb;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  position: relative;
+}
+.xray-wrapper input[type="file"],
+.xray-wrapper input[type="text"],
+.xray-wrapper textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+#autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  z-index: 50;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+#autocomplete-list div:hover {
+  background: #bfdbfe;
+  cursor: pointer;
+}
+#results pre {
+  background-color: #f3f4f6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 400px;
+  overflow-y: auto;
+}
+button:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+.preview-img,
+#results img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+}
