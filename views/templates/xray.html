@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-12">
+  <h1 class="text-3xl font-bold mb-6">X-ray Upload</h1>
+
+  <form id="uploadForm" action="/upload-image/" method="post" enctype="multipart/form-data"
+        class="bg-white p-6 rounded-lg shadow space-y-4">
+    <input type="file" name="file" accept="image/*" required class="block w-full border p-2 rounded">
+    <textarea name="notes" placeholder="Add notes..." class="w-full border p-2 rounded"></textarea>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Upload</button>
+  </form>
+
+  <div id="results" class="mt-6 hidden">
+    <h2 class="text-xl font-semibold">Results</h2>
+    <pre id="resultsData" class="bg-gray-100 p-4 rounded"></pre>
+  </div>
+</div>
+
+<script>
+  document.getElementById("uploadForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const formData = new FormData(this);
+    const response = await fetch("/upload-image/", { method: "POST", body: formData });
+    const data = await response.json();
+
+    document.getElementById("results").classList.remove("hidden");
+    document.getElementById("resultsData").textContent = JSON.stringify(data, null, 2);
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reports - X-RAI</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}">
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+
+  {% include "navbar.html" %}
+
+  <section class="container mx-auto py-12 px-4 flex-1">
+    <h1 class="text-3xl font-bold mb-8">My Reports</h1>
+
+    {% if reports %}
+      <div class="space-y-10">
+        {% for report in reports %}
+          <div class="bg-white shadow-lg rounded-xl p-6">
+            <h2 class="text-2xl font-semibold mb-2">{{ report.upload_name }}</h2>
+            <p class="text-sm text-gray-500 mb-4">
+              Uploaded by <span class="font-medium">{{ report.doctor }}</span> on {{ report.upload_date }}
+            </p>
+            {% if report.upload_notes %}
+              <p class="mb-4 text-gray-700 italic">“{{ report.upload_notes }}”</p>
+            {% endif %}
+
+            {% if report.images %}
+              <div class="grid md:grid-cols-2 gap-6">
+                {% for img in report.images %}
+                  <div class="border rounded-lg shadow p-4">
+                    <img src="data:image/png;base64,{{ img.image_base64 }}" 
+                         alt="X-ray {{ img.xray_id }}" 
+                         class="rounded-lg mb-3">
+                    <h3 class="text-lg font-semibold">X-ray #{{ img.xray_id }}</h3>
+                    {% if img.bone_name %}
+                      <p class="text-sm text-gray-600">Bone: {{ img.bone_name }}</p>
+                    {% endif %}
+                    <p class="text-sm text-gray-600">
+                      Prediction: {{ img.prediction }}
+                    </p>
+                    <p class="text-sm text-gray-600">
+                      Fracture: 
+                      {% if img.fracture %}
+                        <span class="text-red-600 font-semibold">Yes</span>
+                      {% else %}
+                        <span class="text-green-600 font-semibold">No</span>
+                      {% endif %}
+                    </p>
+                    {% if img.notes %}
+                      <p class="text-sm mt-2 italic">Doctor notes: {{ img.notes }}</p>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="text-gray-500">No images uploaded yet for this report.</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-600">You have no reports yet.</p>
+    {% endif %}
+  </section>
+</body>
+</html>
