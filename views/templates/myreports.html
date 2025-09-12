@@ -51,19 +51,11 @@
               <p class="text-sm italic mt-2">Doctor notes: {{ img.notes }}</p>
               {% endif %}
 
-              {% if img.predictions %}
+              <!-- Raw predictions -->
               <div class="mt-2 text-gray-700">
-                <strong>Predictions:</strong>
-                {% for p in img.predictions %}
-                <div class="border p-2 mb-1 rounded bg-gray-50">
-                  <strong>{{ p.name }}</strong> - Confidence: {{ (p.confidence * 100) | round(1) }}%
-                </div>
-                {% endfor %}
+                <strong>Predictions (raw JSON):</strong>
+                <pre>{{ img.predictions }}</pre>
               </div>
-              {% else %}
-              <p class="text-gray-500 mt-2">No predictions available.</p>
-              {% endif %}
-
             </div>
           </div>
           {% endfor %}
@@ -81,30 +73,34 @@
     {% endif %}
   </section>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".deleteUpload").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      const reportDiv = btn.closest(".report-block");
-      const uploadId = reportDiv.dataset.uploadId;
-      if(!confirm("Are you sure you want to delete this upload? This action cannot be undone.")) return;
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
 
-      try {
-        const resp = await fetch(`/delete-upload/${uploadId}`, { method: "DELETE" });
-        if(resp.ok){
-          alert("Upload deleted successfully.");
-          reportDiv.remove();
-        } else {
-          alert("Failed to delete upload.");
+    // Delete upload
+    document.querySelectorAll(".deleteUpload").forEach(btn => {
+      btn.addEventListener("click", async e => {
+        const block = e.target.closest(".report-block");
+        const uploadId = block.getAttribute("data-upload-id");
+        if (!uploadId) return;
+
+        if (!confirm("Are you sure you want to delete this upload?")) return;
+
+        try {
+          const res = await fetch(`/delete-upload/${uploadId}`, { method: "DELETE" });
+          if (res.ok) block.remove();
+          else {
+            const data = await res.json();
+            alert(data.detail || "Failed to delete upload.");
+          }
+        } catch(err) {
+          console.error(err);
+          alert("Error deleting upload.");
         }
-      } catch(err){
-        console.error(err);
-        alert("Error deleting upload.");
-      }
+      });
     });
+
   });
-});
-</script>
+  </script>
 
 </body>
 </html>

@@ -107,7 +107,7 @@ def upload_image(
             note = image_notes[idx] if len(image_notes) > idx else ""
 
             # Run YOLO model
-            model_results = model(file_path)  # returns a list of results
+            model_results = model(file_path)  
 
             # Convert image to base64 for frontend display
             with open(file_path, "rb") as img_f:
