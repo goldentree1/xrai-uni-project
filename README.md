@@ -1,7 +1,9 @@
 Group_10
 ===============
-
 COSC345-Software enginnering group 10 project repository
+
+### Status:
+[![pipeline status](https://altitude.otago.ac.nz/lyaan760/cosc345-group10-ci/badges/main/pipeline.svg)](https://altitude.otago.ac.nz/lyaan760/cosc345-group10-ci/-/commits/main)
 
 ## Install / run
 
@@ -17,7 +19,7 @@ conda activate cosc345_proj
 pip install "fastapi[standard]" # for web server
 pip install ultralytics # provides yolo AI
 pip install jinja2 # templating engine to make webpages dynamic
-pip install SQLAlchemy # for sql in python  
+pip install SQLAlchemy # for sql in python
 pip install psycopg2 # for interacting with postgresSQL with python
 pip install python-dotenv # for enviroment file
 pip install bcrypt # for encrypting passwords
@@ -26,7 +28,7 @@ pip install requests # for ai api
 pip install markdown
 ```
 
-3. Set up an enviroment file: 
+3. Set up an enviroment file:
 ```
 DB_CONNECTION=replace with database
 DB_HOST=replace with database url
