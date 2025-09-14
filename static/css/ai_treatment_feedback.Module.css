@@ -1,0 +1,112 @@
+/* General Layout */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f9fafc;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+header {
+  background: linear-gradient(135deg, #0077b6, #4a90e2);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Form */
+form textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  resize: vertical;
+}
+
+form button {
+  background: #0077b6;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+form button:hover {
+  background: #005f87;
+}
+
+/* Feedback Styling */
+.feedback-box {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: #f1faff;
+  border-left: 5px solid #0077b6;
+  border-radius: 8px;
+}
+
+.feedback-box h2 {
+  margin-top: 0;
+  color: #0077b6;
+}
+
+/* AI Output Formatting */
+.ai-output {
+  padding: 1rem;
+}
+
+.ai-output strong {
+  color: #005f87;
+}
+
+.ai-output h3 {
+  margin-top: 1.5rem;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.25rem;
+}
+
+.ai-output ul {
+  margin: 0.5rem 0 1rem 1.5rem;
+  padding-left: 1rem;
+}
+
+.ai-output li {
+  margin: 0.4rem 0;
+}
+
+.ai-output em {
+  background: #fff3cd;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #666;
+}

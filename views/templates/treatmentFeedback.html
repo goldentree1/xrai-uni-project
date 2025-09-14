@@ -1,18 +1,36 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>X-ray Feedback Generator</title>
+    <link rel="stylesheet" href="/static/css/ai_treatment_feedback.Module.css">
 </head>
 <body>
-    <h1>X-ray Feedback Generator</h1>
-    <form method="post" action="/feedback">
-        <textarea name="description" rows="5" cols="50" placeholder="Enter X-ray description here"></textarea><br>
-        <button type="submit">Generate Feedback</button>
-    </form>
+    <header>
+        <h1>🩻 X-ray Feedback Generator</h1>
+        <p>Enter your X-ray description below to get AI-powered treatment suggestions.</p>
+    </header>
 
-    {% if result %}
-    <h2>AI Feedback:</h2>
-    <p>{{ result }}</p>
-    {% endif %}
+    <main>
+        <form method="post" action="/feedback">
+            <textarea name="description" rows="5" cols="50" placeholder="Enter X-ray description here..."></textarea><br>
+            <button type="submit">🔍 Generate Feedback</button>
+        </form>
+
+        {% if result %}
+        <div class="feedback-box">
+            <h2>AI Feedback:</h2>
+            <!-- Render AI text as rich HTML -->
+            <div class="ai-output">
+                {{ result | safe }}
+            </div>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>⚕️ Powered by AI — Not a substitute for professional medical advice.</p>
+    </footer>
 </body>
 </html>
