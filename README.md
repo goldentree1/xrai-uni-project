@@ -23,6 +23,7 @@ pip install python-dotenv # for enviroment file
 pip install bcrypt # for encrypting passwords
 pip install itsdangerous # for storing user in session
 pip install requests # for ai api
+pip install markdown
 ```
 
 3. Set up an enviroment file: 
