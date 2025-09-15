@@ -31,7 +31,7 @@ def profile_page(request: Request, user: User = Depends(get_current_user_from_se
 def profile_changepass_page(req:Request, user: User = Depends(get_current_user_from_session)):
     if not user:
         return HTMLResponse("Not logged in", status_code=401)
-    
+
     return templates.TemplateResponse(
         "changepass.html",
         {"request": req, "user": user}

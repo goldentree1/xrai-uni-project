@@ -166,6 +166,8 @@ create table xray_image (
 	image_data bytea
 		constraint xray_image_data_NN not null,
 
+	ai_feedback text,
+
 	-- PK
 	constraint xray_image_PK primary key (xray_id , upload_id),
 
