@@ -3,7 +3,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 from utils.auth import get_current_user
-from database.db import get_db 
+from database.db import get_db
 
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")

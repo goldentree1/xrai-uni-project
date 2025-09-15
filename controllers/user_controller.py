@@ -31,7 +31,7 @@ def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = Non
             raise ValueError("Healthcare provider must be provided for doctor")
         new_doctor = Doctor(
             user_id=db_user.user_id,
-            heathcare_provider=healthcare_provider_id,
+            healthcare_provider=healthcare_provider_id,
             role=specialization
         )
         db.add(new_doctor)
@@ -40,7 +40,7 @@ def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = Non
     if user.patient:
         new_patient = Patient(
             user_id=db_user.user_id,
-            patientnotes=None,  
+            patientnotes=None,
             healthcare_provider_id=patient_healthcare_provider_id
         )
         db.add(new_patient)
