@@ -26,6 +26,7 @@ pip install bcrypt # for encrypting passwords
 pip install itsdangerous # for storing user in session
 pip install requests # for ai api
 pip install markdown
+pip install reportlab
 ```
 
 3. Set up an enviroment file:

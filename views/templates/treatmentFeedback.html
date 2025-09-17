@@ -24,6 +24,13 @@
                 {{ result | safe }}
             </div>
         </div>
+
+            <form method="post" action="/download_pdf">
+                <input type="hidden" name="description" value="{{ description }}">
+                <input type="hidden" name="result" value="{{ result }}">
+                <button type="submit">Download as PDF</button>
+            </form>
+
         {% endif %}
     </main>
 
