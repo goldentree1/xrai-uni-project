@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from datetime import date
 from typing import Optional
 
@@ -33,7 +33,7 @@ class LoginResponse(BaseModel):
     user_id: int
     username: str
     email: str
-    role: str  
+    role: str
 
 class UserResponse(BaseModel):
     # user_id: int

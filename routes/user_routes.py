@@ -155,7 +155,7 @@ def update_profile(
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
 
-    #updating the UserAuth table email
+    # updating the UserAuth table email
     UserAuth_FK = db.query(UserAuth).filter(UserAuth.user_id == user.user_id).first()
 
     # updates
@@ -176,7 +176,6 @@ def update_profile(
     db.refresh(user)
     if UserAuth_FK:
         db.refresh(UserAuth_FK)
-
 
     # update session
     role = "doctor" if user.doctor else "patient"
