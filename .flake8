@@ -1,5 +1,5 @@
 [flake8]
-extend-ignore = E203,E501,E302
+extend-ignore = E203,E501,E302,E712
 exclude =
     .git,
     __pycache__,
