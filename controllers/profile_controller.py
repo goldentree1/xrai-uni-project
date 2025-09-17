@@ -28,7 +28,7 @@ def profile_page(request: Request, user: User = Depends(get_current_user_from_se
     )
 
 @router.get("/profile/changepass", response_class=HTMLResponse)
-def profile_changepass_page(req:Request, user: User = Depends(get_current_user_from_session)):
+def profile_changepass_page(req: Request, user: User = Depends(get_current_user_from_session)):
     if not user:
         return HTMLResponse("Not logged in", status_code=401)
 

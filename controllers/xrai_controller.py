@@ -13,7 +13,6 @@ from models.user_model import User
 from models.upload_model import Upload, UploadAccess, XrayImage
 from models.yolo_model import model
 from utils.auth import get_current_user
-from fastapi import Form
 
 
 router = APIRouter()
@@ -107,7 +106,7 @@ def upload_image(
             note = image_notes[idx] if len(image_notes) > idx else ""
 
             # Run YOLO model
-            model_results = model(file_path)  
+            model_results = model(file_path)
 
             # Convert image to base64 for frontend display
             with open(file_path, "rb") as img_f:
@@ -136,9 +135,7 @@ def upload_image(
     except Exception as e:
         db.rollback()
         return {"status": "error", "detail": str(e)}
-    
 
-    
 
 @router.post("/update-image-notes/")
 def update_image_notes(
