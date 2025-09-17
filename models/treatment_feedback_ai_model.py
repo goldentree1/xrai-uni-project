@@ -15,7 +15,7 @@ def generate_treatment_feedback(description: str) -> str:
         "contents": [
             {
                 "parts": [
-                    {"text": f"Patient X-ray description: {description}\nProvide treatment suggestions:"}
+                    {"text": f"Patient X-ray description: {description}\nProvide comprehensive treatment suggestions (if you pose a question in the feedback answer it as well):"}
                 ]
             }
         ]
