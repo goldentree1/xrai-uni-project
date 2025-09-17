@@ -8,8 +8,9 @@ from database.db import get_db
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")
 
+
 @router.get("/", response_class=HTMLResponse)
-def home(request: Request, db: Session = Depends(get_db), current_user = Depends(get_current_user)):
+def home(request: Request, db: Session = Depends(get_db), current_user=Depends(get_current_user)):
 
     return templates.TemplateResponse(
         "homepage.html",
@@ -19,5 +20,4 @@ def home(request: Request, db: Session = Depends(get_db), current_user = Depends
             "title": "X-Ray Scanner",
             "db": db
         }
-)
-
+        )

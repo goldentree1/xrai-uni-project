@@ -73,7 +73,6 @@ def my_reports_page(
     )
 
 
-
 @router.delete("/delete-upload/{upload_id}")
 def delete_upload(upload_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     if not current_user or not getattr(current_user, "patient", False):
