@@ -24,7 +24,7 @@ def main():
     #Arguments passed when starting
     parser = argparse.ArgumentParser(description=" Training a YOLO model pass --epoch")
     parser.add_argument("--epoch", type=int, default=50)
-    parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--batch", type=float, default=16)
     args = parser.parse_args()
 
     #Path and file management
