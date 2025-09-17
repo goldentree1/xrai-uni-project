@@ -50,7 +50,7 @@ from pathlib import Path
 def train(model: YOLO, epoch:int, base : Path,  out_dir: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     dataPath = base/'data.yaml'
-    _ = model.train(data= dataPath, epochs= epoch, patience = int(epoch/2) , resume = True)
+    _ = model.train(data= dataPath, epochs= epoch, patience = int(epoch/2))
     model.save(str(out_dir / f"yolo11n-{dt.now().strftime('(%Y-%m-%d)-(%H:%M:%S)')}.pt"))
 
 
