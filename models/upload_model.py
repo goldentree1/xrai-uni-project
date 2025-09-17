@@ -1,5 +1,4 @@
 from sqlalchemy import Column, Integer, String, Text, Date, Boolean, ForeignKey, LargeBinary
-from sqlalchemy.orm import relationship
 from database.db import Base
 import os
 
