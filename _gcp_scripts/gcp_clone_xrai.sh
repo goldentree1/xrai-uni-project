@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # this file lives on the GCP server at /opt/XRAI. Must be run as root
+set -e
 
 mkdir -p /opt/XRAI
 cd /opt/XRAI
