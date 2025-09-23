@@ -20,4 +20,6 @@ pip install reportlab
 # Install PyTorch for CPU
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
+pip install polars # i seemed to need this on GCP?
+
 echo "All packages installed successfully!"
