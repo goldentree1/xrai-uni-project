@@ -8,34 +8,61 @@
 <body>
   <h1>All Users</h1>
 
-  <div style="display: flex; gap: 50px;">
-    <!-- Doctors -->
-    <div>
-      <h2>Doctors</h2>
-      {% if doctors %}
-        <ul>
-          {% for doc in doctors %}
-            <li>{{ doc.first_name }} {{ doc.last_name }} ({{ doc.email }})</li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p>No doctors found.</p>
-      {% endif %}
-    </div>
-
-    <!-- Patients -->
-    <div>
-      <h2>Patients</h2>
-      {% if patients %}
-        <ul>
-          {% for pat in patients %}
-            <li>{{ pat.first_name }} {{ pat.last_name }} ({{ pat.email }})</li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p>No patients found.</p>
-      {% endif %}
-    </div>
+<div style="display: flex; gap: 50px;">
+  <!-- Doctors -->
+  <div>
+    <h2>Doctors</h2>
+    {% if doctors %}
+      <ul>
+        {% for doc in doctors %}
+          <li>
+            <a class="chat-link" href="#" data-other-user-id="{{ doc.user_id }}">
+              {{ doc.first_name }} {{ doc.last_name }} ({{ doc.email }})
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No doctors found.</p>
+    {% endif %}
   </div>
+
+  <!-- Patients -->
+  <div>
+    <h2>Patients</h2>
+    {% if patients %}
+      <ul>
+        {% for pat in patients %}
+          <li>
+            <a class="chat-link" href="#" data-other-user-id="{{ pat.user_id }}">
+              {{ pat.first_name }} {{ pat.last_name }} ({{ pat.email }})
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No patients found.</p>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  fetch("/users/me")
+    .then(res => res.json())
+    .then(data => {
+      const loggedInUserId = data.user_id;
+
+      // Add click handler instead of changing href
+      document.querySelectorAll(".chat-link").forEach(link => {
+        const otherUserId = link.dataset.otherUserId;
+        link.addEventListener("click", e => {
+          e.preventDefault();
+          window.location.href = `/messages/chat/${loggedInUserId}/${otherUserId}`;
+        });
+      });
+    })
+    .catch(err => console.error("Failed to get logged-in user:", err));
+</script>
+
 </body>
 </html>
