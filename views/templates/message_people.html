@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Users</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <h1>All Users</h1>
+
+  <div style="display: flex; gap: 50px;">
+    <!-- Doctors -->
+    <div>
+      <h2>Doctors</h2>
+      {% if doctors %}
+        <ul>
+          {% for doc in doctors %}
+            <li>{{ doc.first_name }} {{ doc.last_name }} ({{ doc.email }})</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No doctors found.</p>
+      {% endif %}
+    </div>
+
+    <!-- Patients -->
+    <div>
+      <h2>Patients</h2>
+      {% if patients %}
+        <ul>
+          {% for pat in patients %}
+            <li>{{ pat.first_name }} {{ pat.last_name }} ({{ pat.email }})</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No patients found.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
