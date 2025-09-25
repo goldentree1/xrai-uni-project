@@ -1,8 +1,8 @@
 __pycache__
 .env
 /database/data
+/AI/runs
 /AI/test
 /AI/train
 /AI/valid
-/AI/runs
 /AI/vis_compare
