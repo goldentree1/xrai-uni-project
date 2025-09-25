@@ -27,9 +27,10 @@ def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
     xrayList = []
     if user_session['user_id']:
         sql = text("""
-            SELECT u.*
+            SELECT u.*, us.first_name, us.last_name
             FROM upload u
             JOIN doctors d ON u.upload_owner = d.user_id
+            JOIN users us ON d.user_id = us.user_id
             WHERE d.healthcare_provider = (
                 SELECT healthcare_provider
                 FROM doctors
