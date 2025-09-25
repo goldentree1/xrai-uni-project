@@ -9,9 +9,22 @@ from models.user_model import User
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")
 
+'''
+Fuction: Returns a list of all xray uploads from the healtcare provider the doctor works for
 
+Params:
+    request: Request
+        used to get session infomation specificly the user_id
+    db: Session
+        A database connection session used to execute a query to collect all the uploads from a doctors healthcare provider
+
+Returns:
+    xrayList: list
+        a list containing the all the upload table data. or empty if an error occurs.
+'''
 def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
     user_session = request.session.get("user")
+    xrayList = []
     if user_session['user_id']:
         sql = text("""
             SELECT u.*
@@ -25,14 +38,17 @@ def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
         """)
 
         try:
+            #Executes the query above and returns all results from the upload table.
             results = db.execute(sql, {"doctor_id": user_session['user_id']})
-            return results.fetchall()
+            xrayList = results.fetchall()
+            return xrayList
         except Exception as e:
             print(f"Failed to return xray list: {e}")
-            return []
+            return xrayList
     else:
         print("user_id not found in session")
-        return []
+        return xrayList
+
 
 @router.get("/patients", response_class=HTMLResponse)
 def profile_page(request: Request, xray_info = Depends(get_xray_list)):
