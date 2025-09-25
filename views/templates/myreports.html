@@ -29,8 +29,12 @@
         <div class="grid md:grid-cols-2 gap-6">
           {% for img in report.images %}
           <div class="border rounded-lg shadow p-4 flex flex-col">
-            <img src="data:image/png;base64,{{ img.image_base64 }}" alt="X-ray {{ img.xray_id }}" class="rounded-lg mb-3 max-h-80 object-contain" />
+            <!-- X-ray Image -->
+            <img src="data:image/png;base64,{{ img.image_base64 }}" 
+                 alt="X-ray {{ img.xray_id }}" 
+                 class="rounded-lg mb-3 max-h-80 object-contain" />
 
+            <!-- Image Info -->
             <div class="flex-1">
               <h3 class="text-lg font-semibold mb-1">X-ray #{{ img.xray_id }}</h3>
 
@@ -51,11 +55,46 @@
               <p class="text-sm italic mt-2">Doctor notes: {{ img.notes }}</p>
               {% endif %}
 
-              <!-- Raw predictions -->
+              <!-- YOLO Predictions -->
               <div class="mt-2 text-gray-700">
-                <strong>Predictions (raw JSON):</strong>
-                <pre>{{ img.predictions }}</pre>
+                <strong>Predictions:</strong>
+                <div id="predictions-{{ img.xray_id }}"></div>
+                <script>
+                  (function() {
+                    const container = document.getElementById("predictions-{{ img.xray_id }}");
+                    let raw = `{{ img.predictions | safe }}`;
+                    let preds = [];
+
+                    try {
+                      // Remove outer [" ... "] wrapper if present
+                      if (raw.startsWith('["') && raw.endsWith('"]')) {
+                        raw = raw.slice(2, -2).replace(/\\"/g, '"'); // unescape inner quotes
+                      }
+
+                      // Parse the cleaned JSON string
+                      preds = JSON.parse(raw);
+
+                      // Render each prediction
+                      preds.forEach(p => {
+                        const div = document.createElement("div");
+                        div.className = "border p-2 mb-1 rounded bg-gray-50";
+                        div.innerHTML = `<strong>${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
+                                         Box: x1:${p.box.x1.toFixed(1)}, y1:${p.box.y1.toFixed(1)}, x2:${p.box.x2.toFixed(1)}, y2:${p.box.y2.toFixed(1)}`;
+                        container.appendChild(div);
+                      });
+
+                    } catch(e) {
+                      // Fallback: show raw string
+                      const pre = document.createElement("pre");
+                      pre.className = "border p-2 rounded bg-gray-50 text-sm overflow-x-auto";
+                      pre.textContent = raw;
+                      container.appendChild(pre);
+                      console.error("Failed to parse predictions for xray {{ img.xray_id }}", e);
+                    }
+                  })();
+                </script>
               </div>
+
             </div>
           </div>
           {% endfor %}
@@ -75,7 +114,6 @@
 
   <script>
   document.addEventListener("DOMContentLoaded", () => {
-
     // Delete upload
     document.querySelectorAll(".deleteUpload").forEach(btn => {
       btn.addEventListener("click", async e => {
@@ -98,7 +136,6 @@
         }
       });
     });
-
   });
   </script>
 

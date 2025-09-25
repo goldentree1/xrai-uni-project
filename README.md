@@ -16,17 +16,8 @@ conda activate cosc345_proj
 ```
 2. Install dependencies:
 ```bash
-pip install "fastapi[standard]" # for web server
-pip install ultralytics # provides yolo AI
-pip install jinja2 # templating engine to make webpages dynamic
-pip install SQLAlchemy # for sql in python
-pip install psycopg2 # for interacting with postgresSQL with python
-pip install python-dotenv # for enviroment file
-pip install bcrypt # for encrypting passwords
-pip install itsdangerous # for storing user in session
-pip install requests # for ai api
-pip install markdown
-pip install reportlab
+bash setup.sh
+# if you install new dependencies, add them to setup.sh please :-)
 ```
 
 3. Set up an enviroment file:
@@ -52,6 +43,14 @@ The home page should be available at [http://127.0.0.1:8000/](http://127.0.0.1:8
 To test the AI image detector, send a post request with image file to [http://127.0.0.1:8000/upload-image](http://127.0.0.1:8000/upload-image). You can do that with this command (the AI should detect a "humerus fracture" with the test image I've provided):
 ```
 curl -X POST "http://127.0.0.1:8000/upload-image/"   -H "accept: application/json"   -H "Content-Type: multipart/form-data"   -F "file=@uploads/test_img.png"
+```
+
+### Deployment
+```bash
+# SSH_KEY must be in /home/gitlabci/.ssh/authorized_keys on GCP
+# REPO_URL is your URL to clone the project from GitBucket
+ssh -i "$SSH_KEY" gitlabci@35.189.26.151 \
+"sudo REPO_URL='$REPO_URL' /opt/XRAI/clone_xrai.sh"
 ```
 
 ## Project Structure

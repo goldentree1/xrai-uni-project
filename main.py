@@ -1,8 +1,8 @@
-from fastapi import FastAPI, Request, Depends
+from fastapi import FastAPI, Request
 from starlette.middleware.sessions import SessionMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 import os
@@ -16,7 +16,8 @@ from controllers import (
     signup_page_controller,
     profile_controller,
     treatment_feedback_controller,
-    myreports_controller
+    myreports_controller,
+    messages_controller
 )
 from routes.user_routes import router as user_router
 
@@ -24,6 +25,11 @@ load_dotenv()
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# Serve favicon from /static
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    return FileResponse(os.path.join("static", "favicon.ico"))
 
 app.add_middleware(
     SessionMiddleware,
@@ -41,6 +47,7 @@ app.include_router(signup_page_controller.router)
 app.include_router(profile_controller.router)
 app.include_router(treatment_feedback_controller.router)
 app.include_router(myreports_controller.router)
+app.include_router(messages_controller.router)
 app.include_router(user_router)
 
 templates = Jinja2Templates(directory="views/templates")

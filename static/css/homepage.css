@@ -49,9 +49,9 @@
 .homepage-grid {
   display: grid;
   gap: 2rem;
-  width: 80%;
+  width: 100%;
   justify-items: center; 
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 0.5fr));
 }
 
 .patient-grid {

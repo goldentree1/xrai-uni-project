@@ -2,8 +2,6 @@ from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime
 from sqlalchemy.sql import func
 from database.db import Base
 import os
-from models.user_model import User  # ensure User is imported before
-
 
 class UserAuth(Base):
     __tablename__ = "user_auth"

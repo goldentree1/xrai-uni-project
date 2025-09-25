@@ -5,8 +5,6 @@ from models.user_model import HealthcareProvider
 from sqlalchemy.orm import Session
 from database.db import get_db
 
-
-
 router = APIRouter()
 
 # Define templates here, no need to import from main

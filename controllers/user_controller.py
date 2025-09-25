@@ -1,10 +1,7 @@
 from sqlalchemy.orm import Session
 from models.user_model import User, Doctor, Patient
-from models.user_schema import UserCreate, UserSignup
+from models.user_schema import UserCreate
 from sqlalchemy import func
-
-import bcrypt
-from models.user_auth_model import UserAuth
 
 def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = None, patient_healthcare_provider_id: int = None, specialization: str = "") -> User:
 
@@ -12,7 +9,7 @@ def create_user(db: Session, user: UserCreate, healthcare_provider_id: int = Non
     new_id = max_id + 1
 
     db_user = User(
-        user_id = new_id,
+        user_id=new_id,
         first_name=user.first_name,
         last_name=user.last_name,
         date_of_birth=user.date_of_birth,

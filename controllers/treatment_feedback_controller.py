@@ -7,9 +7,6 @@ import tempfile
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, ListFlowable, ListItem
 from reportlab.lib.pagesizes import A4
-from reportlab.lib import colors
-
-
 
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")
@@ -44,10 +41,9 @@ async def download_pdf(description: str = Form(...), result: str = Form(...)):
 
     # Styles
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="SectionHeading", fontSize=14, leading=18, spaceAfter=12, textColor=colors.darkblue))
-    styles.add(ParagraphStyle(name="SubHeading", fontSize=12, leading=16, spaceAfter=8, textColor=colors.darkred))
+    styles.add(ParagraphStyle(name="SectionHeading", fontSize=14, leading=18, spaceAfter=12))
+    styles.add(ParagraphStyle(name="SubHeading", fontSize=12, leading=16, spaceAfter=8))
     styles.add(ParagraphStyle(name="CustomBodyText", fontSize=11, leading=16, spaceAfter=6))
-    
     story = []
 
     # Title

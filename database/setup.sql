@@ -6,6 +6,7 @@ drop table if exists patient cascade;
 drop table if exists upload cascade;
 drop table if exists upload_access cascade;
 drop table if exists xray_image cascade;
+drop table if exists messages cascade;
 
 create table users (
 	user_id int, --PK so forced to be unique.
@@ -174,10 +175,28 @@ create table xray_image (
 	constraint xray_image_uploadID_FK
 		foreign key (upload_id) references upload(upload_id)
 
-
-
-
 );
+
+
+create table messages (
+    message_id serial,
+    sender_id integer
+        constraint message_sender_id_NN not null,
+    receiver_id integer
+        constraint message_receiver_id_NN not null,
+    content text,
+    send_time timestamp default CURRENT_TIMESTAMP,
+
+    -- PK
+    constraint message_PK primary key (message_id),
+
+    -- FKs
+    constraint message_sender_userid_FK
+        foreign key (sender_id) references users(user_id),
+    constraint message_receiver_userid_FK
+        foreign key (receiver_id) references users(user_id)
+);
+
 
 INSERT INTO lyaan760.healthcare_provider (healthcare_name,healthcare_address,healthcare_phone) VALUES
 	 ('University of Otago Student Health','Walsh Street and, Albany Street, Dunedin North, Dunedin 9016','034798212'),
