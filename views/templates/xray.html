@@ -6,6 +6,7 @@
   <title>X-RAI - X-ray Upload</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="{{ url_for('static', path='css/xray.css') }}">
+  <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
 
@@ -45,6 +46,23 @@
       <div id="results" class="mt-8 hidden"></div>
     </div>
   </div>
+
+<script>
+  function normalizeXraiJson(rawJson) {
+    const json = JSON.parse(JSON.stringify(rawJson));
+    json.results.forEach(result => {
+        let preds = result.predictions;
+        if (Array.isArray(preds) && preds.length === 1 && typeof preds[0] === 'string') {
+            try { preds = JSON.parse(preds[0]); } 
+            catch(e){ console.error(e); preds = []; }
+        }
+        preds = preds.map(p => typeof p === 'string' ? JSON.parse(p) : p);
+        result.predictions = preds;
+    });
+    return json;
+}
+
+</script>
 
 <script>
 // --- Patient search autocomplete ---
@@ -197,6 +215,32 @@ uploadForm.addEventListener("submit", async (event) => {
       `;
       resultsDiv.appendChild(div);
     });
+
+    // --- BOUNDING BOXES ---
+    const xraiWrapper = document.createElement("div");
+    xraiWrapper.className = "mt-8";
+    xraiWrapper.innerHTML = `
+      <h3 class="text-lg font-semibold mb-2">Bounding Box Visualization</h3>
+      <div id="xrai-container" class="mx-auto relative inline-block bg-gray-800"></div>
+    `;
+    resultsDiv.appendChild(xraiWrapper);
+
+    // need to convert the stringified predicitions from DB to object for my fxraiImg()
+    const rawJson = {
+      file: "upload",
+      results: data.results.map(r => {
+        let predictions = [];
+        try { predictions = JSON.parse(r.predictions || "[]"); } 
+        catch(e){ console.error("Invalid JSON", e); }
+        return { predictions };
+      })
+    };
+    const normalizedJson = normalizeXraiJson(rawJson);
+
+    if (data.results.length > 0) {
+      const firstImg = `data:image/png;base64,${data.results[0].image_base64}`;
+      xraiImg(document.getElementById("xrai-container"), normalizedJson, firstImg);
+    }
 
     // Save individual image notes
     resultsDiv.querySelectorAll(".saveImageNotes").forEach(btn => {
