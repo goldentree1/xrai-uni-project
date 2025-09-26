@@ -22,7 +22,7 @@
             <div class="bg-white shadow-lg rounded-xl p-6 flex flex-col items-center">
                 <div class="mb-4">
                     <!-- Placeholder avatar -->
-                    <img src="{{ user.avatar_url if user.avatar_url else url_for('static', path='images/avatar-placeholder.png') }}"
+                    <img src="{{ user.avatar_url if user.avatar_url else url_for('static', path='images/avatar-placeholder.svg') }}"
                         alt="Avatar" class="w-24 h-24 rounded-full border-2 border-blue-600">
                 </div>
                 <h2 class="text-xl font-semibold text-gray-700">{{ user.first_name }} {{ user.last_name }}</h2>
