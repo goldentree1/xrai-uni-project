@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile Dashboard - X-RAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -12,33 +13,50 @@
 
     {% include "navbar.html" %}
 
-    <section class="search-wrapper py-10 px-6 max-w-2xl mx-auto">
-        <div class="Display patients">
-            <template patientTemplate>
-                <div class="patientInfo">
-                    <div class="words">
-                        <div class="firstName"></div>
-                        <div class="lastName"></div>
-                        <div class="dateOfBrith"></div>
-                        <div class="address"></div>
-                        <div class="email"></div>
-                        <div class="gender"></div>
-                        <div class="username"></div>
-                    </div>
-                    <div class="images"></div>
+
+    <div class="xray-main">
+
+        <div class="xray-sidepannel">
+                <h3 class="font-semibold mb-3">Filter Results</h3>
+                <div class="xray-search">
+                    <input type="search" placeholder="Search uploads..." class="w-full p-2 border rounded">
                 </div>
-            </template>
+
+                <div class="panel-section mt-4">
+                    <h4 class="font-semibold mb-2">Recent</h4>
+                    <ul class="space-y-2">
+                        <li class="text-sm text-gray-700">Last 7 days</li>
+                        <li class="text-sm text-gray-700">Last 30 days</li>
+                    </ul>
+                </div>
+
+                <div class="panel-section mt-4">
+                    <h4 class="font-semibold mb-2">Doctors</h4>
+                    <ul class="space-y-2">
+                        {% for doc in doctors %}
+                        <li class="text-sm text-gray-700">{{doc}}</li>
+                         {% endfor %}
+                    </ul>
+                </div>
+        </div>
+        <div class="xray-content">
+        {% for x in xray %}
+
+                <div class = 'xray-container'>
+                        <div class = 'xray-card'>
+                            <div class="xray-info">
+                                <div class="xray-id">{{x.id}}</div>
+                                <div class="xray-name">{{x.name}}</div>
+                                <div class="xray-doctor">{{x.doctor}}</div>
+                                <div class="xray-date">{{x.date}}</div>
+                            </div>
+                        </div>
+                </div>
+
+
+        {% endfor %}
         </div>
 
-        <ul class="divide-y">
-            {% for p in patients %}
-            <li class="py-2">
-                <a href="/patients/{{ p.user_id }}" class="text-blue-700 hover:underline">{{ p.full_name }}</a>
-            </li>
-            <li class="py-2 text-slate-500">No patients found.</li>
-            {% endfor %}
-        </ul>
-    </section>
 </body>
 
 </html>

@@ -25,9 +25,13 @@ Returns:
 def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
     user_session = request.session.get("user")
     xrayList = []
-    if user_session['user_id']:
+    if user_session and 'user_id' in user_session:
         sql = text("""
-            SELECT u.*, us.first_name, us.last_name
+            SELECT u.upload_id,
+                   u.upload_name,
+                   u.upload_date,
+                   us.first_name,
+                   us.last_name
             FROM upload u
             JOIN doctors d ON u.upload_owner = d.user_id
             JOIN users us ON d.user_id = us.user_id
@@ -44,23 +48,52 @@ def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
             xrayList = results.fetchall()
             return xrayList
         except Exception as e:
-            print(f"Failed to return xray list: {e}")
+            print(f"DB Failed to return xray list: {e}")
             return xrayList
     else:
         print("user_id not found in session")
         return xrayList
 
 
-@router.get("/patients", response_class=HTMLResponse)
-def profile_page(request: Request, xray_info = Depends(get_xray_list)):
+def format_xray_list(xray_list : list) -> list:
+    if xray_list == [] or not xray_list:
+        return []
 
-    if not xray_info:
+    returnList = []
+    doctorList = []
+    for item in xray_list:
+        doctor = f"{item[3]} {item[4]}"
+        if doctor not in doctorList:
+            doctorList.append(doctor)
+        formated_dict = {
+            "id": item[0],
+            "name": item[1],
+            "doctor" : doctor,
+            "date": item[2].strftime("%Y-%m-%d")
+        }
+        returnList.append(formated_dict)
+
+    return returnList, doctorList
+
+
+
+
+@router.get("/patients", response_class=HTMLResponse)
+def profile_page(request: Request, xray_unformmated = Depends(get_xray_list)):
+
+    if not xray_unformmated:
         return HTMLResponse("Not logged in", status_code=401)
 
-    print(xray_info)
-
+    formatted_xray_list , doctor_list = format_xray_list(xray_unformmated)
+    # Fields to display
+    # upload_id , Upload_name, doctor: first_name + last_name , Upload_date.
     return templates.TemplateResponse(
         "patients.html",
-        {"request": request}
+        {
+         "request": request,
+         "xray": formatted_xray_list,
+         "doctors": doctor_list
+
+        }
     )
 
