@@ -194,8 +194,15 @@ def patients_xray_page(xrayId, request: Request, db:Session = Depends(get_db)):
         permission = check_xray_permission(xrayId, user_session['user_id'], user_session['role'] == 'doctor',db)
         if permission:
             upload_details, xray_list =fetch_xray_byID(xrayId, db)
-            print(upload_details)
-            print(xray_list)
+            return templates.TemplateResponse(
+                "patientxrays.html",
+                {
+                "request": request,
+                "xrayList": xray_list,
+                "uploadDetails": upload_details
+
+                }
+            )
         else:
             return templates.TemplateResponse(
                 "404.html",

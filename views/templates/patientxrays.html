@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Dashboard - X-RAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    {% include "navbar.html" %}
+
+
+    <div class="xray-main">
+        <div class ="xray-image">
+            <img src="/static/images/xray-sample.jpg">
+        </div>
+        <div class = "xray-infomation">
+            <div class = "xray-titleblock">
+                <div> upload_id </div>
+                <div> upload_name </div>
+                <div> uplload_date </div>
+            </div>
+            <div class="upload-details">
+                <div class="upload-title">
+                    Upload notes:
+                </div>
+                <div class="upload-notes">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis adipisci nam, sed nostrum reprehenderit alias at vero facilis autem corrupti modi provident asperiores saepe veritatis! Perferendis pariatur architecto in excepturi?
+                </div>
+
+            </div>
+            <div class="image-details">
+                <div class="image-title">
+                    Image notes:
+                </div>
+                <div class="image-notes">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis adipisci nam, sed nostrum reprehenderit alias at vero facilis autem corrupti modi provident asperiores saepe veritatis! Perferendis pariatur architecto in excepturi?
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+</body>
+
+</html>
