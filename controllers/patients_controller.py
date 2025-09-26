@@ -89,9 +89,82 @@ def format_xray_list(xray_list : list) -> list:
 
 
 
+def check_xray_permission(xray_id:int , user_id:int, doctor:bool ,db: Session) -> bool:
+    permission = False
+    #If they are a doctor just check if they are the same healthcare provider
+    if doctor:
+        try:
+            sql = text("""
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM upload u
+                    JOIN doctors d_owner ON u.upload_owner = d_owner.user_id
+                    JOIN doctors d_checker ON d_checker.user_id = :doctor_id
+                    WHERE u.upload_id = :xray_id
+                    AND d_owner.healthcare_provider = d_checker.healthcare_provider
+                ) AS same_provider;
+            """)
+            results = db.execute(sql, {"doctor_id": user_id, "xray_id": xray_id})
+            permission = results.fetchone()[0]
+            #Permission granted return early
+            if permission:
+                return permission
+
+        except Exception as e:
+            print(f"Failed to get DB {e}")
+
+    #Users and Doctors who have been shared acess
+    try:
+        sql = text("""
+            SELECT EXISTS (
+                SELECT 1
+                FROM upload
+                WHERE upload_id = :xray_id
+                AND upload_owner = :user_id
+            ) AS is_owner;
+        """)
+
+        results = db.execute(sql, {"user_id": user_id, "xray_id": xray_id})
+        permission = results.fetchone()[0]
+
+
+    except Exception as e:
+        print(f"DB error in fetching users_acess {e}")
+
+
+
+    return permission
+
+def fetch_xray_byID(xray_id:int, db:Session) -> list:
+    if xray_id:
+        try:
+            sql = text("""
+                SELECT *
+                FROM upload
+                WHERE upload_id = :xray_id ;
+            """)
+            results = db.execute(sql, {"xray_id": xray_id})
+            upload_list = results.fetchone()
+
+            sql = text("""
+                SELECT *
+                FROM xray_image
+                WHERE upload_id = :xray_id ;
+            """)
+            results = db.execute(sql, {"xray_id": xray_id})
+            xray_image_list = results.fetchall()
+
+            return upload_list, xray_image_list
+
+        except Exception as e:
+            print(f"Database error fetch_xray_byID : {e}")
+
+    return [], []
+
+
 
 @router.get("/patients", response_class=HTMLResponse)
-def profile_page(request: Request, xray_unformmated = Depends(get_xray_list)):
+def patients_page(request: Request, xray_unformmated = Depends(get_xray_list)):
 
     if not xray_unformmated:
         return HTMLResponse("Not logged in", status_code=401)
@@ -109,3 +182,25 @@ def profile_page(request: Request, xray_unformmated = Depends(get_xray_list)):
         }
     )
 
+
+@router.get("/patients/{xrayId}", response_class=HTMLResponse)
+def patients_xray_page(xrayId, request: Request, db:Session = Depends(get_db)):
+    permission = False
+    user_session = request.session.get("user")
+
+    #Check that user_id and role are in user_session making sure its not malformed
+    if user_session and 'user_id' in user_session and 'role' in user_session:
+        # Checking if the user has permission to access the patientdata to avoid path traversal
+        permission = check_xray_permission(xrayId, user_session['user_id'], user_session['role'] == 'doctor',db)
+        if permission:
+            upload_details, xray_list =fetch_xray_byID(xrayId, db)
+            print(upload_details)
+            print(xray_list)
+        else:
+            return templates.TemplateResponse(
+                "404.html",
+                {"request": request},
+                status_code=404
+            )
+    else:
+        return HTMLResponse("Not logged in", status_code=401)

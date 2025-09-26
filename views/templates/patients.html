@@ -44,23 +44,18 @@
 
         <div class="xray-content">
         {% for x in xray %}
-
-                <!-- add data attributes for filtering -->
-                <div class='xray-container' data-date="{{x.date}}" data-doctor="{{x.doctor}}">
-                        <div class = 'xray-card'>
-                            <div class="xray-info">
-                                <div class="xray-id">{{x.id}}</div>
-                                <div class="xray-name">{{x.name}}</div>
-                                <div class="xray-doctor">{{x.doctor}}</div>
-                                <div class="xray-date">{{x.date}}</div>
-                            </div>
-                        </div>
-                </div>
-
-
+                <div class='xray-container' data-id="{{x.id}}" data-date="{{x.date}}" data-doctor="{{x.doctor}}">
+                         <div class = 'xray-card' >
+                             <div class="xray-info">
+                                 <div class="xray-id">{{x.id}}</div>
+                                 <div class="xray-name">{{x.name}}</div>
+                                 <div class="xray-doctor">{{x.doctor}}</div>
+                                 <div class="xray-date">{{x.date}}</div>
+                             </div>
+                         </div>
+                 </div>
         {% endfor %}
         </div>
-
     </div>
 
 
@@ -155,6 +150,21 @@
   setActive(dateButtons, 'range', 'all');
   setActive(doctorButtons, 'doctor', 'all');
   applyFilters();
+
+  // make cards clickable -> navigate to currentPath/<id>
+  document.querySelectorAll('.xray-card').forEach(card => {
+    // show pointer
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      const container = card.closest('.xray-container');
+      const id = container?.dataset.id;
+      if (!id) return;
+      // build url: remove trailing slash then append id
+      const base = window.location.pathname.replace(/\/+$/, '');
+      window.location.href = `${base}/${id}`;
+    });
+  });
+
 })();
 </script>
 
