@@ -54,7 +54,19 @@ def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
         print("user_id not found in session")
         return xrayList
 
+'''
+Fuction: Returns a list containing a formated dict of the database result and a list of doctors
 
+Params:
+    xray_list: list
+        a list containing the all the upload table data from the database that is unformatted.
+
+Returns:
+    returnList: list
+        a list containing a dict of xray uploads with id,name,doctor and date
+    doctor: list
+        a list of the unique first + last name of doctors
+'''
 def format_xray_list(xray_list : list) -> list:
     if xray_list == [] or not xray_list:
         return []

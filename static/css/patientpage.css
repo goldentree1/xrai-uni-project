@@ -65,7 +65,7 @@
 
 /* Side panel */
 .xray-sidepannel {
-  width: 260px;
+  width: 350px;
   min-width: 200px;
   background: #ffffff;
   border-right: 1px solid #e5e7eb;
@@ -73,6 +73,7 @@
   box-sizing: border-box;
   position: sticky;
   overflow-y: auto;
+  min-height: 100vh;
 }
 
 /* Main content */
@@ -80,4 +81,26 @@
   flex: 1 1 auto;
   min-width: 0;
 }
+
+/* filter button look */
+.filter-button {
+  display: inline-block;
+  margin: 0 .25rem .25rem 0;
+  padding: .35rem .5rem;
+  border-radius: .25rem;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.filter-button:hover { background: #f3f4f6; }
+
+/* active state */
+.active-filter {
+  border-color: #2563eb;
+}
+
+
+.xray-main { align-items: stretch; }
+.xray-sidepannel { align-self: stretch; }
 
