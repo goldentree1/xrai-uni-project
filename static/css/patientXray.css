@@ -1,0 +1,141 @@
+/* Page layout for single-xray view */
+.xray-xraypage {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+/* Left image block — full white background */
+.xray-image-block {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid #e5e7eb;
+  width: 45%;              /* adjust width as needed */
+  min-width: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  height: 85vh;
+}
+
+.xray-image-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.xray-image-inner img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+  border: .1rem solid #2563eb;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.12);
+}
+
+/* Right info column */
+.xray-info-block {
+  width: 55%;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Title row: inline items */
+.xray-titleblock {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: transparent;
+  padding: 0.5rem 0;
+  flex-wrap: wrap;
+}
+
+
+
+/* section titles */
+.section-title {
+  font-weight: 600;
+  margin-bottom: .5rem;
+  display: inline-block;
+}
+
+/* notes inputs */
+.notes-input {
+  width: 100%;
+  padding: .75rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  resize: vertical;
+  font-size: .95rem;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.notes-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
+}
+
+/* Save button block */
+.save-block {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: .5rem;
+  align-items: center;
+}
+
+/* button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem .75rem;
+  border-radius: .375rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+/* primary */
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 1px 2px rgba(37,99,235,0.2);
+}
+
+.btn-primary:hover {
+  background: #1f4fc4;
+  border-color: #1f4fc4;
+}
+
+/* secondary (link-like cancel) */
+.btn-secondary {
+  background: transparent;
+  color: #374151;
+  border: 1px solid #2563eb;
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+}
+
+/* ensure form full-width on small screens */
+.notes-form { width: 100%; }
+
+/* Responsive: stack on small screens */
+@media (max-width: 900px) {
+  .xray-xraypage { flex-direction: column; padding: .75rem; }
+  .xray-image-block, .xray-info-block { width: 100%; min-width: unset; }
+  .xray-image-inner img { max-height: 60vh; }
+}

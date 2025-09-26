@@ -2,50 +2,56 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Dashboard - X-RAI</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Dashboard - X-RAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/patientXray.css') }}">
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="bg-gray-100 min-h-screen flex flex-col">
 
-    {% include "navbar.html" %}
+  {% include "navbar.html" %}
 
-
-    <div class="xray-main">
-        <div class ="xray-image">
-            <img src="/static/images/xray-sample.jpg">
-        </div>
-        <div class = "xray-infomation">
-            <div class = "xray-titleblock">
-                <div> upload_id </div>
-                <div> upload_name </div>
-                <div> uplload_date </div>
-            </div>
-            <div class="upload-details">
-                <div class="upload-title">
-                    Upload notes:
-                </div>
-                <div class="upload-notes">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis adipisci nam, sed nostrum reprehenderit alias at vero facilis autem corrupti modi provident asperiores saepe veritatis! Perferendis pariatur architecto in excepturi?
-                </div>
-
-            </div>
-            <div class="image-details">
-                <div class="image-title">
-                    Image notes:
-                </div>
-                <div class="image-notes">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis adipisci nam, sed nostrum reprehenderit alias at vero facilis autem corrupti modi provident asperiores saepe veritatis! Perferendis pariatur architecto in excepturi?
-                </div>
-
-            </div>
-        </div>
-
+  <div class="xray-main xray-xraypage">
+    <div class="xray-image-block">
+      <div class="xray-image-inner">
+        <img src="/static/images/xray-sample.jpg" alt="xray image">
+      </div>
     </div>
 
+    <!-- RIGHT: info + notes -->
+    <div class="xray-info-block">
+      <!-- inline title row -->
+      <div class="xray-titleblock">
+        <div class="meta"><strong>ID:</strong> {{ upload_id or 'upload_id' }}</div>
+        <div class="meta"><strong>Name:</strong> {{ upload_name or 'upload_name' }}</div>
+        <div class="meta"><strong>Date:</strong> {{ upload_date or 'upload_date' }}</div>
+      </div>
+
+      <!-- notes form: posts to same URL (action="") -->
+      <form method="post" action="" class="notes-form">
+        <!-- Upload notes -->
+        <div class="upload-details">
+          <label for="upload-notes" class="section-title">Upload notes</label>
+          <textarea id="upload-notes" name="upload_notes" class="notes-input" rows="8" placeholder="Enter upload notes...">{{ upload_notes or '' }}</textarea>
+        </div>
+
+        <!-- Image notes -->
+        <div class="image-details">
+          <label for="image-notes" class="section-title">Image notes</label>
+          <textarea id="image-notes" name="image_notes" class="notes-input" rows="8" placeholder="Enter image notes...">{{ image_notes or '' }}</textarea>
+        </div>
+
+        <!-- Save / cancel -->
+        <div class="save-block">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <a href="/patients" class="btn btn-secondary">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
 
 
 </body>
