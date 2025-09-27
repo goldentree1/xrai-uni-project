@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 from database.db import get_db
@@ -66,3 +66,15 @@ async def chat_page(request: Request, user_id: int, other_user_id: int, db: Sess
         }
     )
 
+@router.post("/chat/send")
+async def send_chat_message(
+    sender_id: int = Form(...),
+    receiver_id: int = Form(...),
+    content: str = Form(...),
+    db: Session = Depends(get_db)
+):
+    msg = Message(sender_id=sender_id, receiver_id=receiver_id, content=content)
+    db.add(msg)
+    db.commit()
+    db.refresh(msg)
+    return {"status": "success", "message": "Message sent!"}
