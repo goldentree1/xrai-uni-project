@@ -45,3 +45,24 @@ def list_users(request: Request, db: Session = Depends(get_db)):
             "patients": patients
         }
     )
+    
+@router.get("/chat/{user_id}/{other_user_id}")
+async def chat_page(request: Request, user_id: int, other_user_id: int, db: Session = Depends(get_db)):
+    """
+    Load chat between logged-in user (user_id) and other_user_id
+    """
+    messages = db.query(Message).filter(
+        ((Message.sender_id == user_id) & (Message.receiver_id == other_user_id)) |
+        ((Message.sender_id == other_user_id) & (Message.receiver_id == user_id))
+    ).order_by(Message.send_time).all()
+
+    return templates.TemplateResponse(
+        "chat.html",
+        {
+            "request": request,
+            "messages": messages,
+            "user_id": user_id,
+            "other_user_id": other_user_id
+        }
+    )
+
