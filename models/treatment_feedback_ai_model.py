@@ -15,7 +15,7 @@ def generate_treatment_feedback(description: str) -> str:
         "contents": [
             {
                 "parts": [
-                    {"text": f"Patient X-ray description: {description}\nProvide comprehensive treatment suggestions (if you pose a question in the feedback answer it as well), make sure to include these 5 sections: I. Assessment & Confirmation, II. Treatment Options, III. Recommendations and Next Steps, IV. Specifics to Discuss with the Orthopedic Surgeon, V. Conclusion "}
+                    {"text": f"Patient X-ray description: {description}\nProvide comprehensive treatment suggestions (if you pose a question in the feedback answer it as well), make sure to include these 5 sections: I. Assessment & Confirmation, II. Treatment Options, III. Recommendations and Next Steps, IV. Specifics to Discuss with the Orthopedic Surgeon, V. Conclusion (make sure to double check the output for correctness and completeness)"}
                 ]
             }
         ]
