@@ -6,6 +6,7 @@
   <title>X-RAI - X-ray Upload</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="{{ url_for('static', path='css/xray.css') }}">
+  <link rel="stylesheet" href="/static/css/loading.Module.css">
   <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
@@ -38,16 +39,33 @@
           </div>
         </div>
 
-        <button type="button" id="addImage" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Add Another Image</button>
-        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4">Upload</button>
+        <button type="button" id="addImage" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 cursor-pointer">Add Another Image</button>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4 cursor-pointer">Upload</button>
       </form>
 
       <!-- Results -->
       <div id="results" class="mt-8 hidden"></div>
+
+      <!-- Loading Modal -->
+      <div id="loadingModal">
+          <div class="loading-content">
+              <div class="spinner"></div>
+              <p>AI is analyzing your X-Ray, this may up a minute...</p>
+          </div>
+      </div>
+
     </div>
   </div>
 
 <script>
+  function showLoading() {
+    document.getElementById("loadingModal").style.display = "flex";
+  }
+
+  function hideLoading() {
+    document.getElementById("loadingModal").style.display = "none";
+  }
+
   function normalizeXraiJson(rawJson) {
     const json = JSON.parse(JSON.stringify(rawJson));
     json.results.forEach(result => {
@@ -144,8 +162,10 @@ uploadForm.addEventListener("submit", async (event) => {
   });
 
   try {
+    showLoading();
     const res = await fetch("/upload-image/", { method:"POST", body: formData });
     const data = await res.json();
+    hideLoading();
     if(data.status !== "ok"){ alert(data.detail); return; }
 
     // Hide form

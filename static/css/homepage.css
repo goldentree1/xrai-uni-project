@@ -54,6 +54,22 @@
   grid-template-columns: repeat(auto-fit, minmax(20rem, 0.5fr));
 }
 
+@media (max-width: 767px) {
+  .homepage-grid,
+  .patient-grid {
+    grid-template-columns: unset !important;  /* remove the desktop column setting */
+    justify-items: center;         /* keep cards centered */
+    gap: 1.5rem;
+  }
+
+  .homepage-card {
+    width: 90%;       /* optional: fill most of mobile width */
+    max-width: 20rem; /* keep desktop max */
+  }
+}
+
+
+
 .patient-grid {
   gap: 0rem; 
   width: 60%;
