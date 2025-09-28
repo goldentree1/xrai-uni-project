@@ -61,3 +61,13 @@ async def custom_http_exception_handler(request: Request, exc: StarletteHTTPExce
             status_code=404
         )
     return HTMLResponse(str(exc.detail), status_code=exc.status_code)
+
+@app.exception_handler(StarletteHTTPException)
+async def custom_http_exception_handler(request: Request, exc: StarletteHTTPException):
+    if exc.status_code == 403:
+        return templates.TemplateResponse(
+            "403.html",
+            {"request": request},
+            status_code=403
+        )
+    return HTMLResponse(str(exc.detail), status_code=exc.status_code)
