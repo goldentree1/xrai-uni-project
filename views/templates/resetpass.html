@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reset Password</title>
+    <link rel="stylesheet" href="/static/css/Login.Module.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Reset Your Password</h2>
+        <form method="POST" action="/resetpass">
+            <input type="hidden" name="key" value="{{ key }}">
+            
+            <label for="password">New Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="password_confirm">Confirm Password:</label>
+            <input type="password" id="password_confirm" name="password_confirm" required>
+
+            <button type="submit">Reset Password</button>
+        </form>
+    </div>
+</body>
+</html>
