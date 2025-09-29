@@ -30,6 +30,10 @@ DB_USERNAME=replace with your user name
 DB_PASSWORD=replace with your password
 DB_SCHEMA=replace with the schema
 SECRET_KEY=replace with a secret key
+GEMINI_API_KEY=replace with google gemini api key (for ai chatbot only)
+SENDGRID_API_KEY=replace with sendgrid api key (for xrai emails only)
+
+
 ```
 
 ### How to run:

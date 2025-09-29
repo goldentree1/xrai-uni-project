@@ -16,6 +16,7 @@ pip install ultralytics --no-deps
 pip install numpy
 pip install markdown
 pip install reportlab
+pip install sendgrid
 
 # Install PyTorch for CPU
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
