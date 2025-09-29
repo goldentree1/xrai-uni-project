@@ -5,6 +5,7 @@ from database.db import get_db
 from models.messages_model import Message, MessageCreate, MessageOut
 from models.user_model import User
 from fastapi.templating import Jinja2Templates
+from fastapi.encoders import jsonable_encoder
 
 router = APIRouter(prefix="/messages", tags=["Messages"])
 
@@ -78,3 +79,16 @@ async def send_chat_message(
     db.commit()
     db.refresh(msg)
     return {"status": "success", "message": "Message sent!"}
+
+@router.get("/conversations/{user_id}", response_model=None)
+def get_conversations(user_id: int, db: Session = Depends(get_db)):
+    messages = db.query(Message).filter(
+        (Message.sender_id == user_id) | (Message.receiver_id == user_id)
+    ).all()
+
+    user_ids = {msg.sender_id for msg in messages if msg.sender_id != user_id} | {
+        msg.receiver_id for msg in messages if msg.receiver_id != user_id
+    }
+
+    other_users = db.query(User).filter(User.user_id.in_(user_ids)).all()
+    return jsonable_encoder(other_users)
