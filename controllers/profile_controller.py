@@ -6,17 +6,12 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from database.db import get_db
 from models.user_model import User
-import os
-from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import Mail
 from utils.xrai_send_email import xrai_send_email, xrai_recovery_email
 from fastapi import APIRouter, Form, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
 from models.user_model import User
 from models.user_auth_model import UserAuth
-from models.user_schema import UserCreate, UserResponse, UserLogin, LoginResponse
 from database.db import get_db
-from controllers.user_controller import create_user
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 import bcrypt
