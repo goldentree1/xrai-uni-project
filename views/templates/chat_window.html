@@ -1,0 +1,181 @@
+<!-- Floating Chat Button -->
+<button id="chat-toggle"
+        class="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition z-10">
+  💬
+</button>
+
+<!-- Chat Popup -->
+<div id="chat-popup"
+     class="hidden fixed bottom-6 right-6 w-96 h-[32rem] bg-white border border-gray-300 rounded-lg shadow-xl flex flex-col z-20 overflow-hidden">
+  
+  <!-- Header (fixed at top) -->
+  <div class="flex justify-between items-center bg-blue-600 text-white px-4 py-2 flex-shrink-0">
+    <h2 class="font-semibold">Chats</h2>
+    <button id="chat-close" class="text-white text-xl font-bold">&times;</button>
+  </div>
+
+  <!-- Conversations list -->
+  <div id="chat-list" class="flex-1 overflow-y-auto p-3"></div>
+
+  <!-- Chat window (hidden initially, overlays chat-list) -->
+  <div id="chat-window"
+       class="hidden absolute top-12 left-0 right-0 bottom-0 flex flex-col bg-white z-30">
+    
+    <!-- Chat messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-3 min-h-0"></div>
+
+    <!-- Chat input -->
+    <form id="chat-form" class="flex p-2 border-t flex-shrink-0">
+      <input type="text" id="chat-input" placeholder="Type a message..."
+             class="flex-1 border rounded px-2 py-1">
+      <button class="ml-2 px-3 py-1 bg-blue-600 text-white rounded">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- Include chat logic -->
+
+  <script>
+    const form = document.getElementById("chat-form");
+    const chatContainer = document.getElementById("chat-container");
+    const user_id = "{{ user_id }}";
+    const other_user_id = "{{ other_user_id }}";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sender_id = document.getElementById("sender_id").value;
+      const receiver_id = document.getElementById("receiver_id").value;
+      const content = document.getElementById("message").value;
+
+      if(!content.trim()) return;
+
+      const response = await fetch("/messages/chat/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `sender_id=${sender_id}&receiver_id=${receiver_id}&content=${encodeURIComponent(content)}`
+      });
+
+      const res = await response.json();
+      if(res.status === "success"){
+        chatContainer.innerHTML += `
+          <div style="text-align:right; margin:5px; padding:5px; background:#dcf8c6; border-radius:10px;">
+            <strong>You:</strong> ${content} <br>
+            <small>Just now</small>
+          </div>
+        `;
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        document.getElementById("message").value = "";
+      }
+    });
+
+    // 🔄 Auto reload messages every 3 seconds
+    async function reloadMessages() {
+      try {
+        const response = await fetch(`/messages/chat/${user_id}/${other_user_id}`);
+        const html = await response.text();
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+        const newChat = doc.getElementById("chat-container").innerHTML;
+
+        chatContainer.innerHTML = newChat;
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      } catch (err) {
+        console.error("Failed to reload messages:", err);
+      }
+    }
+
+    setInterval(reloadMessages, 3000);
+  </script>
+
+<script> 
+let loggedInUserId = null;
+let currentOtherId = null;
+
+const chatToggle = document.getElementById("chat-toggle");
+const chatPopup = document.getElementById("chat-popup");
+const chatClose = document.getElementById("chat-close");
+const chatList = document.getElementById("chat-list");
+const chatWindow = document.getElementById("chat-window");
+const chatMessages = document.getElementById("chat-messages");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+
+// Open/close popup
+chatToggle.addEventListener("click", () => {
+  chatPopup.classList.remove("hidden");
+  chatToggle.classList.add("hidden"); // Hide the button when popup opens
+  loadConversations(); // Your existing function
+});
+
+// Close chat popup
+chatClose.addEventListener("click", () => {
+  chatPopup.classList.add("hidden");
+  chatToggle.classList.remove("hidden"); // Show button when popup closes
+});
+
+// Load conversations
+async function loadConversations() {
+  if (!loggedInUserId) {
+    const res = await fetch("/users/me");
+    const data = await res.json();
+    loggedInUserId = data.user_id;
+  }
+
+  const res = await fetch(`/messages/conversations/${loggedInUserId}`);
+  const users = await res.json();
+
+  chatList.innerHTML = "";
+  chatWindow.classList.add("hidden");
+
+  if (users.length === 0) {
+    chatList.innerHTML = `<p class="text-gray-500 text-center">No past chats yet.</p>`;
+    return;
+  }
+
+  users.forEach(user => {
+    const div = document.createElement("div");
+    div.className = "p-2 border-b cursor-pointer hover:bg-gray-100";
+    div.textContent = `${user.first_name} ${user.last_name}`;
+    div.addEventListener("click", () => openChat(user.user_id, user.first_name));
+    chatList.appendChild(div);
+  });
+}
+
+async function openChat(otherUserId, otherName) {
+  currentOtherId = otherUserId;
+  chatList.innerHTML = "";
+  chatWindow.classList.remove("hidden");
+
+  loadMessages();
+  setInterval(loadMessages, 3000); // auto-refresh
+}
+
+async function loadMessages() {
+  const res = await fetch(`/messages/chat/${loggedInUserId}/${currentOtherId}`);
+  const html = await res.text();
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+  const newChat = doc.getElementById("chat-container").innerHTML;
+
+  chatMessages.innerHTML = newChat;
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Send message
+chatForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!chatInput.value.trim()) return;
+
+  await fetch("/messages/chat/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `sender_id=${loggedInUserId}&receiver_id=${currentOtherId}&content=${encodeURIComponent(chatInput.value)}`
+  });
+
+  chatInput.value = "";
+  loadMessages();
+});
+
+</script>
