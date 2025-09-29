@@ -1,0 +1,15 @@
+<!-- Needed for refreshing -->
+
+{% for msg in messages %}
+    {% if msg.sender_id == user_id %}
+    <div style="text-align:right; margin:5px; padding:5px; background:#dcf8c6; border-radius:10px;">
+      <strong>You:</strong> {{ msg.content }} <br>
+      <small>{{ msg.send_time }}</small>
+    </div>
+    {% else %}
+    <div style="text-align:left; margin:5px; padding:5px; background:#f1f0f0; border-radius:10px;">
+      <strong>Them:</strong> {{ msg.content }} <br>
+      <small>{{ msg.send_time }}</small>
+    </div>
+    {% endif %}
+    {% endfor %}

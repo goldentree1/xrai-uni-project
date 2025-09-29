@@ -6,6 +6,8 @@ from models.messages_model import Message, MessageCreate, MessageOut
 from models.user_model import User
 from fastapi.templating import Jinja2Templates
 from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
+
 
 router = APIRouter(prefix="/messages", tags=["Messages"])
 
@@ -92,3 +94,36 @@ def get_conversations(user_id: int, db: Session = Depends(get_db)):
 
     other_users = db.query(User).filter(User.user_id.in_(user_ids)).all()
     return jsonable_encoder(other_users)
+
+@router.get("/chat/check/{user_id}/{other_user_id}")
+async def check_new_messages(user_id: int, other_user_id: int, last: str = "", db: Session = Depends(get_db)):
+    """
+    Check if there are any new messages since `last` timestamp.
+    Returns HTML snippet and timestamp of the latest message.
+    """
+    # Query messages newer than `last`
+    query = db.query(Message).filter(
+        ((Message.sender_id == user_id) & (Message.receiver_id == other_user_id)) |
+        ((Message.sender_id == other_user_id) & (Message.receiver_id == user_id))
+    )
+    if last:
+        query = query.filter(Message.send_time > last)
+
+    new_messages = query.order_by(Message.send_time).all()
+
+    if not new_messages:
+        return JSONResponse({"new_messages": False})
+
+    # Render only the message divs using a partial template
+    html = templates.get_template("chat_messages_partial.html").render(
+        messages=new_messages,
+        user_id=user_id
+    )
+
+    last_message_time = new_messages[-1].send_time
+
+    return JSONResponse({
+        "new_messages": True,
+        "html": html,
+        "last_message_time": str(last_message_time)
+    })
