@@ -159,9 +159,17 @@ async function loadMessages() {
   const doc = parser.parseFromString(html, "text/html");
   const newChat = doc.getElementById("chat-container").innerHTML;
 
+  // save scroll state before replacing
+  const atBottom = chatMessages.scrollTop + chatMessages.clientHeight >= chatMessages.scrollHeight - 5;
+
   chatMessages.innerHTML = newChat;
-  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  // only scroll down if user was already at bottom
+  if (atBottom) {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
 }
+
 
 // Send message
 chatForm.addEventListener("submit", async (e) => {
