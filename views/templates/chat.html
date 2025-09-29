@@ -10,16 +10,18 @@
 <body>
   <h1>Chat</h1>
   <div id="chat-container" data-last-message="{{ messages[-1].send_time if messages else '' }}">
+    <!-- if cssing this do it in the html not from a css file (it messes up the chat window) -->
     {% for msg in messages %}
     {% if msg.sender_id == user_id %}
-    <div style="text-align:right; margin:10px; padding:5px; background:#dcf8c6; border-radius:10px;">
+    <div style="text-align:right; margin:15px; padding:5px; background:#dcf8c6; border-radius:10px;">
       <strong>You:</strong> {{ msg.content }} <br>
-      <small>{{ msg.send_time }}</small>
+      <small>{{ msg.send_time.strftime("%d/%m %H:%M") }}</small>
+
     </div>
     {% else %}
-    <div style="text-align:left; margin:10px; padding:5px; background:#f1f0f0; border-radius:10px;">
+    <div style="text-align:left; margin:15px; padding:5px; background:#f1f0f0; border-radius:10px;">
       <strong>Them:</strong> {{ msg.content }} <br>
-      <small>{{ msg.send_time }}</small>
+      <small>{{ msg.send_time.strftime("%d/%m %H:%M") }}</small>
     </div>
     {% endif %}
     {% endfor %}
