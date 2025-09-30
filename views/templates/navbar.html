@@ -1,10 +1,10 @@
-<nav class="bg-white shadow-md p-4 flex items-center justify-between dark:bg-gray-900 dark:shadow-lg">
+<nav class="navbar p-4 flex items-center justify-between shadow-md transition-colors duration-300">
   <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}">
 
   <!-- Logo -->
   <a href="/" class="flex items-center">
     <img src="{{ url_for('static', path='images/xbones.png') }}" alt="Bones icon" class="h-5 w-auto">
-    <span class="text-xl font-bold text-blue-600 dark:text-blue-400 ml-2">-RAI</span>
+    <span class="text-xl font-bold ml-2 text-blue-600">-RAI</span>
   </a>
   
   <!-- Right side buttons -->
@@ -27,7 +27,7 @@
     </a>
 
     <!-- Logout button -->
-    <button id="logout-btn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer">
+    <button id="logout-btn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer transition">
       Logout
     </button>
     {% endif %}
@@ -37,12 +37,17 @@
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const html = document.documentElement;
+  const navbar = document.querySelector(".navbar");
 
-  // Apply saved theme
+  // Apply saved theme on load
   if (localStorage.getItem("theme") === "dark") {
     html.classList.add("dark");
+    navbar.classList.remove("bg-white");
+    navbar.classList.add("bg-gray-900", "shadow-lg");
   } else {
     html.classList.remove("dark");
+    navbar.classList.remove("bg-gray-900", "shadow-lg");
+    navbar.classList.add("bg-white");
   }
 
   // Logout button
