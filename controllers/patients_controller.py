@@ -139,9 +139,12 @@ def fetch_xray_byID(xray_id:int, db:Session) -> list:
     if xray_id:
         try:
             sql = text("""
-                SELECT *
-                FROM upload
-                WHERE upload_id = :xray_id ;
+                SELECT u.* ,
+                    us.first_name,
+                    us.last_name
+                FROM upload u
+                JOIN users us ON us.user_id = u.upload_owner
+                WHERE u.upload_id = :xray_id ;
             """)
             results = db.execute(sql, {"xray_id": xray_id})
             upload_list = results.fetchone()
@@ -161,6 +164,20 @@ def fetch_xray_byID(xray_id:int, db:Session) -> list:
 
     return [], []
 
+
+def formatPaitentData(uploadDetails : list) -> dict:
+    uploadDict = {}
+    print(uploadDetails)
+    if uploadDetails:
+        doctor = f"{uploadDetails[5]} {uploadDetails[6]}"
+        uploadDict = {
+            'id' : uploadDetails[0],
+            'name': uploadDetails[1],
+            'notes': uploadDetails[2],
+            'doctor': doctor,
+            'date': uploadDetails[4].strftime("%Y-%m-%d")
+        }
+    return uploadDict
 
 
 @router.get("/patients", response_class=HTMLResponse)
@@ -194,6 +211,8 @@ def patients_xray_page(xrayId, request: Request, db:Session = Depends(get_db)):
         permission = check_xray_permission(xrayId, user_session['user_id'], user_session['role'] == 'doctor',db)
         if permission:
             upload_details, xray_list =fetch_xray_byID(xrayId, db)
+            upload_details = formatPaitentData(upload_details)
+
             return templates.TemplateResponse(
                 "patientxrays.html",
                 {

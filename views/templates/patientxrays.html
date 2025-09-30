@@ -15,19 +15,32 @@
   {% include "navbar.html" %}
 
   <div class="xray-main xray-xraypage">
+    <!-- Image Related Stuff -->
     <div class="xray-image-block">
+
+      <div>
+        <button type="button" class= "xray-image-buttons"> &lt; </button>
+      </div >
+
       <div class="xray-image-inner">
         <img src="/static/images/xray-sample.jpg" alt="xray image">
       </div>
+
+      <div>
+         <button type="button" class= "xray-image-buttons"> &gt; </button>
+      </div >
+
     </div>
 
     <!-- RIGHT: info + notes -->
     <div class="xray-info-block">
       <!-- inline title row -->
       <div class="xray-titleblock">
-        <div class="meta"><strong>ID:</strong> {{ upload_id or 'upload_id' }}</div>
-        <div class="meta"><strong>Name:</strong> {{ upload_name or 'upload_name' }}</div>
-        <div class="meta"><strong>Date:</strong> {{ upload_date or 'upload_date' }}</div>
+        <div class="meta"><strong>ID:</strong> {{ uploadDetails.id or 'upload_id' }}</div>
+        <div class="meta"><strong>Name:</strong> {{ uploadDetails.name or 'upload_name' }}</div>
+        <div class="meta"><strong>Date:</strong> {{ uploadDetails.date or 'upload_date' }}</div>
+        <div class="meta"><strong>Doctor:</strong> {{ uploadDetails.doctor or 'doctor_name' }}</div>
+        <div class="meta"><strong>Paitent:</strong> {{ paitent_name or 'Unknown' }}</div>
       </div>
 
       <!-- notes form: posts to same URL (action="") -->
@@ -35,7 +48,7 @@
         <!-- Upload notes -->
         <div class="upload-details">
           <label for="upload-notes" class="section-title">Upload notes</label>
-          <textarea id="upload-notes" name="upload_notes" class="notes-input" rows="8" placeholder="Enter upload notes...">{{ upload_notes or '' }}</textarea>
+          <textarea id="upload-notes" name="upload_notes" class="notes-input" rows="8" placeholder="Enter upload notes...">{{ uploadDetails.notes or '' }}</textarea>
         </div>
 
         <!-- Image notes -->

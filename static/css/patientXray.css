@@ -39,6 +39,12 @@
   box-shadow: 0 4px 12px rgba(37,99,235,0.12);
 }
 
+.xray-image-buttons button{
+  background-color: #374151;
+  color: white;
+  border: .1rem solid #2563eb;
+}
+
 /* Right info column */
 .xray-info-block {
   width: 55%;
@@ -139,3 +145,5 @@
   .xray-image-block, .xray-info-block { width: 100%; min-width: unset; }
   .xray-image-inner img { max-height: 60vh; }
 }
+
+
