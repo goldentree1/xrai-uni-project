@@ -42,6 +42,7 @@ body {
   padding-bottom: 8px;
 }
 
+<<<<<<< Updated upstream
 /* Card container */
 .user-cards {
   display: grid;
@@ -98,4 +99,6 @@ body {
   font-size: 14px;
 }
 
+=======
+>>>>>>> Stashed changes
 
