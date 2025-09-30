@@ -6,8 +6,6 @@
   <title>X-RAI - X-ray Upload</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="{{ url_for('static', path='css/xray.css') }}">
-  <link rel="stylesheet" href="/static/css/loading.Module.css">
-  <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
 
@@ -37,58 +35,16 @@
           <input type="file" id="fileInput" name="files" accept="image/*" multiple class="hidden">
         </div>
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-        <button type="button" id="addImage" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 cursor-pointer">Add Another Image</button>
-        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4 cursor-pointer">Upload</button>
-=======
-=======
->>>>>>> Stashed changes
         <!-- Image inputs -->
         <div id="imageInputs"></div>
 
         <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4">Upload</button>
->>>>>>> Stashed changes
       </form>
 
       <!-- Results -->
       <div id="results" class="mt-8 hidden"></div>
-
-      <!-- Loading Modal -->
-      <div id="loadingModal">
-          <div class="loading-content">
-              <div class="spinner"></div>
-              <p>AI is analyzing your X-Ray, this may up a minute...</p>
-          </div>
-      </div>
-
     </div>
   </div>
-
-<script>
-  function showLoading() {
-    document.getElementById("loadingModal").style.display = "flex";
-  }
-
-  function hideLoading() {
-    document.getElementById("loadingModal").style.display = "none";
-  }
-
-  function normalizeXraiJson(rawJson) {
-    const json = JSON.parse(JSON.stringify(rawJson));
-    json.results.forEach(result => {
-        let preds = result.predictions;
-        if (Array.isArray(preds) && preds.length === 1 && typeof preds[0] === 'string') {
-            try { preds = JSON.parse(preds[0]); } 
-            catch(e){ console.error(e); preds = []; }
-        }
-        preds = preds.map(p => typeof p === 'string' ? JSON.parse(p) : p);
-        result.predictions = preds;
-    });
-    return json;
-}
-
-</script>
 
 <script>
 // --- Patient search autocomplete ---
@@ -197,10 +153,8 @@ uploadForm.addEventListener("submit", async (event) => {
   });
 
   try {
-    showLoading();
     const res = await fetch("/upload-image/", { method:"POST", body: formData });
     const data = await res.json();
-    hideLoading();
     if(data.status !== "ok"){ alert(data.detail); return; }
 
     // Hide form
@@ -271,32 +225,6 @@ uploadForm.addEventListener("submit", async (event) => {
       resultsDiv.appendChild(div);
     });
 
-    // --- BOUNDING BOXES ---
-    const xraiWrapper = document.createElement("div");
-    xraiWrapper.className = "mt-8";
-    xraiWrapper.innerHTML = `
-      <h3 class="text-lg font-semibold mb-2">Bounding Box Visualization</h3>
-      <div id="xrai-container" class="mx-auto relative inline-block bg-gray-800"></div>
-    `;
-    resultsDiv.appendChild(xraiWrapper);
-
-    // need to convert the stringified predicitions from DB to object for my fxraiImg()
-    const rawJson = {
-      file: "upload",
-      results: data.results.map(r => {
-        let predictions = [];
-        try { predictions = JSON.parse(r.predictions || "[]"); } 
-        catch(e){ console.error("Invalid JSON", e); }
-        return { predictions };
-      })
-    };
-    const normalizedJson = normalizeXraiJson(rawJson);
-
-    if (data.results.length > 0) {
-      const firstImg = `data:image/png;base64,${data.results[0].image_base64}`;
-      xraiImg(document.getElementById("xrai-container"), normalizedJson, firstImg);
-    }
-
     // Save individual image notes
     resultsDiv.querySelectorAll(".saveImageNotes").forEach(btn => {
       btn.addEventListener("click", async () => {
@@ -335,7 +263,6 @@ uploadForm.addEventListener("submit", async (event) => {
   }
 });
 </script>
-{% include "chat_window.html" %}
 
 </body>
 </html>
