@@ -3,14 +3,17 @@ body {
   font-family: Arial, sans-serif;
   background: #f0f6fc; /* light blue */
   margin: 0;
-  padding: 20px;
+  /* padding: 20px; */
   color: #1e3a5f;
 }
 
-h1 {
+.headerthing {
   text-align: center;
+  font-size: 40px;
   margin-bottom: 30px;
+  margin-top: 30px;
   color: #1e3a8a;
+  font-family: Arial, sans-serif;
 }
 
 /* Groups container */
