@@ -1,0 +1,99 @@
+/* General page styling */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f6fc; /* light blue */
+  margin: 0;
+  /* padding: 20px; */
+  color: #1e3a5f;
+}
+
+.headerthing {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 30px;
+  margin-top: 30px;
+  color: #1e3a8a;
+  font-family: Arial, sans-serif;
+}
+
+/* Groups container */
+.user-groups {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Each group section */
+.user-group {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+  width: 380px;
+}
+
+.user-group h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #2563eb;
+  border-bottom: 2px solid #bfdbfe;
+  padding-bottom: 8px;
+}
+
+/* Card container */
+.user-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+/* User card */
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.user-card:hover {
+  background: #2563eb;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.user-avatar {
+  font-size: 28px;
+}
+
+.user-info {
+  flex-grow: 1;
+}
+
+.user-info .name {
+  font-weight: bold;
+  margin: 0;
+}
+
+.user-info .email {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.user-card:hover .email {
+  color: #e0e7ff;
+}
+
+.empty-msg {
+  color: #64748b;
+  font-style: italic;
+  font-size: 14px;
+}
