@@ -35,62 +35,10 @@
 
 <!-- Include chat logic -->
 
-  <script>
-    const form = document.getElementById("chat-form");
-    const chatContainer = document.getElementById("chat-container");
-    const user_id = "{{ user_id }}";
-    const other_user_id = "{{ other_user_id }}";
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const sender_id = document.getElementById("sender_id").value;
-      const receiver_id = document.getElementById("receiver_id").value;
-      const content = document.getElementById("message").value;
-
-      if(!content.trim()) return;
-
-      const response = await fetch("/messages/chat/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: `sender_id=${sender_id}&receiver_id=${receiver_id}&content=${encodeURIComponent(content)}`
-      });
-
-      const res = await response.json();
-      if(res.status === "success"){
-        chatContainer.innerHTML += `
-          <div style="text-align:right; margin:5px; padding:5px; background:#dcf8c6; border-radius:10px;">
-            <strong>You:</strong> ${content} <br>
-            <small>Just now</small>
-          </div>
-        `;
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-        document.getElementById("message").value = "";
-      }
-    });
-
-    // 🔄 Auto reload messages every 3 seconds
-    async function reloadMessages() {
-      try {
-        const response = await fetch(`/messages/chat/${user_id}/${other_user_id}`);
-        const html = await response.text();
-
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, "text/html");
-        const newChat = doc.getElementById("chat-container").innerHTML;
-
-        chatContainer.innerHTML = newChat;
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-      } catch (err) {
-        console.error("Failed to reload messages:", err);
-      }
-    }
-
-    setInterval(reloadMessages, 3000);
-  </script>
-
-<script> 
+ <script>
 let loggedInUserId = null;
 let currentOtherId = null;
+let messageInterval = null; // auto-refresh interval
 
 const chatToggle = document.getElementById("chat-toggle");
 const chatPopup = document.getElementById("chat-popup");
@@ -105,13 +53,15 @@ const chatInput = document.getElementById("chat-input");
 chatToggle.addEventListener("click", () => {
   chatPopup.classList.remove("hidden");
   chatToggle.classList.add("hidden"); // Hide the button when popup opens
-  loadConversations(); // Your existing function
+  loadConversations(); // Load only the conversation list
 });
 
 // Close chat popup
 chatClose.addEventListener("click", () => {
   chatPopup.classList.add("hidden");
   chatToggle.classList.remove("hidden"); // Show button when popup closes
+  clearInterval(messageInterval); // stop auto-refresh
+  messageInterval = null;
 });
 
 // Load conversations
@@ -142,39 +92,50 @@ async function loadConversations() {
   });
 }
 
+// Open a specific chat
 async function openChat(otherUserId, otherName) {
+  if (!loggedInUserId || !otherUserId) return; // ✅ Guard against missing IDs
+
   currentOtherId = otherUserId;
   chatList.innerHTML = "";
   chatWindow.classList.remove("hidden");
 
-  loadMessages();
-  setInterval(loadMessages, 3000); // auto-refresh
-}
+  await loadMessages();
 
-async function loadMessages() {
-  const res = await fetch(`/messages/chat/${loggedInUserId}/${currentOtherId}`);
-  const html = await res.text();
-
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, "text/html");
-  const newChat = doc.getElementById("chat-container").innerHTML;
-
-  // save scroll state before replacing
-  const atBottom = chatMessages.scrollTop + chatMessages.clientHeight >= chatMessages.scrollHeight - 5;
-
-  chatMessages.innerHTML = newChat;
-
-  // only scroll down if user was already at bottom
-  if (atBottom) {
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+  // Start auto-refresh only if not already running
+  if (!messageInterval) {
+    messageInterval = setInterval(loadMessages, 3000);
   }
 }
 
+// Load messages between logged-in user and currentOtherId
+async function loadMessages() {
+  if (!loggedInUserId || !currentOtherId) return; // ✅ Guard against missing IDs
+
+  try {
+    const res = await fetch(`/messages/chat/${loggedInUserId}/${currentOtherId}`);
+    const html = await res.text();
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, "text/html");
+    const newChat = doc.getElementById("chat-container").innerHTML;
+
+    const atBottom = chatMessages.scrollTop + chatMessages.clientHeight >= chatMessages.scrollHeight - 5;
+
+    chatMessages.innerHTML = newChat;
+
+    if (atBottom) {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  } catch (err) {
+    console.error("Failed to reload messages:", err);
+  }
+}
 
 // Send message
 chatForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!chatInput.value.trim()) return;
+  if (!chatInput.value.trim() || !loggedInUserId || !currentOtherId) return;
 
   await fetch("/messages/chat/send", {
     method: "POST",
@@ -183,7 +144,6 @@ chatForm.addEventListener("submit", async (e) => {
   });
 
   chatInput.value = "";
-  loadMessages();
+  await loadMessages();
 });
-
 </script>
