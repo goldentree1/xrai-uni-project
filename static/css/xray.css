@@ -1,112 +1,190 @@
+/* --------------------------------- */
 /* Wrapper and Title */
+/* --------------------------------- */
 .xray-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding-top: 3rem;
-  }
-  .xray-title {
-    font-size: 3rem;
-    font-weight: 800;
-    background: linear-gradient(45deg, #3b82f6, #60a5fa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
-    transition: all 0.3s ease-in-out;
-  }
-  .xray-title:hover {
-    transform: scale(1.02);
-    letter-spacing: 0.05em;
-  }
-  
-  /* Forms and Inputs */
-  .xray-wrapper form {
-    background-color: #f9fafb;
-    padding: 2rem;
-    border-radius: 1rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    position: relative;
-  }
-  .xray-wrapper input[type="file"],
-  .xray-wrapper input[type="text"],
-  .xray-wrapper textarea {
-    width: 100%;
-    border: 1px solid #d1d5db;
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-  button:hover {
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-  }
-  
-  /* Autocomplete */
-  #autocomplete-list {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: white;
-    border: 1px solid #d1d5db;
-    border-radius: 0.5rem;
-    z-index: 50;
-    max-height: 12rem;
-    overflow-y: auto;
-  }
-  #autocomplete-list div:hover {
-    background: #bfdbfe;
-    cursor: pointer;
-  }
-  
-  /* Previews */
-  .preview-img,
-  #results img {
-    width: 100%;
-    max-height: 400px;
-    object-fit: contain;
-    border-radius: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-  
-  /* Results */
-  #results > div {
-    background: #f9fafb;
-    padding: 1rem;
-    border-radius: 1rem;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    position: relative;
-  }
-  #results textarea {
-    resize: vertical;
-  }
-  #results pre {
-    background-color: #f3f4f6;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    max-height: 400px;
-    overflow-y: auto;
-    padding: 0.5rem;
-    border-radius: 0.5rem;
-  }
-  .saveImageNotes,
-  #saveUploadNotes,
-  #newUpload {
-    transition: all 0.2s ease-in-out;
-  }
-  .saveImageNotes:hover,
-  #saveUploadNotes:hover,
-  #newUpload:hover {
-    transform: translateY(-1px);
-  }
-  
- 
-  /* Predictions */
-  #results .border {
-    background-color: #fefefe;
-  }
-  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 3rem;
+}
+
+.xray-title {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #3b82f6, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.xray-title:hover {
+  transform: scale(1.02);
+  letter-spacing: 0.05em;
+}
+
+/* --------------------------------- */
+/* Forms and Inputs */
+/* --------------------------------- */
+.xray-wrapper form {
+  background-color: #f9fafb;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  position: relative;
+}
+
+.xray-wrapper input[type="file"],
+.xray-wrapper input[type="text"],
+.xray-wrapper textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+button:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* --------------------------------- */
+/* Autocomplete */
+/* --------------------------------- */
+#autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  z-index: 50;
+  max-height: 12rem;
+  overflow-y: auto;
+  color: #111827;
+}
+
+#autocomplete-list div:hover {
+  background: #bfdbfe;
+  cursor: pointer;
+}
+
+/* --------------------------------- */
+/* Drop zone and Image Previews */
+/* --------------------------------- */
+.preview-img,
+#results img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.image-block {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.image-block button {
+  transition: all 0.2s ease-in-out;
+}
+
+/* --------------------------------- */
+/* Results Section */
+/* --------------------------------- */
+#results > div {
+  background: #f9fafb;
+  padding: 1rem;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+#results textarea {
+  resize: vertical;
+}
+
+#results pre {
+  background-color: #f3f4f6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.saveImageNotes,
+#saveUploadNotes,
+#newUpload {
+  transition: all 0.2s ease-in-out;
+}
+
+.saveImageNotes:hover,
+#saveUploadNotes:hover,
+#newUpload:hover {
+  transform: translateY(-1px);
+}
+
+/* YOLO Predictions */
+#results .border {
+  background-color: #fefefe;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* --------------------------------- */
+/* Dark Mode Overrides */
+/* --------------------------------- */
+body.dark .xray-wrapper form,
+body.dark #results > div,
+body.dark #results .border,
+body.dark .image-block {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+body.dark input,
+body.dark textarea {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+/* Autocomplete dark mode */
+body.dark #autocomplete-list {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+body.dark #autocomplete-list div {
+  color: #f3f4f6;
+}
+body.dark #autocomplete-list div:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* YOLO Predictions dark mode */
+body.dark #results .border {
+  background-color: #374151;
+  color: #f3f4f6;
+}
+body.dark #results .border strong {
+  color: #60a5fa;
+}

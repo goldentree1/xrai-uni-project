@@ -5,9 +5,12 @@
     <meta charset="UTF-8">
     <title>Sign Up</title>
     <link rel="stylesheet" href="/static/css/Signup.Module.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
 </head>
 
 <body>
+    {% include "navbar.html" %}
     <div class="form-container">
         <h2>Sign Up</h2>
         <form action="/users/signup" method="post" id="signup-form">

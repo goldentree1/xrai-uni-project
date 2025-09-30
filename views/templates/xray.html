@@ -30,17 +30,22 @@
         <!-- Notes for entire upload -->
         <textarea name="upload_notes" placeholder="Notes for entire upload..." class="w-full border p-2 rounded"></textarea>
 
-        <!-- Image inputs -->
-        <div id="imageInputs">
-          <div class="image-block mb-4 relative">
-            <input type="file" name="files" accept="image/*" required class="block w-full border p-2 rounded">
-            <img class="preview-img mt-2 w-full h-auto max-h-80 object-contain hidden">
-            <textarea name="image_notes" placeholder="Notes for this image..." class="w-full border p-2 rounded mt-2"></textarea>
-          </div>
+        <!-- Drop zone -->
+        <div id="dropZone" 
+             class="border-2 border-dashed border-gray-400 rounded-lg p-6 text-center cursor-pointer bg-gray-50 hover:bg-gray-100">
+          <p class="text-gray-600">Drag & drop images here, or click to select</p>
+          <input type="file" id="fileInput" name="files" accept="image/*" multiple class="hidden">
         </div>
 
+<<<<<<< Updated upstream
         <button type="button" id="addImage" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 cursor-pointer">Add Another Image</button>
         <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4 cursor-pointer">Upload</button>
+=======
+        <!-- Image inputs -->
+        <div id="imageInputs"></div>
+
+        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4">Upload</button>
+>>>>>>> Stashed changes
       </form>
 
       <!-- Results -->
@@ -112,35 +117,64 @@ patientSearch.addEventListener("input", async () => {
   } catch(err){ console.error(err); }
 });
 
-// --- Image blocks dynamic add/remove ---
+// --- Drop zone + image preview ---
+const dropZone = document.getElementById("dropZone");
+const fileInput = document.getElementById("fileInput");
 const imageInputs = document.getElementById("imageInputs");
-document.getElementById("addImage").addEventListener("click", () => {
-  const div = document.createElement("div");
-  div.className = "image-block mb-4 relative";
-  div.innerHTML = `
-    <input type="file" name="files" accept="image/*" required class="block w-full border p-2 rounded">
-    <img class="preview-img mt-2 w-full h-auto max-h-80 object-contain hidden">
-    <textarea name="image_notes" placeholder="Notes for this image..." class="w-full border p-2 rounded mt-2"></textarea>
-    <button type="button" class="delete-image absolute top-0 right-0 text-red-500 font-bold px-2 py-1 hover:bg-red-100 rounded">X</button>
-  `;
-  const deleteBtn = div.querySelector(".delete-image");
-  deleteBtn.addEventListener("click", () => {
-    if(imageInputs.querySelectorAll(".image-block").length > 1) div.remove();
-    else alert("You must have at least one image.");
-  });
-  imageInputs.appendChild(div);
+
+dropZone.addEventListener("click", () => fileInput.click());
+
+dropZone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  dropZone.classList.add("bg-blue-50", "border-blue-400");
+});
+dropZone.addEventListener("dragleave", () => {
+  dropZone.classList.remove("bg-blue-50", "border-blue-400");
+});
+dropZone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropZone.classList.remove("bg-blue-50", "border-blue-400");
+  handleFiles(e.dataTransfer.files);
 });
 
-// --- Image preview ---
-imageInputs.addEventListener("change", (e) => {
-  if(e.target.tagName === "INPUT" && e.target.type === "file"){
-    const file = e.target.files[0];
-    if(!file) return;
-    const preview = e.target.parentElement.querySelector(".preview-img");
-    preview.src = URL.createObjectURL(file);
-    preview.classList.remove("hidden");
-  }
-});
+fileInput.addEventListener("change", () => handleFiles(fileInput.files));
+
+function handleFiles(files) {
+  [...files].forEach(file => {
+    const div = document.createElement("div");
+    div.className = "image-block mb-4 relative border rounded p-2 bg-white shadow";
+
+    // Remove button
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.textContent = "×";
+    removeBtn.className = "absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600";
+    removeBtn.addEventListener("click", () => {
+      div.remove();
+    });
+
+    const preview = document.createElement("img");
+    preview.className = "preview-img mt-2 w-full h-auto max-h-80 object-contain rounded";
+
+    const note = document.createElement("textarea");
+    note.name = "image_notes";
+    note.placeholder = "Notes for this image...";
+    note.className = "w-full border p-2 rounded mt-2";
+
+    div.appendChild(removeBtn);
+    div.appendChild(preview);
+    div.appendChild(note);
+    imageInputs.appendChild(div);
+
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; };
+    reader.readAsDataURL(file);
+
+    // Store file reference
+    div.dataset.fileName = file.name;
+    div.file = file;
+  });
+}
 
 // --- Form submission ---
 const uploadForm = document.getElementById("uploadForm");
@@ -153,11 +187,9 @@ uploadForm.addEventListener("submit", async (event) => {
   formData.append("upload_notes", uploadForm.querySelector("textarea[name='upload_notes']").value);
 
   imageInputs.querySelectorAll(".image-block").forEach(block => {
-    const fileInput = block.querySelector("input[type='file']");
-    const noteInput = block.querySelector("textarea[name='image_notes']");
-    if(fileInput.files[0]){
-      formData.append("files", fileInput.files[0]);
-      formData.append("image_notes", noteInput.value || "");
+    if(block.file){
+      formData.append("files", block.file);
+      formData.append("image_notes", block.querySelector("textarea").value || "");
     }
   });
 
