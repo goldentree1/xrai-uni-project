@@ -5,8 +5,9 @@
 * @param {HTMLElement} container
 * @param {{file:string,results:{speed:any,predictions:{name:string,class:number,confidence:number,box:{x1:number,x2:number,y1:number,y2:number}}[]}[]}} xraiJson 
 * @param {string} imgSrc the URL for the x-ray image 
+* @param {{hoverBoxCb:(idx:number)=>any}} callbacks
 */
-function xraiImg(container, xraiJson, imgSrc) {
+function xraiImg(container, xraiJson, imgSrc, callbacks) {
     // container.classList.add("relative");
 
     // wrapper that shrinks to the image’s natural size
@@ -16,7 +17,7 @@ function xraiImg(container, xraiJson, imgSrc) {
 
     // img
     const imgElement = document.createElement("img");
-    imgElement.className = "block max-w-full h-auto"; 
+    imgElement.className = "block max-w-full h-auto";
     imgElement.src = imgSrc;
     wrapper.appendChild(imgElement);
 
@@ -33,6 +34,8 @@ function xraiImg(container, xraiJson, imgSrc) {
     let boxes = [];
     const ctx = canvas.getContext('2d');
 
+    let highlightIndex = -1; // new state
+
     const drawBoxes = () => {
         canvas.width = imgElement.clientWidth;
         canvas.height = imgElement.clientHeight;
@@ -41,7 +44,7 @@ function xraiImg(container, xraiJson, imgSrc) {
         const trueWidth = imgElement.naturalWidth;
         const trueHeight = imgElement.naturalHeight;
 
-        boxes = (xraiJson.results?.[0]?.predictions || []).map(pred => {
+        boxes = (xraiJson.results?.[0]?.predictions || []).map((pred, i) => {
             const { x1, y1, x2, y2 } = pred.box;
             const x1Rel = x1 / trueWidth;
             const y1Rel = y1 / trueHeight;
@@ -53,13 +56,14 @@ function xraiImg(container, xraiJson, imgSrc) {
             const drawX2 = x2Rel * canvas.width;
             const drawY2 = y2Rel * canvas.height;
 
-            ctx.strokeStyle = 'red';
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = (i === highlightIndex) ? "lime" : "red";
+            ctx.lineWidth = (i === highlightIndex) ? 3 : 2;
             ctx.strokeRect(drawX1, drawY1, drawX2 - drawX1, drawY2 - drawY1);
 
             return { ...pred, drawX1, drawY1, boxWidth: drawX2 - drawX1, boxHeight: drawY2 - drawY1 };
         });
     };
+
 
     imgElement.onload = drawBoxes;
     const observer = new ResizeObserver(drawBoxes);
@@ -69,28 +73,51 @@ function xraiImg(container, xraiJson, imgSrc) {
     // cursor is inside bounding box
     canvas.addEventListener('mousemove', (e) => {
         const rect = canvas.getBoundingClientRect();
-        const containerRect = wrapper.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
         const mouseY = e.clientY - rect.top;
 
         let found = false;
-        boxes.forEach((b) => {
+        boxes.forEach((b, i) => {
             if (mouseX >= b.drawX1 && mouseX <= b.drawX1 + b.boxWidth &&
                 mouseY >= b.drawY1 && mouseY <= b.drawY1 + b.boxHeight) {
+
                 canvas.style.cursor = 'pointer';
-                hoverTag.textContent = b.name;
+                const confPercent = (b.confidence * 100).toFixed(1);
+                hoverTag.textContent = `${i + 1}: ${b.name} (${confPercent}% confidence)`;
                 hoverTag.style.opacity = '1';
-                hoverTag.style.left = (e.clientX - containerRect.left + 8) + 'px';
-                hoverTag.style.top = (e.clientY - containerRect.top + 8) + 'px';
+                hoverTag.style.position = 'fixed';
+
+                const padding = 8;
+                const tagRect = hoverTag.getBoundingClientRect();
+                const screenW = window.innerWidth;
+                const screenH = window.innerHeight;
+
+                let left = e.clientX + padding;
+                let top = e.clientY + padding;
+
+                if (left + tagRect.width > screenW) left = e.clientX - tagRect.width - padding;
+                if (top + tagRect.height > screenH) top = e.clientY - tagRect.height - padding;
+
+                hoverTag.style.left = left + 'px';
+                hoverTag.style.top = top + 'px';
+
+                highlightIndex = i;  // <-- set the highlight here
+                drawBoxes();         // redraw immediately
+
                 found = true;
+                if (typeof callbacks.hoverBoxCb === "function") callbacks.hoverBoxCb(i);
             }
         });
 
         if (!found) {
             canvas.style.cursor = 'default';
             hoverTag.style.opacity = '0';
+            highlightIndex = -1;  // reset highlight
+            drawBoxes();          // redraw
+            if (typeof callbacks.hoverBoxCb === "function") callbacks.hoverBoxCb(-1);
         }
     });
+
 
     // onclick in bounding box: maybe show a popup or something idk?
     canvas.addEventListener('click', e => {
@@ -109,4 +136,26 @@ function xraiImg(container, xraiJson, imgSrc) {
             console.log('Clicked box:', clicked.name, clicked.box);
         }
     });
+
+    return { canvas, hoverTag, getBoxes: () => boxes, highlightBox };
+
+    function highlightBox(idx) {
+        highlightIndex = idx;
+        drawBoxes();
+        if (idx >= 0) {
+            const b = boxes[idx];
+            const confPercent = (b.confidence * 100).toFixed(1);
+            hoverTag.textContent = `${b.name} (${confPercent}% confidence)`;
+            hoverTag.style.opacity = "1";
+            hoverTag.style.position = "fixed";
+            // position hoverTag near box
+            const rect = canvas.getBoundingClientRect();
+            let left = rect.left + b.drawX1 + 8;
+            let top = rect.top + b.drawY1 + 8;
+            hoverTag.style.left = left + "px";
+            hoverTag.style.top = top + "px";
+        } else {
+            hoverTag.style.opacity = "0";
+        }
+    }
 }

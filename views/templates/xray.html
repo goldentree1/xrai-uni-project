@@ -240,10 +240,10 @@ uploadForm.addEventListener("submit", async (event) => {
       let predictions = [];
       try { predictions = JSON.parse(r.predictions || "[]"); } catch(e){ console.error("Invalid JSON", e); }
 
-      let predictionsHtml = predictions.map(p => {
+      let predictionsHtml = predictions.map((p,idx) => {
         return `
-          <div class="border p-2 mb-1 rounded bg-gray-50">
-            <strong>${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
+          <div id="pred-info-${idx}" class="border p-2 mb-1 rounded bg-gray-50">
+            <strong>${idx+1}: ${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
             Box: x1:${p.box.x1.toFixed(1)}, y1:${p.box.y1.toFixed(1)}, x2:${p.box.x2.toFixed(1)}, y2:${p.box.y2.toFixed(1)}
           </div>
         `;
@@ -258,23 +258,59 @@ uploadForm.addEventListener("submit", async (event) => {
 
      // with this:
       div.insertAdjacentHTML('beforeend', `
-        <label class="font-semibold">Edit Notes for this Image:</label>
-        <textarea id="imageNotes-${index}" class="w-full border p-2 rounded mb-1">${r.notes || ''}</textarea>
-        <button class="saveImageNotes bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600" data-index="${index}">Save Image Notes</button>
-        <span id="saved-${index}" class="text-green-600 ml-2 hidden">Saved!</span>
         <div class="text-gray-700 mt-2">
-          <strong>YOLO Predictions:</strong>
           ${predictionsHtml}
+        </div>
+        <div class="pt-2">
+          <label class="font-semibold">Edit Notes for this Image:</label>
+          <textarea id="imageNotes-${index}" class="w-full border p-2 rounded mb-1">${r.notes || ''}</textarea>
+          <button class="saveImageNotes bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600" data-index="${index}">Save Image Notes</button>
+          <span id="saved-${index}" class="text-green-600 ml-2 hidden">Saved!</span>
         </div>
       `);
       resultsDiv.appendChild(div);
 
       // create bounding boxes on img
-      xraiImg(
+      const boundingBoxStuff = xraiImg(
         imgContainer,
         { results: [{ predictions }] },
-        `data:image/png;base64,${r.image_base64}`
+        `data:image/png;base64,${r.image_base64}`,
+        {
+          hoverBoxCb: (idx) => {
+            // remove highlight from all
+            predictions.forEach((_, j) => {
+              const el = document.querySelector(`#pred-info-${j}`);
+              if (el) el.classList.remove("text-green-500");
+            });
+
+            // -1 means nothing selected, otherwise its the idx of item
+            if (idx >= 0) {
+              const target = document.querySelector(`#pred-info-${idx}`);
+              if (target) target.classList.add("text-green-500");
+            }
+
+            console.log("HOVERED BOX", idx);
+          },
+        }
       );
+      // highlight xrai bounding boxes on hover corresponding div
+      predictions.forEach((_, j) => {
+        const infoEl = document.querySelector(`#pred-info-${j}`);
+        if (!infoEl) return;
+
+        infoEl.addEventListener("mouseenter", () => {
+          boundingBoxStuff.highlightBox(j);
+          const target = document.querySelector(`#pred-info-${j}`);
+          if (target) target.classList.add("text-green-500");
+        });
+        infoEl.addEventListener("mouseleave", () => {
+          boundingBoxStuff.highlightBox(-1);
+            predictions.forEach((_, k) => {
+            const el = document.querySelector(`#pred-info-${k}`);
+            if (el) el.classList.remove("text-green-500");
+          });
+        });
+      });
     });
 
 
