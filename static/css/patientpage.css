@@ -1,0 +1,106 @@
+/* Container spacing */
+.xray-container {
+  margin-top: .5rem;
+  margin-right: .5rem;
+}
+
+/* Card look */
+.xray-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #3b82f6;
+  padding: 1rem;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+/* Hover effect */
+.xray-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+/* Info layout */
+.xray-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ID  */
+.xray-id {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-right: 1rem;
+}
+
+/* Filename  */
+.xray-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+/* Doctor */
+.xray-doctor {
+  font-size: 0.95rem;
+  color: #374151;
+  margin-left: 1rem;
+}
+
+/* Date */
+.xray-date {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-left: 1rem;
+}
+
+/* Page Split */
+.xray-main {
+  display: flex;
+  gap: .5rem;
+  align-items: stretch;
+}
+
+/* Side panel */
+.xray-sidepannel {
+  width: 350px;
+  min-width: 200px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 1rem;
+  box-sizing: border-box;
+  position: sticky;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+/* Main content */
+.xray-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* filter button look */
+.filter-button {
+  display: inline-block;
+  margin: 0 .25rem .25rem 0;
+  padding: .35rem .5rem;
+  border-radius: .25rem;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.filter-button:hover { background: #f3f4f6; }
+
+/* active state */
+.active-filter {
+  border-color: #2563eb;
+}
+
+
+.xray-main { align-items: stretch; }
+.xray-sidepannel { align-self: stretch; }
+

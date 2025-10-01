@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Dashboard - X-RAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    {% include "navbar.html" %}
+
+
+    <div class="xray-main">
+
+        <div class="xray-sidepannel">
+                <h3 class="font-semibold mb-3">Filter Results</h3>
+                <div class="xray-search">
+                    <input id="search-input" type="search" placeholder="Search uploads..." class="w-full p-2 border rounded">
+                </div>
+
+                <div class="panel-section mt-4">
+                    <h4 class="font-semibold mb-2">Recent</h4>
+                    <ul class="space-y-2">
+                        <li><button class="filter-button" data-range="all">All</button></li>
+                        <li><button class="filter-button" data-range="7">Last 7 days</button></li>
+                        <li><button class="filter-button" data-range="30">Last 30 days</button></li>
+                    </ul>
+                </div>
+
+                <div class="panel-section mt-4">
+                    <h4 class="font-semibold mb-2">Doctors</h4>
+                    <ul class="space-y-2" id="doctor-list">
+                        <li><button class="filter-button" data-doctor="all">All doctors</button></li>
+                        {% for doc in doctors %}
+                        <li><button class="filter-button" data-doctor="{{doc}}">{{doc}}</button></li>
+                         {% endfor %}
+                    </ul>
+                </div>
+        </div>
+
+        <div class="xray-content">
+        {% for x in xray %}
+                <div class='xray-container' data-id="{{x.id}}" data-date="{{x.date}}" data-doctor="{{x.doctor}}">
+                         <div class = 'xray-card' >
+                             <div class="xray-info">
+                                 <div class="xray-id">{{x.id}}</div>
+                                 <div class="xray-name">{{x.name}}</div>
+                                 <div class="xray-doctor">{{x.doctor}}</div>
+                                 <div class="xray-date">{{x.date}}</div>
+                             </div>
+                         </div>
+                 </div>
+        {% endfor %}
+        </div>
+    </div>
+
+
+<script>
+(function(){
+  const containers = Array.from(document.querySelectorAll('.xray-container'));
+  const dateButtons = Array.from(document.querySelectorAll('.filter-button[data-range]'));
+  const doctorButtons = Array.from(document.querySelectorAll('.filter-button[data-doctor]'));
+  const searchInput = document.getElementById('search-input');
+
+  let activeRange = 'all';
+  let activeDoctor = 'all';
+  let searchTerm = '';
+
+  function parseDateYMD(s){
+    // expected YYYY-MM-DD
+    const parts = s.split('-').map(Number);
+    if(parts.length !== 3) return null;
+    return new Date(parts[0], parts[1]-1, parts[2]);
+  }
+
+  function daysBetween(d1, d2){
+    const msPerDay = 24*60*60*1000;
+    return Math.floor((d2 - d1) / msPerDay);
+  }
+
+  function applyFilters(){
+    const now = new Date();
+    containers.forEach(el => {
+      const dateStr = el.dataset.date || '';
+      const doctor = (el.dataset.doctor || '').trim();
+      const name = (el.querySelector('.xray-name')?.textContent || '').toLowerCase();
+
+      // date filter
+      let dateOk = true;
+      if(activeRange !== 'all' && dateStr){
+        const d = parseDateYMD(dateStr);
+        if(!d) dateOk = false;
+        else {
+          const diff = daysBetween(d, now);
+          dateOk = diff >= 0 && diff <= Number(activeRange);
+        }
+      }
+
+      // doctor filter
+      let doctorOk = (activeDoctor === 'all' || activeDoctor === '' || doctor === activeDoctor);
+
+      // search filter
+      let searchOk = true;
+      if(searchTerm){
+        searchOk = name.includes(searchTerm);
+      }
+
+      el.style.display = (dateOk && doctorOk && searchOk) ? '' : 'none';
+    });
+  }
+
+  function setActive(buttons, valueAttr, value){
+    buttons.forEach(b => {
+      if(b.dataset[valueAttr] === String(value) || (value === 'all' && (b.dataset[valueAttr] === 'all' || !b.dataset[valueAttr]))){
+        b.classList.add('active-filter');
+      } else {
+        b.classList.remove('active-filter');
+      }
+    });
+  }
+
+  dateButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeRange = btn.dataset.range || 'all';
+      setActive(dateButtons, 'range', activeRange);
+      applyFilters();
+    });
+  });
+
+  doctorButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeDoctor = btn.dataset.doctor || 'all';
+      setActive(doctorButtons, 'doctor', activeDoctor);
+      applyFilters();
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      applyFilters();
+    });
+  }
+
+  // initialize UI
+  setActive(dateButtons, 'range', 'all');
+  setActive(doctorButtons, 'doctor', 'all');
+  applyFilters();
+
+  // make cards clickable -> navigate to currentPath/<id>
+  document.querySelectorAll('.xray-card').forEach(card => {
+    // show pointer
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      const container = card.closest('.xray-container');
+      const id = container?.dataset.id;
+      if (!id) return;
+      // build url: remove trailing slash then append id
+      const base = window.location.pathname.replace(/\/+$/, '');
+      window.location.href = `${base}/${id}`;
+    });
+  });
+
+})();
+</script>
+
+</body>
+
+</html>

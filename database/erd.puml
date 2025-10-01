@@ -1,0 +1,115 @@
+@startuml Healthcare Database Schema
+
+skinparam {
+    ' switch off unnecessary decorations
+    Style StrictUML
+    ' lines are drawn only at 90 degree angles
+    LineType ortho
+    monochrome true
+    ' horizontal spacing
+    NodeSep 80
+    ' vertical spacing
+    RankSep 40
+}
+
+entity users as "users" {
+    * user_id <<PK>>
+    --
+    * first_name <<NN>>
+    last_name
+    * date_of_birth <<NN>>
+    address
+    doctor <<default false>>
+    patient <<default false>>
+    * email <<NN, unique>>
+    * gender <<NN>>
+}
+
+entity user_auth as "user_auth" {
+    * auth_id <<PK>>
+    --
+    * user_id <<FK, NN>>
+    * username <<NN, unique>>
+    * email <<NN, unique>>
+    * password_hash <<NN>>
+    * password_salt <<NN>>
+    created <<default CURRENT_TIMESTAMP>>
+    last_login
+    failed_logins <<default 0>>
+}
+
+entity healthcare_provider as "healthcare_provider" {
+    * healthcare_ID <<PK>>
+    --
+    * healthcare_name <<NN>>
+    * healthcare_address <<NN>>
+    * healthcare_phone <<NN>>
+}
+
+entity doctors as "doctors" {
+    * user_id <<PK>>
+    --
+    * healthcare_provider <<FK, NN>>
+    role
+}
+
+entity patient as "patient" {
+    * user_id <<PK>>
+    --
+    patientNotes
+    healthcare_provider <<FK>>
+}
+
+entity upload as "upload" {
+    * upload_id <<PK>>
+    --
+    * upload_name <<NN>>
+    upload_notes
+    upload_owner <<FK>>
+    * upload_date <<NN, default CURRENT_DATE>>
+}
+
+entity upload_access as "upload_access" {
+    * upload_id <<PK, FK>>
+    * user_id <<PK, FK>>
+    --
+    * permissions <<NN, default 1>>
+}
+
+entity xray_image as "xray_image" {
+    * xray_id <<PK>>
+    * upload_id <<PK, FK>>
+    --
+    notes
+    * upload_date <<NN, default CURRENT_DATE>>
+    prediction
+    bone_name
+    fracture <<default false>>
+    * image_data <<NN>>
+    ai_feedback
+}
+
+entity messages as "messages" {
+    * message_id <<PK>>
+    --
+    * sender_id <<FK, NN>>
+    * receiver_id <<FK, NN>>
+    content
+    send_time <<default CURRENT_TIMESTAMP>>
+}
+
+' Relationships
+users ||--|| user_auth : "1:1"
+users ||--|| doctors : "1:1"
+users ||--|| patient : "1:1"
+healthcare_provider ||--o{ doctors : "1:N"
+healthcare_provider ||--o{ patient : "1:N"
+users ||--o{ upload : "1:N"
+upload ||--o{ upload_access : "1:N"
+users ||--o{ upload_access : "1:N"
+upload ||--o{ xray_image : "1:N"
+users ||--o{ messages : "1:N (sender)"
+users ||--o{ messages : "1:N (receiver)"
+
+
+@enduml

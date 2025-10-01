@@ -17,7 +17,8 @@ from controllers import (
     profile_controller,
     treatment_feedback_controller,
     myreports_controller,
-    messages_controller
+    messages_controller,
+    patients_controller
 )
 from routes.user_routes import router as user_router
 
@@ -48,6 +49,7 @@ app.include_router(profile_controller.router)
 app.include_router(treatment_feedback_controller.router)
 app.include_router(myreports_controller.router)
 app.include_router(messages_controller.router)
+app.include_router(patients_controller.router)
 app.include_router(user_router)
 
 templates = Jinja2Templates(directory="views/templates")
