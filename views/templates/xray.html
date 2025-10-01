@@ -6,6 +6,8 @@
   <title>X-RAI - X-ray Upload</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="{{ url_for('static', path='css/xray.css') }}">
+  <link rel="stylesheet" href="/static/css/loading.Module.css">
+  <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
 
@@ -43,8 +45,42 @@
 
       <!-- Results -->
       <div id="results" class="mt-8 hidden"></div>
+
+
     </div>
   </div>
+  <!-- Loading Modal -->
+  <div id="loadingModal">
+      <div class="loading-content">
+          <div class="spinner"></div>
+          <p>AI is analyzing your X-Ray, this may take a minute...</p>
+      </div>
+  </div>
+  
+  <script>
+  function showLoading() {
+    document.getElementById("loadingModal").style.display = "flex";
+  }
+
+  function hideLoading() {
+    document.getElementById("loadingModal").style.display = "none";
+  }
+
+  function normalizeXraiJson(rawJson) {
+    const json = JSON.parse(JSON.stringify(rawJson));
+    json.results.forEach(result => {
+        let preds = result.predictions;
+        if (Array.isArray(preds) && preds.length === 1 && typeof preds[0] === 'string') {
+            try { preds = JSON.parse(preds[0]); } 
+            catch(e){ console.error(e); preds = []; }
+        }
+        preds = preds.map(p => typeof p === 'string' ? JSON.parse(p) : p);
+        result.predictions = preds;
+    });
+    return json;
+}
+
+</script>
 
 <script>
 // --- Patient search autocomplete ---
@@ -153,8 +189,10 @@ uploadForm.addEventListener("submit", async (event) => {
   });
 
   try {
+    showLoading();
     const res = await fetch("/upload-image/", { method:"POST", body: formData });
     const data = await res.json();
+    hideLoading();
     if(data.status !== "ok"){ alert(data.detail); return; }
 
     // Hide form
@@ -211,19 +249,34 @@ uploadForm.addEventListener("submit", async (event) => {
         `;
       }).join("");
 
-      div.innerHTML = `
-        <img src="data:image/png;base64,${r.image_base64}" class="w-full h-auto max-h-96 object-contain mb-2">
+      // container div for your xraiImg
+      const imgContainer = document.createElement("div");
+      imgContainer.className = "flex justify-center mx-auto max-w-2xl relative";
+      imgContainer.id = `xrai-img-container-${index}`;
+
+      div.appendChild(imgContainer);
+
+     // with this:
+      div.insertAdjacentHTML('beforeend', `
         <label class="font-semibold">Edit Notes for this Image:</label>
-        <textarea id="imageNotes-${index}" class="w-full border p-2 rounded mb-1">${r.notes}</textarea>
+        <textarea id="imageNotes-${index}" class="w-full border p-2 rounded mb-1">${r.notes || ''}</textarea>
         <button class="saveImageNotes bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600" data-index="${index}">Save Image Notes</button>
         <span id="saved-${index}" class="text-green-600 ml-2 hidden">Saved!</span>
         <div class="text-gray-700 mt-2">
           <strong>YOLO Predictions:</strong>
           ${predictionsHtml}
         </div>
-      `;
+      `);
       resultsDiv.appendChild(div);
+
+      // create bounding boxes on img
+      xraiImg(
+        imgContainer,
+        { results: [{ predictions }] },
+        `data:image/png;base64,${r.image_base64}`
+      );
     });
+
 
     // Save individual image notes
     resultsDiv.querySelectorAll(".saveImageNotes").forEach(btn => {

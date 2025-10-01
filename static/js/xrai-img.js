@@ -7,58 +7,60 @@
 * @param {string} imgSrc the URL for the x-ray image 
 */
 function xraiImg(container, xraiJson, imgSrc) {
-    // create img
-    const imgElement = document.createElement("img");
-    imgElement.className = "w-full h-full block";
-    imgElement.src = imgSrc;
-    container.appendChild(imgElement);
+    // container.classList.add("relative");
 
-    // create canvas (for drawing bounding boxes)
-    /** @type {HTMLCanvasElement} */
+    // wrapper that shrinks to the image’s natural size
+    const wrapper = document.createElement("div");
+    wrapper.className = "relative inline-block";
+    container.appendChild(wrapper);
+
+    // img
+    const imgElement = document.createElement("img");
+    imgElement.className = "block max-w-full h-auto"; 
+    imgElement.src = imgSrc;
+    wrapper.appendChild(imgElement);
+
+    // canvas
     const canvas = document.createElement("canvas");
-    canvas.className = "absolute inset-0 w-full h-full pointer-events-auto";
-    container.appendChild(canvas);
-    
-    // hover tag (when mouse over a bounding box)
+    canvas.className = "absolute inset-0 pointer-events-auto";
+    wrapper.appendChild(canvas);
+
+    // hover tag
     const hoverTag = document.createElement("div");
     hoverTag.className = "absolute bg-black text-white text-xs px-2 py-1 rounded pointer-events-none opacity-0 transition-opacity";
-    container.appendChild(hoverTag);
+    wrapper.appendChild(hoverTag);
 
     let boxes = [];
     const ctx = canvas.getContext('2d');
 
     const drawBoxes = () => {
-        const rect = imgElement.getBoundingClientRect();
-        canvas.width = rect.width;
-        canvas.height = rect.height;
+        canvas.width = imgElement.clientWidth;
+        canvas.height = imgElement.clientHeight;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         const trueWidth = imgElement.naturalWidth;
         const trueHeight = imgElement.naturalHeight;
 
-        boxes = xraiJson.results[0].predictions.map(pred => {
+        boxes = (xraiJson.results?.[0]?.predictions || []).map(pred => {
             const { x1, y1, x2, y2 } = pred.box;
             const x1Rel = x1 / trueWidth;
             const y1Rel = y1 / trueHeight;
             const x2Rel = x2 / trueWidth;
             const y2Rel = y2 / trueHeight;
 
-            const drawX1 = x1Rel * canvas.width + 1.5;
-            const drawY1 = y1Rel * canvas.height + 1.5;
-            const drawX2 = x2Rel * canvas.width - 1.5;
-            const drawY2 = y2Rel * canvas.height - 1.5;
-            const boxWidth = drawX2 - drawX1;
-            const boxHeight = drawY2 - drawY1;
+            const drawX1 = x1Rel * canvas.width;
+            const drawY1 = y1Rel * canvas.height;
+            const drawX2 = x2Rel * canvas.width;
+            const drawY2 = y2Rel * canvas.height;
 
             ctx.strokeStyle = 'red';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(drawX1, drawY1, boxWidth, boxHeight);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(drawX1, drawY1, drawX2 - drawX1, drawY2 - drawY1);
 
-            return { ...pred, drawX1, drawY1, boxWidth, boxHeight };
+            return { ...pred, drawX1, drawY1, boxWidth: drawX2 - drawX1, boxHeight: drawY2 - drawY1 };
         });
     };
 
-    // draw boxes once image loads, and redraw on size changes
     imgElement.onload = drawBoxes;
     const observer = new ResizeObserver(drawBoxes);
     observer.observe(imgElement);
@@ -67,22 +69,17 @@ function xraiImg(container, xraiJson, imgSrc) {
     // cursor is inside bounding box
     canvas.addEventListener('mousemove', (e) => {
         const rect = canvas.getBoundingClientRect();
-        const containerRect = container.getBoundingClientRect();
+        const containerRect = wrapper.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
         const mouseY = e.clientY - rect.top;
 
         let found = false;
         boxes.forEach((b) => {
-            if (
-                mouseX >= b.drawX1 &&
-                mouseX <= b.drawX1 + b.boxWidth &&
-                mouseY >= b.drawY1 &&
-                mouseY <= b.drawY1 + b.boxHeight
-            ) {
+            if (mouseX >= b.drawX1 && mouseX <= b.drawX1 + b.boxWidth &&
+                mouseY >= b.drawY1 && mouseY <= b.drawY1 + b.boxHeight) {
                 canvas.style.cursor = 'pointer';
                 hoverTag.textContent = b.name;
                 hoverTag.style.opacity = '1';
-
                 hoverTag.style.left = (e.clientX - containerRect.left + 8) + 'px';
                 hoverTag.style.top = (e.clientY - containerRect.top + 8) + 'px';
                 found = true;
