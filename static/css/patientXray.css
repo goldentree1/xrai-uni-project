@@ -11,7 +11,7 @@
   background: #ffffff;
   box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   border: 1px solid #e5e7eb;
-  width: 45%;              /* adjust width as needed */
+  width: 45%;
   min-width: 320px;
   display: flex;
   align-items: center;
@@ -19,6 +19,7 @@
   padding: 1rem;
   box-sizing: border-box;
   height: 85vh;
+  position: relative; /* needed for absolute positioning of footer */
 }
 
 .xray-image-inner {
@@ -145,5 +146,109 @@
   .xray-image-block, .xray-info-block { width: 100%; min-width: unset; }
   .xray-image-inner img { max-height: 60vh; }
 }
+
+/* Image footer with ID and date */
+.image-footer {
+  position: absolute;
+  bottom: .1rem;
+  left: 1rem;
+  right: 1rem;
+  padding: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.footer-item {
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.footer-item strong {
+  color: #111827;
+}
+
+.footer-item .btn-secondary {
+  margin-right:  .5rem;
+  border: #ffffff;
+}
+
+/* Prediction overlay */
+.prediction-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prediction-content {
+  background: white;
+  padding: 1.5rem;
+  max-width: 50rem;
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.raw-prediction {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+  color: #374151;
+}
+
+.prediction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.prediction-header h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.25rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  color: #374151;
+}
+
 
 

@@ -7,6 +7,7 @@
   <title>Profile Dashboard - X-RAI</title>
   <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', path='css/patientXray.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -19,16 +20,44 @@
     <div class="xray-image-block">
 
       <div>
-        <button type="button" class= "xray-image-buttons"> &lt; </button>
+        <button type="button" class="xray-image-buttons" onclick="previousImage()"> &lt; </button>
       </div >
 
       <div class="xray-image-inner">
-        <img src="/static/images/xray-sample.jpg" alt="xray image">
+        {% if xrayList and xrayList|length > 0 %}
+         <img id="xray-display" src="{{ xrayList[0].imageB64 }}" alt="xray image">
+        {% endif %}
       </div>
 
       <div>
-         <button type="button" class= "xray-image-buttons"> &gt; </button>
+         <button type="button" class="xray-image-buttons" onclick="nextImage()"> &gt; </button>
       </div >
+
+     <!-- Image footer with ID and date -->
+     <div class="image-footer">
+       <div class="footer-item">
+          <button type="button" class="btn btn-secondary" onclick="togglePrediction()">
+            <i class="fa-solid fa-clipboard-question"></i>
+          </button>
+         <strong>ID:</strong> <span id="image-id">{% if xrayList and xrayList|length > 0 %}{{ xrayList[0].id }}{% endif %}</span>
+       </div>
+       <div class="footer-item">
+         <strong>Date:</strong> <span id="image-date">{% if xrayList and xrayList|length > 0 %}{{ xrayList[0].date }}{% endif %}</span>
+       </div>
+     </div>
+
+    <!-- Prediction overlay (hidden by default) -->
+    <div id="prediction-overlay" class="prediction-overlay" style="display: none;">
+      <div class="prediction-content">
+        <div class="prediction-header">
+          <h3>AI Prediction Data</h3>
+          <button type="button" class="close-btn" onclick="togglePrediction()">×</button>
+        </div>
+        <div id="prediction-list" class="prediction-list">
+          <!-- Predictions will be populated here by JavaScript -->
+        </div>
+      </div>
+    </div>
 
     </div>
 
@@ -54,7 +83,7 @@
         <!-- Image notes -->
         <div class="image-details">
           <label for="image-notes" class="section-title">Image notes</label>
-          <textarea id="image-notes" name="image_notes" class="notes-input" rows="8" placeholder="Enter image notes...">{{ image_notes or '' }}</textarea>
+          <textarea id="image-notes" name="image_notes" class="notes-input" rows="8" placeholder="Enter image notes...">{% if xrayList and xrayList|length > 0 %}{{ xrayList[0].notes or '' }}{% endif %}</textarea>
         </div>
 
         <!-- Save / cancel -->
@@ -66,6 +95,55 @@
     </div>
   </div>
 
+<script>
+  // Image cycling functionality
+  let currentImageIndex = 0;
+  const xrayList = {{ xrayList | tojson }};
+
+  function updateDisplay() {
+    if (xrayList && xrayList.length > 0) {
+      const currentXray = xrayList[currentImageIndex];
+      document.getElementById('xray-display').src = currentXray.imageB64;
+      document.getElementById('image-notes').value = currentXray.notes || '';
+      document.getElementById('image-id').textContent = currentXray.id;
+      document.getElementById('image-date').textContent = currentXray.date;
+    }
+  }
+
+  function togglePrediction() {
+    const overlay = document.getElementById('prediction-overlay');
+    const predictionList = document.getElementById('prediction-list');
+
+    if (overlay.style.display === 'none') {
+      // Show raw prediction
+      if (xrayList && xrayList.length > 0) {
+        const currentXray = xrayList[currentImageIndex];
+        const rawPrediction = currentXray.prediction || 'No prediction data';
+
+        predictionList.innerHTML = '';
+        predictionList.innerHTML = `<pre class="raw-prediction">${rawPrediction}</pre>`;
+      }
+      overlay.style.display = 'block';
+    } else {
+      // Hide predictions
+      overlay.style.display = 'none';
+    }
+  }
+
+  function nextImage() {
+    if (xrayList && xrayList.length > 0) {
+      currentImageIndex = (currentImageIndex + 1) % xrayList.length;
+      updateDisplay();
+    }
+  }
+
+  function previousImage() {
+    if (xrayList && xrayList.length > 0) {
+      currentImageIndex = (currentImageIndex - 1 + xrayList.length) % xrayList.length;
+      updateDisplay();
+    }
+  }
+</script>
 
 </body>
 

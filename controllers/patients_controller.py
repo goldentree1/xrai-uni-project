@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 from database.db import get_db
 from models.user_model import User
+import base64 # used for image
 
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")
@@ -164,10 +165,15 @@ def fetch_xray_byID(xray_id:int, db:Session) -> list:
 
     return [], []
 
+def memory_to_base64(image : memoryview) -> str:
+    image_bytes = image.tobytes()
+    image_b64 = base64.b64encode(image_bytes).decode('utf-8')
+    return f"data:image/jpeg;base64,{image_b64}"
 
-def formatPaitentData(uploadDetails : list) -> dict:
+
+def formatPaitentData(uploadDetails : list, xrays:list) -> tuple[dict,list]:
     uploadDict = {}
-    print(uploadDetails)
+    #print(uploadDetails)
     if uploadDetails:
         doctor = f"{uploadDetails[5]} {uploadDetails[6]}"
         uploadDict = {
@@ -177,7 +183,21 @@ def formatPaitentData(uploadDetails : list) -> dict:
             'doctor': doctor,
             'date': uploadDetails[4].strftime("%Y-%m-%d")
         }
-    return uploadDict
+    xrayList = []
+    if xrays:
+        for xray in xrays:
+            xrayDict = {
+                'id': xray[0],
+                'notes' : xray[2],
+                'date':  xray[3].strftime("%Y-%m-%d") if xray[3] else '',
+                'prediction':xray[4],
+                'bone':xray[5],
+                'fracturBool': xray[6],
+                'imageB64': memory_to_base64(xray[7])
+            }
+            xrayList.append(xrayDict)
+
+    return uploadDict , xrayList
 
 
 @router.get("/patients", response_class=HTMLResponse)
@@ -200,6 +220,8 @@ def patients_page(request: Request, xray_unformmated = Depends(get_xray_list)):
     )
 
 
+
+
 @router.get("/patients/{xrayId}", response_class=HTMLResponse)
 def patients_xray_page(xrayId, request: Request, db:Session = Depends(get_db)):
     permission = False
@@ -211,7 +233,8 @@ def patients_xray_page(xrayId, request: Request, db:Session = Depends(get_db)):
         permission = check_xray_permission(xrayId, user_session['user_id'], user_session['role'] == 'doctor',db)
         if permission:
             upload_details, xray_list =fetch_xray_byID(xrayId, db)
-            upload_details = formatPaitentData(upload_details)
+            upload_details,xray_list  = formatPaitentData(upload_details, xray_list)
+            print(xray_list[0]['prediction'])
 
             return templates.TemplateResponse(
                 "patientxrays.html",
