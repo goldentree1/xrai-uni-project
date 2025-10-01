@@ -4,65 +4,71 @@
   <meta charset="UTF-8">
   <title>Users</title>
   <link rel="stylesheet" href="/static/css/message_people.Module.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-  <h1>All Users</h1>
+  {% include "navbar.html" %}
+  <h1 class="headerthing">All Users</h1>
 
-<div style="display: flex; gap: 50px;">
-  <!-- Doctors -->
-  <div>
-    <h2>Doctors</h2>
-    {% if doctors %}
-      <ul>
-        {% for doc in doctors %}
-          <li>
-            <a class="chat-link" href="#" data-other-user-id="{{ doc.user_id }}">
-              {{ doc.first_name }} {{ doc.last_name }} ({{ doc.email }})
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p>No doctors found.</p>
-    {% endif %}
+  <div class="user-groups">
+    <!-- Doctors -->
+    <div class="user-group">
+      <h2>Doctors</h2>
+      {% if doctors %}
+        <div class="user-cards">
+          {% for doc in doctors %}
+            <div class="user-card chat-link" data-other-user-id="{{ doc.user_id }}">
+              <div class="user-avatar">👨‍⚕️</div>
+              <div class="user-info">
+                <p class="name">{{ doc.first_name }} {{ doc.last_name }}</p>
+                <p class="email">{{ doc.email }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-msg">No doctors found.</p>
+      {% endif %}
+    </div>
+
+    <!-- Patients -->
+    <div class="user-group">
+      <h2>Patients</h2>
+      {% if patients %}
+        <div class="user-cards">
+          {% for pat in patients %}
+            <div class="user-card chat-link" data-other-user-id="{{ pat.user_id }}">
+              <div class="user-avatar">🧑</div>
+              <div class="user-info">
+                <p class="name">{{ pat.first_name }} {{ pat.last_name }}</p>
+                <p class="email">{{ pat.email }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-msg">No patients found.</p>
+      {% endif %}
+    </div>
   </div>
 
-  <!-- Patients -->
-  <div>
-    <h2>Patients</h2>
-    {% if patients %}
-      <ul>
-        {% for pat in patients %}
-          <li>
-            <a class="chat-link" href="#" data-other-user-id="{{ pat.user_id }}">
-              {{ pat.first_name }} {{ pat.last_name }} ({{ pat.email }})
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p>No patients found.</p>
-    {% endif %}
-  </div>
-</div>
+  <script>
+    fetch("/users/me")
+      .then(res => res.json())
+      .then(data => {
+        const loggedInUserId = data.user_id;
 
-<script>
-  fetch("/users/me")
-    .then(res => res.json())
-    .then(data => {
-      const loggedInUserId = data.user_id;
-
-      // Add click handler instead of changing href
-      document.querySelectorAll(".chat-link").forEach(link => {
-        const otherUserId = link.dataset.otherUserId;
-        link.addEventListener("click", e => {
-          e.preventDefault();
-          window.location.href = `/messages/chat/${loggedInUserId}/${otherUserId}`;
+        document.querySelectorAll(".chat-link").forEach(card => {
+          const otherUserId = card.dataset.otherUserId;
+          card.addEventListener("click", e => {
+            e.preventDefault();
+            window.location.href = `/messages/chat/${loggedInUserId}/${otherUserId}`;
+          });
         });
-      });
-    })
-    .catch(err => console.error("Failed to get logged-in user:", err));
-</script>
+      })
+      .catch(err => console.error("Failed to get logged-in user:", err));
+  </script>
+      <script src="{{ url_for('static', path='js/theme.js') }}"></script>
 
 </body>
 </html>

@@ -1,0 +1,136 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #a3c1fb;
+  margin: 0;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+}
+
+.headerthing {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 30px;
+  margin-top: 15px;
+  color: #1e3a8a;
+  font-family: Arial, sans-serif;
+}
+
+#chat-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px;
+  height: 400px;
+  width: 100%;
+  max-width: 600px;
+  overflow-y: auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+
+/* Generic chat bubble */
+.chat-bubble {
+  max-width: 70%;
+  word-wrap: break-word;
+  padding: 10px 15px;
+  margin: 8px 0;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #666;
+}
+
+/* Form */
+#chat-form {
+  position: absolute;
+  top: calc(50% + 400px/2 + 10px); /* center + half chat height + padding/margin */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+}
+
+#message {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#message:focus {
+  border-color: #4a90e2;
+}
+
+button[type="submit"] {
+  margin-left: 10px;
+  padding: 10px 18px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: #357abd;
+}
+
+/* DARK MODE */
+
+html.dark body {
+  background: #111827 !important;
+  color: #f9fafb !important;
+}
+
+/* Sender Bubble (You) */
+html.dark div[style*="background:#dcf8c6"] {
+    background: #065f46 !important; 
+    color: #ffffff !important;
+}
+
+html.dark div[style*="background:#dcf8c6"] span {
+    border-right-color: #065f46 !important; 
+}
+
+/* Receiver Bubble (Them) */
+html.dark div[style*="background:#f1f0f0"] {
+    background: #374151 !important; 
+    color: #f9fafb !important;
+}
+
+/* Receiver Bubble Arrow (Them) */
+html.dark div[style*="background:#f1f0f0"] span {
+    border-right-color: #374151 !important; 
+}
+
+/* Small timestamp text */
+html.dark small {
+    color: #d1d5db !important;
+}
+
+html.dark #chat-container {
+    background: #1f2937 !important; 
+    border-color: #374151 !important; 
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.05) !important; 
+}

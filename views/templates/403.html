@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>403 - Page Forbidden</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  {% include "navbar.html" %}
+
+  <section class="flex flex-col items-center justify-center text-center py-32">
+    <h1 class="text-8xl font-extrabold text-blue-500 mb-6">403</h1>
+    <h2 class="text-3xl font-bold mb-4">Page Forbidden</h2>
+    <p class="text-lg text-gray-600 mb-8">
+      Oops! You are not authorized to access this resource.
+    </p>
+
+    <a href="/" 
+       class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md font-semibold transition">
+       Back to Home
+    </a>
+  </section>
+  <script src="{{ url_for('static', path='js/theme.js') }}"></script>
+
+</body>
+</html>

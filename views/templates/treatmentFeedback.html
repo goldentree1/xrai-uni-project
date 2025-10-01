@@ -6,7 +6,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <link rel="stylesheet" href="/static/css/ai_treatment_feedback.Module.css">
-
+    <link rel="stylesheet" href="/static/css/loading.Module.css">
 </head>
 <body>
     {% include "navbar.html" %}
@@ -55,5 +55,9 @@
             document.getElementById("loadingModal").style.display = "flex";
         }
     </script>
+    {% include "chat_window.html" %}
+    <script src="{{ url_for('static', path='js/theme.js') }}"></script>
+
+
 </body>
 </html>

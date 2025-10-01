@@ -1,67 +1,188 @@
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section h1,
+section h2 {
+  color: #111827;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+section .grid > div {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background-color: #ffffff;
+  color: #111827;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  background-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+p {
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
 .profile-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #f9fafb; 
-    padding: 2rem;
-    border-radius: 1rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    width: 100%;
-    max-width: 600px;
-    margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9fafb;
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 2rem auto;
 }
 
 .profile-wrapper form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
-.profile-wrapper .input-field {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.5rem;
-    font-size: 1rem;
-    background-color: #ffffff;
-    color: #111827;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+/* ----------------- Dark Mode ----------------- */
+
+html.dark body {
+  background-color: #111827 !important;
+  color: #e5e7eb !important;
 }
 
-.profile-wrapper .input-field:focus {
-    border-color: #3b82f6;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+html.dark h1,
+html.dark h2 {
+  color: #f9fafb !important;
 }
 
-.profile-wrapper .btn-primary {
-    padding: 0.75rem 1.5rem;
-    background-color: #3b82f6; 
-    color: #ffffff;
-    font-weight: 600;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    border: none;
+html.dark .grid > div,
+html.dark .profile-wrapper,
+html.dark #profile-edit {
+  background-color: #1f2937;
+  color: #f9fafb;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
-.profile-wrapper .btn-primary:hover {
-    background-color: #2563eb; 
-    transform: translateY(-2px);
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #374151;
+  border: 1px solid #4b5563;
+  color: #f9fafb;
 }
 
-.profile-wrapper h1 {
-    color: #111827;
-    margin-bottom: 1.5rem;
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
 }
 
+html.dark button,
+html.dark a {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-.profile-wrapper p {
-    color: #6b7280; 
-    font-size: 0.9rem;
-    text-align: center;
-    margin-top: 1.5rem;
+html.dark #edit-profile-btn,
+html.dark #profile-edit button[type="submit"],
+html.dark .btn-primary {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+html.dark #edit-profile-btn:hover,
+html.dark #profile-edit button[type="submit"]:hover,
+html.dark .btn-primary:hover {
+  background-color: #1e40af !important;
+}
+
+html.dark #cancel-edit {
+  background-color: #4b5563;
+  color: #f9fafb;
+}
+
+html.dark #cancel-edit:hover {
+  background-color: #6b7280;
+}
+
+html.dark .grid a {
+  background-color: #1f2937;
+  color: #60a5fa;
+}
+
+html.dark .grid a:hover {
+  background-color: #374151;
+  color: #3b82f6;
+}
+
+html.dark .homepage-card {
+  background-color: #1f2937;
+}
+
+html.dark .feedback-box {
+  background: #1e3a8a;
+  color: #e0e7ff;
+}
+
+/* Specific fix for the Change Password form container */
+html.dark .password-form-container {
+  background-color: #1f2937 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .profile-wrapper label {
+  color: #f9fafb !important;
 }

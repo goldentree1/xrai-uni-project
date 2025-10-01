@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/css/Login.Module.css">
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Password Recovery</h2>
+        
+        <!-- Request reset form -->
+        <form id="request-reset-form">
+            <label for="email">Email associated with your account:</label>
+            <input type="email" id="email" required>
+
+            <button type="submit">Send Reset Link</button>
+        </form>
+
+        <p><a href="/login">Back to Login</a></p>
+    </div>
+
+    <script>
+        document.getElementById("request-reset-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                email: document.getElementById("email").value
+            };
+
+            const response = await fetch("/account-recovery", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert("If this email exists, a password reset link has been sent.");
+            } else {
+                const error = await response.json();
+                alert("Error: " + error.detail);
+            }
+        });
+    </script>
+        <script src="{{ url_for('static', path='js/theme.js') }}"></script>
+
+</body>
+</html>

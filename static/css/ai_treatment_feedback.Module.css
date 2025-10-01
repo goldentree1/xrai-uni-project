@@ -111,6 +111,7 @@ footer {
   color: #666;
 }
 
+
 /* Loading Modal */
 #loadingModal {
   display: none; /* hidden by default */
@@ -144,4 +145,41 @@ footer {
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+/* Dark Mode */ 
+
+html.dark body {
+  background-color: #111827; 
+  color: #e5e7eb; 
+}
+
+html.dark .form-container,
+html.dark main,
+html.dark .profile-wrapper,
+html.dark .xray-wrapper form {
+  background-color: #1f2937; 
+  color: #f9fafb;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #374151;
+  border: 1px solid #4b5563;
+  color: #f9fafb;
+}
+
+html.dark button {
+  background-color: #2563eb;
+  color: white;
+}
+
+html.dark .homepage-card {
+  background-color: #1f2937;
+}
+
+html.dark .feedback-box {
+  background: #1e3a8a;
+  color: #e0e7ff;
 }

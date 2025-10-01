@@ -5,13 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>X-RAI - Home</title>
 
-  <!-- Tailwind CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-  <!-- Custom CSS -->
+  
   <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}">
 </head>
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
   {% include "navbar.html" %}
 
@@ -58,7 +56,6 @@
       <h1 class="homepage-title">Patient Dashboard</h1>
       <div class="homepage-grid patient-grid">
 
-
         <a href="/my-reports" class="homepage-card">
           <img src="/static/images/homepage-patients.jpg" alt="Reports" class="card-image">
           <h2>My Reports</h2>
@@ -75,6 +72,9 @@
 
   </section>
 
+{% include "chat_window.html" %}
+
+<script src="{{ url_for('static', path='js/theme.js') }}"></script>
 
 </body>
 </html>

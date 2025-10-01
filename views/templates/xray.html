@@ -6,48 +6,59 @@
   <title>X-RAI - X-ray Upload</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="{{ url_for('static', path='css/xray.css') }}">
+  <link rel="stylesheet" href="/static/css/loading.Module.css">
   <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
   {% include "navbar.html" %}
 
   <div class="xray-wrapper max-w-3xl mx-auto py-12 relative">
     <h1 class="xray-title mb-8">X-ray Upload</h1>
 
-    <div class="bg-gray-50 p-6 rounded-xl shadow-lg w-full">
+    <div class="p-6 rounded-xl shadow-lg w-full">
 
-      <!-- Upload Form -->
       <form id="uploadForm" enctype="multipart/form-data" class="space-y-4 relative">
 
-        <!-- Patient search -->
         <div class="relative">
           <input type="text" id="patientSearch" placeholder="Search patient by name..." autocomplete="off" class="block w-full border p-2 rounded">
           <div id="autocomplete-list" class="autocomplete-items"></div>
         </div>
 
-        <!-- Notes for entire upload -->
         <textarea name="upload_notes" placeholder="Notes for entire upload..." class="w-full border p-2 rounded"></textarea>
 
-        <!-- Image inputs -->
-        <div id="imageInputs">
-          <div class="image-block mb-4 relative">
-            <input type="file" name="files" accept="image/*" required class="block w-full border p-2 rounded">
-            <img class="preview-img mt-2 w-full h-auto max-h-80 object-contain hidden">
-            <textarea name="image_notes" placeholder="Notes for this image..." class="w-full border p-2 rounded mt-2"></textarea>
-          </div>
+        <div id="dropZone" 
+             class="border-2 border-dashed border-gray-400 rounded-lg p-6 text-center cursor-pointer bg-gray-50 hover:bg-gray-100">
+          <p class="text-gray-600">Drag & drop images here, or click to select</p>
+          <input type="file" id="fileInput" name="files" accept="image/*" multiple class="hidden">
         </div>
 
-        <button type="button" id="addImage" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Add Another Image</button>
+        <div id="imageInputs"></div>
+
         <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4">Upload</button>
       </form>
 
-      <!-- Results -->
       <div id="results" class="mt-8 hidden"></div>
+
+
     </div>
   </div>
+  <div id="loadingModal">
+      <div class="loading-content">
+          <div class="spinner"></div>
+          <p>AI is analyzing your X-Ray, this may take a minute...</p>
+      </div>
+  </div>
+  
+  <script>
+  function showLoading() {
+    document.getElementById("loadingModal").style.display = "flex";
+  }
 
-<script>
+  function hideLoading() {
+    document.getElementById("loadingModal").style.display = "none";
+  }
+
   function normalizeXraiJson(rawJson) {
     const json = JSON.parse(JSON.stringify(rawJson));
     json.results.forEach(result => {
@@ -94,35 +105,65 @@ patientSearch.addEventListener("input", async () => {
   } catch(err){ console.error(err); }
 });
 
-// --- Image blocks dynamic add/remove ---
+// --- Drop zone + image preview ---
+const dropZone = document.getElementById("dropZone");
+const fileInput = document.getElementById("fileInput");
 const imageInputs = document.getElementById("imageInputs");
-document.getElementById("addImage").addEventListener("click", () => {
-  const div = document.createElement("div");
-  div.className = "image-block mb-4 relative";
-  div.innerHTML = `
-    <input type="file" name="files" accept="image/*" required class="block w-full border p-2 rounded">
-    <img class="preview-img mt-2 w-full h-auto max-h-80 object-contain hidden">
-    <textarea name="image_notes" placeholder="Notes for this image..." class="w-full border p-2 rounded mt-2"></textarea>
-    <button type="button" class="delete-image absolute top-0 right-0 text-red-500 font-bold px-2 py-1 hover:bg-red-100 rounded">X</button>
-  `;
-  const deleteBtn = div.querySelector(".delete-image");
-  deleteBtn.addEventListener("click", () => {
-    if(imageInputs.querySelectorAll(".image-block").length > 1) div.remove();
-    else alert("You must have at least one image.");
-  });
-  imageInputs.appendChild(div);
+
+dropZone.addEventListener("click", () => fileInput.click());
+
+dropZone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  dropZone.classList.add("bg-blue-50", "border-blue-400");
+});
+dropZone.addEventListener("dragleave", () => {
+  dropZone.classList.remove("bg-blue-50", "border-blue-400");
+});
+dropZone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropZone.classList.remove("bg-blue-50", "border-blue-400");
+  handleFiles(e.dataTransfer.files);
 });
 
-// --- Image preview ---
-imageInputs.addEventListener("change", (e) => {
-  if(e.target.tagName === "INPUT" && e.target.type === "file"){
-    const file = e.target.files[0];
-    if(!file) return;
-    const preview = e.target.parentElement.querySelector(".preview-img");
-    preview.src = URL.createObjectURL(file);
-    preview.classList.remove("hidden");
-  }
-});
+fileInput.addEventListener("change", () => handleFiles(fileInput.files));
+
+function handleFiles(files) {
+  [...files].forEach(file => {
+    const div = document.createElement("div");
+    // FIX: Removed 'bg-white' to allow dark mode styles to take effect
+    div.className = "image-block mb-4 relative border rounded p-2 shadow";
+
+    // Remove button
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.textContent = "×";
+    removeBtn.className = "absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600";
+    removeBtn.addEventListener("click", () => {
+      div.remove();
+    });
+
+    const preview = document.createElement("img");
+    preview.className = "preview-img mt-2 w-full h-auto max-h-80 object-contain rounded";
+
+    const note = document.createElement("textarea");
+    note.name = "image_notes";
+    note.placeholder = "Notes for this image...";
+    note.className = "w-full border p-2 rounded mt-2";
+
+    div.appendChild(removeBtn);
+    div.appendChild(preview);
+    div.appendChild(note);
+    imageInputs.appendChild(div);
+
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; };
+    reader.readAsDataURL(file);
+
+    // Store file reference
+    div.dataset.fileName = file.name;
+    div.file = file;
+  });
+}
 
 // --- Form submission ---
 const uploadForm = document.getElementById("uploadForm");
@@ -135,17 +176,17 @@ uploadForm.addEventListener("submit", async (event) => {
   formData.append("upload_notes", uploadForm.querySelector("textarea[name='upload_notes']").value);
 
   imageInputs.querySelectorAll(".image-block").forEach(block => {
-    const fileInput = block.querySelector("input[type='file']");
-    const noteInput = block.querySelector("textarea[name='image_notes']");
-    if(fileInput.files[0]){
-      formData.append("files", fileInput.files[0]);
-      formData.append("image_notes", noteInput.value || "");
+    if(block.file){
+      formData.append("files", block.file);
+      formData.append("image_notes", block.querySelector("textarea").value || "");
     }
   });
 
   try {
+    showLoading();
     const res = await fetch("/upload-image/", { method:"POST", body: formData });
     const data = await res.json();
+    hideLoading();
     if(data.status !== "ok"){ alert(data.detail); return; }
 
     // Hide form
@@ -193,54 +234,84 @@ uploadForm.addEventListener("submit", async (event) => {
       let predictions = [];
       try { predictions = JSON.parse(r.predictions || "[]"); } catch(e){ console.error("Invalid JSON", e); }
 
-      let predictionsHtml = predictions.map(p => {
+      let predictionsHtml = predictions.length ? predictions.map((p,idx) => {
         return `
-          <div class="border p-2 mb-1 rounded bg-gray-50">
-            <strong>${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
+          <div id="pred-info-${idx}" class="border p-2 mb-1 rounded bg-gray-50">
+            <strong>${idx+1}: ${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
             Box: x1:${p.box.x1.toFixed(1)}, y1:${p.box.y1.toFixed(1)}, x2:${p.box.x2.toFixed(1)}, y2:${p.box.y2.toFixed(1)}
           </div>
         `;
-      }).join("");
+      }).join("") :
+      ` 
+        <div class="p-2 mb-1 text-gray-800 text-small">
+          No issues were found by the AI, but this does not necessarily mean the scan is clear.
+        </div>
+      `
 
-      div.innerHTML = `
-        <img src="data:image/png;base64,${r.image_base64}" class="w-full h-auto max-h-96 object-contain mb-2">
-        <label class="font-semibold">Edit Notes for this Image:</label>
-        <textarea id="imageNotes-${index}" class="w-full border p-2 rounded mb-1">${r.notes}</textarea>
-        <button class="saveImageNotes bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600" data-index="${index}">Save Image Notes</button>
-        <span id="saved-${index}" class="text-green-600 ml-2 hidden">Saved!</span>
+      // container div for your xraiImg
+      const imgContainer = document.createElement("div");
+      imgContainer.className = "flex justify-center mx-auto max-w-2xl relative";
+      imgContainer.id = `xrai-img-container-${index}`;
+
+      div.appendChild(imgContainer);
+
+     // with this:
+      div.insertAdjacentHTML('beforeend', `
         <div class="text-gray-700 mt-2">
-          <strong>YOLO Predictions:</strong>
           ${predictionsHtml}
         </div>
-      `;
+        <div class="pt-2">
+          <label class="font-semibold">Edit Notes for this Image:</label>
+          <textarea id="imageNotes-${index}" class="w-full border p-2 rounded mb-1">${r.notes || ''}</textarea>
+          <button class="saveImageNotes bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600" data-index="${index}">Save Image Notes</button>
+          <span id="saved-${index}" class="text-green-600 ml-2 hidden">Saved!</span>
+        </div>
+      `);
       resultsDiv.appendChild(div);
+
+      // create bounding boxes on img
+      const boundingBoxStuff = xraiImg(
+        imgContainer,
+        { results: [{ predictions }] },
+        `data:image/png;base64,${r.image_base64}`,
+        {
+          hoverBoxCb: (idx) => {
+            // remove highlight from all
+            predictions.forEach((_, j) => {
+              const el = document.querySelector(`#pred-info-${j}`);
+              if (el) el.classList.remove("text-green-500");
+            });
+
+            // -1 means nothing selected, otherwise its the idx of item
+            if (idx >= 0) {
+              const target = document.querySelector(`#pred-info-${idx}`);
+              if (target) target.classList.add("text-green-500");
+            }
+
+            console.log("HOVERED BOX", idx);
+          },
+        }
+      );
+      // highlight xrai bounding boxes on hover corresponding div
+      predictions.forEach((_, j) => {
+        const infoEl = document.querySelector(`#pred-info-${j}`);
+        if (!infoEl) return;
+
+        infoEl.addEventListener("mouseenter", () => {
+          boundingBoxStuff.highlightBox(j);
+          const target = document.querySelector(`#pred-info-${j}`);
+          if (target) target.classList.add("text-green-500");
+        });
+        infoEl.addEventListener("mouseleave", () => {
+          boundingBoxStuff.highlightBox(-1);
+            predictions.forEach((_, k) => {
+            const el = document.querySelector(`#pred-info-${k}`);
+            if (el) el.classList.remove("text-green-500");
+          });
+        });
+      });
     });
 
-    // --- BOUNDING BOXES ---
-    const xraiWrapper = document.createElement("div");
-    xraiWrapper.className = "mt-8";
-    xraiWrapper.innerHTML = `
-      <h3 class="text-lg font-semibold mb-2">Bounding Box Visualization</h3>
-      <div id="xrai-container" class="mx-auto relative inline-block bg-gray-800"></div>
-    `;
-    resultsDiv.appendChild(xraiWrapper);
-
-    // need to convert the stringified predicitions from DB to object for my fxraiImg()
-    const rawJson = {
-      file: "upload",
-      results: data.results.map(r => {
-        let predictions = [];
-        try { predictions = JSON.parse(r.predictions || "[]"); } 
-        catch(e){ console.error("Invalid JSON", e); }
-        return { predictions };
-      })
-    };
-    const normalizedJson = normalizeXraiJson(rawJson);
-
-    if (data.results.length > 0) {
-      const firstImg = `data:image/png;base64,${data.results[0].image_base64}`;
-      xraiImg(document.getElementById("xrai-container"), normalizedJson, firstImg);
-    }
 
     // Save individual image notes
     resultsDiv.querySelectorAll(".saveImageNotes").forEach(btn => {
@@ -280,6 +351,7 @@ uploadForm.addEventListener("submit", async (event) => {
   }
 });
 </script>
+<script src="{{ url_for('static', path='js/theme.js') }}"></script>
 
 </body>
 </html>
