@@ -95,3 +95,60 @@ button[type="submit"] {
 button[type="submit"]:hover {
   background: #357abd;
 }
+
+/* CHAT WIDGET DARK MODE STYLES */
+
+html.dark #chat-toggle {
+  background-color: #3b82f6;
+}
+
+html.dark #chat-popup {
+  background-color: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  color: #f9fafb;
+}
+
+html.dark #chat-popup .bg-blue-600 {
+  background-color: #3b82f6 !important;
+}
+
+html.dark #chat-list,
+html.dark #chat-messages {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+html.dark #chat-list > div {
+  border-color: #374151;
+}
+
+html.dark #chat-list > div:hover {
+  background-color: #374151;
+}
+
+html.dark #chat-form {
+  border-top-color: #374151;
+}
+
+html.dark #chat-input {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+html.dark #chat-input::placeholder {
+  color: #9ca3af;
+}
+
+html.dark #chat-form button {
+  background-color: #3b82f6;
+}
+
+html.dark #chat-form button:hover {
+  background-color: #2563eb;
+}
+
+html.dark small {
+  color: #9ca3af;
+}

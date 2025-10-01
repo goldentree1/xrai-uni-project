@@ -1,5 +1,5 @@
 <nav class="navbar p-4 flex items-center justify-between shadow-md transition-colors duration-300">
-  <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}">
+
 
   <!-- Logo -->
   <a href="/" class="flex items-center">
@@ -35,21 +35,6 @@
 </nav>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const html = document.documentElement;
-  const navbar = document.querySelector(".navbar");
-
-  // Apply saved theme on load
-  if (localStorage.getItem("theme") === "dark") {
-    html.classList.add("dark");
-    navbar.classList.remove("bg-white");
-    navbar.classList.add("bg-gray-900", "shadow-lg");
-  } else {
-    html.classList.remove("dark");
-    navbar.classList.remove("bg-gray-900", "shadow-lg");
-    navbar.classList.add("bg-white");
-  }
-
   // Logout button
   const logoutBtn = document.getElementById("logout-btn");
   if (logoutBtn) {
@@ -73,5 +58,5 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-});
 </script>
+

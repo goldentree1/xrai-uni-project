@@ -155,15 +155,7 @@
                 darkToggle.checked = true;
             }
 
-            // Dark mode toggle: set localStorage and reload page
-            darkToggle.addEventListener('change', () => {
-                if(darkToggle.checked){
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    localStorage.setItem('theme', 'light');
-                }
-                location.reload(); // reload page to apply everywhere
-            });
+
 
             // Edit profile toggle
             editBtn.addEventListener('click', () => {
@@ -179,6 +171,7 @@
             });
         });
     </script>
+<script src="{{ url_for('static', path='js/theme.js') }}"></script>
 
 </body>
 </html>

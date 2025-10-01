@@ -7,6 +7,7 @@
   align-items: center;
   justify-content: center;
   padding-top: 3rem;
+  /* Light mode default for wrapper (inherited from body/main container) */
 }
 
 .xray-title {
@@ -27,10 +28,11 @@
 }
 
 /* --------------------------------- */
-/* Forms and Inputs */
+/* Forms and Inputs - LIGHT MODE DEFAULTS */
 /* --------------------------------- */
 .xray-wrapper form {
-  background-color: #f9fafb;
+  /* This targets the inner form background */
+  background-color: #f9fafb; 
   padding: 2rem;
   border-radius: 1rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -46,8 +48,8 @@
   padding: 0.75rem;
   border-radius: 0.5rem;
   margin-bottom: 0.5rem;
-  background-color: #f9fafb;
-  color: #111827;
+  background-color: #f9fafb; /* Light background */
+  color: #111827; /* Dark text */
 }
 
 button:hover {
@@ -55,7 +57,7 @@ button:hover {
 }
 
 /* --------------------------------- */
-/* Autocomplete */
+/* Autocomplete - LIGHT MODE DEFAULTS */
 /* --------------------------------- */
 #autocomplete-list {
   position: absolute;
@@ -77,7 +79,7 @@ button:hover {
 }
 
 /* --------------------------------- */
-/* Drop zone and Image Previews */
+/* Drop zone and Image Previews - LIGHT MODE DEFAULTS */
 /* --------------------------------- */
 .preview-img,
 #results img {
@@ -89,7 +91,7 @@ button:hover {
 }
 
 .image-block {
-  background-color: #ffffff;
+  background-color: #ffffff; /* Explicit light background */
   border-radius: 0.75rem;
   padding: 0.5rem;
   margin-bottom: 1rem;
@@ -102,7 +104,7 @@ button:hover {
 }
 
 /* --------------------------------- */
-/* Results Section */
+/* Results Section - LIGHT MODE DEFAULTS */
 /* --------------------------------- */
 #results > div {
   background: #f9fafb;
@@ -139,7 +141,7 @@ button:hover {
   transform: translateY(-1px);
 }
 
-/* YOLO Predictions */
+/* YOLO Predictions - LIGHT MODE DEFAULTS */
 #results .border {
   background-color: #fefefe;
   padding: 0.5rem;
@@ -147,44 +149,69 @@ button:hover {
   margin-bottom: 0.25rem;
 }
 
-/* --------------------------------- */
-/* Dark Mode Overrides */
-/* --------------------------------- */
-body.dark .xray-wrapper form,
-body.dark #results > div,
-body.dark #results .border,
-body.dark .image-block {
-  background-color: #1f2937;
-  color: #f3f4f6;
-  border-color: #374151;
+/* ---------------------------------------------------- */
+/* X-RAY PAGE DARK MODE OVERRIDES                       */
+/* ---------------------------------------------------- */
+/* Body and General Text */
+html.dark body {
+    background-color: #111827 !important; /* Very dark background */
+    color: #f9fafb !important;            /* Light text */
 }
 
-body.dark input,
-body.dark textarea {
-  background-color: #1f2937;
-  color: #f3f4f6;
-  border-color: #374151;
+/* Wrapper and Title */
+html.dark .xray-wrapper {
+  color: #f9fafb; 
 }
 
-/* Autocomplete dark mode */
-body.dark #autocomplete-list {
-  background-color: #1f2937;
-  border-color: #374151;
-  color: #f3f4f6;
-}
-body.dark #autocomplete-list div {
-  color: #f3f4f6;
-}
-body.dark #autocomplete-list div:hover {
-  background-color: #2563eb;
-  color: #ffffff;
+html.dark .xray-title {
+  text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.1);
 }
 
-/* YOLO Predictions dark mode */
-body.dark #results .border {
+/* Forms and Inputs */
+html.dark .xray-wrapper form {
+  background-color: #1f2937; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+}
+
+html.dark .xray-wrapper input[type="file"],
+html.dark .xray-wrapper input[type="text"],
+html.dark .xray-wrapper textarea {
+  background-color: #374151; 
+  border: 1px solid #4b5563; 
+  color: #f9fafb; 
+}
+
+/* Autocomplete (Crucial for readability) */
+html.dark #autocomplete-list {
+  background: #1f2937;
+  border: 1px solid #4b5563;
+  color: #f9fafb;
+}
+
+html.dark #autocomplete-list div:hover {
+  background: #374151; 
+  cursor: pointer;
+}
+
+/* Drop Zone and Image Blocks */
+html.dark .image-block {
+  background-color: #1f2937;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Results Section */
+html.dark #results > div {
+  background: #1f2937;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+html.dark #results pre {
   background-color: #374151;
-  color: #f3f4f6;
+  color: #f9fafb;
 }
-body.dark #results .border strong {
-  color: #60a5fa;
+
+/* YOLO Predictions (Specific background for small boxes) */
+html.dark #results .border {
+  background-color: #374151; 
+  color: #f9fafb;
 }

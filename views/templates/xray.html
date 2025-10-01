@@ -9,47 +9,40 @@
   <link rel="stylesheet" href="/static/css/loading.Module.css">
   <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
   {% include "navbar.html" %}
 
   <div class="xray-wrapper max-w-3xl mx-auto py-12 relative">
     <h1 class="xray-title mb-8">X-ray Upload</h1>
 
-    <div class="bg-gray-50 p-6 rounded-xl shadow-lg w-full">
+    <div class="p-6 rounded-xl shadow-lg w-full">
 
-      <!-- Upload Form -->
       <form id="uploadForm" enctype="multipart/form-data" class="space-y-4 relative">
 
-        <!-- Patient search -->
         <div class="relative">
           <input type="text" id="patientSearch" placeholder="Search patient by name..." autocomplete="off" class="block w-full border p-2 rounded">
           <div id="autocomplete-list" class="autocomplete-items"></div>
         </div>
 
-        <!-- Notes for entire upload -->
         <textarea name="upload_notes" placeholder="Notes for entire upload..." class="w-full border p-2 rounded"></textarea>
 
-        <!-- Drop zone -->
         <div id="dropZone" 
              class="border-2 border-dashed border-gray-400 rounded-lg p-6 text-center cursor-pointer bg-gray-50 hover:bg-gray-100">
           <p class="text-gray-600">Drag & drop images here, or click to select</p>
           <input type="file" id="fileInput" name="files" accept="image/*" multiple class="hidden">
         </div>
 
-        <!-- Image inputs -->
         <div id="imageInputs"></div>
 
         <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 w-full mt-4">Upload</button>
       </form>
 
-      <!-- Results -->
       <div id="results" class="mt-8 hidden"></div>
 
 
     </div>
   </div>
-  <!-- Loading Modal -->
   <div id="loadingModal">
       <div class="loading-content">
           <div class="spinner"></div>
@@ -137,7 +130,8 @@ fileInput.addEventListener("change", () => handleFiles(fileInput.files));
 function handleFiles(files) {
   [...files].forEach(file => {
     const div = document.createElement("div");
-    div.className = "image-block mb-4 relative border rounded p-2 bg-white shadow";
+    // FIX: Removed 'bg-white' to allow dark mode styles to take effect
+    div.className = "image-block mb-4 relative border rounded p-2 shadow";
 
     // Remove button
     const removeBtn = document.createElement("button");
@@ -352,6 +346,7 @@ uploadForm.addEventListener("submit", async (event) => {
   }
 });
 </script>
+<script src="{{ url_for('static', path='js/theme.js') }}"></script>
 
 </body>
 </html>
