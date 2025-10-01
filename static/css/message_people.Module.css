@@ -97,3 +97,48 @@ body {
   font-style: italic;
   font-size: 14px;
 }
+
+/* DARK MODE*/
+
+html.dark body {
+  background: #111827 !important;
+  color: #f9fafb !important;
+}
+
+html.dark .headerthing {
+  color: #93c5fd !important; 
+}
+
+html.dark .user-group {
+  background: #1f2937 !important;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+html.dark .user-group h2 {
+  color: #93c5fd !important;
+  border-bottom: 2px solid #374151 !important;
+}
+
+html.dark .user-card {
+  background: #374151 !important;
+  border: 1px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+html.dark .user-card:hover {
+  background: #2563eb !important; 
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+}
+
+html.dark .user-info .email {
+  color: #9ca3af !important; 
+}
+
+html.dark .user-card:hover .email {
+  color: #e0e7ff !important;
+}
+
+html.dark .empty-msg {
+  color: #9ca3af !important;
+}

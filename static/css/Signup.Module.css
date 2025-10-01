@@ -100,3 +100,50 @@ input {
     width: auto; /* let flex control width */
 }
 
+/* DARK MODE OVERRIDES */
+
+html.dark body {
+    background-color: #111827 !important; 
+    color: #f9fafb !important;
+}
+
+html.dark .form-container {
+    background: #1f2937 !important;
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark h2 {
+    color: #f9fafb !important;
+}
+
+/* Inputs, Textareas, and Selects */
+html.dark input,
+html.dark .form-container input,
+html.dark .form-container select {
+    /* Invert input field colors */
+    background-color: #374151 !important; 
+    border: 1px solid #4b5563 !important; 
+    color: #f9fafb !important;            
+}
+
+/* Select Options (The dropdown content) */
+html.dark .form-container select option {
+    background-color: #374151 !important;
+    color: #f9fafb !important;
+}
+
+/* Error messages */
+html.dark .error {
+    color: #f87171 !important; 
+}
+
+/* Buttons */
+html.dark .form-container button {
+    background-color: #2563eb !important; 
+    color: white !important;
+    border: none !important;
+}
+
+html.dark .form-container button:hover {
+    background-color: #1e40af !important; 
+}

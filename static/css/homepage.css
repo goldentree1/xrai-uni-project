@@ -57,14 +57,14 @@
 @media (max-width: 767px) {
   .homepage-grid,
   .patient-grid {
-    grid-template-columns: unset !important;  /* remove the desktop column setting */
-    justify-items: center;         /* keep cards centered */
+    grid-template-columns: unset !important;
+    justify-items: center;
     gap: 1.5rem;
   }
 
   .homepage-card {
-    width: 90%;       /* optional: fill most of mobile width */
-    max-width: 20rem; /* keep desktop max */
+    width: 90%;
+    max-width: 20rem;
   }
 }
 
@@ -205,39 +205,54 @@ html.dark .navbar .text-blue-600 {
   color: #93c5fd !important; 
 }
 
-/* CHAT WIDGET DARK MODE STYLES           */
+/* CHAT WIDGET DARK MODE STYLES */
 
 html.dark #chat-popup {
   background-color: #1f2937 !important; 
   border-color: #374151 !important;     
-  color: #f9fafb !important;            
+  color: #f9fafb !important;           
 }
 
-html.dark #chat-list,
-html.dark #chat-messages,
-html.dark #chat-window {
+/* Conversation List Item Styles (reusing Tailwind classes based on your JS) */
+.p-2.border-b {
+  /* Set a default style here if needed, but Tailwind handles light mode */
+}
+html.dark .p-2.border-b {
+  border-color: #374151 !important; 
   background-color: #1f2937 !important; 
-  color: #f9fafb !important;
 }
-
-/* Conversation Item Hover State */
-html.dark #chat-list > div {
-  border-color: #374151 !important;
-}
-
-html.dark #chat-list > div:hover {
+html.dark .p-2.border-b:hover {
   background-color: #374151 !important; 
 }
 
-/* Chat Input Form Border */
+
+/* Chat Messages and Chat List Background */
+html.dark #chat-list,
+html.dark #chat-window {
+  background-color: #1f2937 !important; 
+}
+
+/* FIX: Ensure chat messages text is visible (gray-300) */
+html.dark #chat-messages {
+  background-color: #1f2937 !important; 
+}
+
+/* THE CRUCIAL FIX: Target all elements inside the message area and force light text color */
+html.dark #chat-messages * {
+    color: #d1d5db !important; 
+}
+
+
+/* Chat Input Form */
 html.dark #chat-form {
-  border-top-color: #374151 !important;
+  border-top: 1px solid #374151 !important; 
+  background-color: #1f2937 !important; 
 }
 
 /* Chat Input Field */
 html.dark #chat-input {
-  background-color: #374151 !important;
-  border-color: #4b5563 !important;
+  background-color: #374151 !important; 
+  border: 1px solid #4b5563 !important; 
   color: #f9fafb !important;
 }
 
@@ -248,3 +263,51 @@ html.dark #chat-input::placeholder {
 html.dark small {
   color: #9ca3af !important;
 }
+
+/* MY REPORTS PAGE DARK MODE OVERRIDES */
+
+html.dark .report-block {
+  background-color: #1f2937 !important; 
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+  color: #f9fafb; 
+}
+
+html.dark .report-block h2,
+html.dark .report-block h3,
+html.dark h1 {
+  color: #f9fafb !important;
+}
+
+.report-text-secondary {
+  color: #6b7280; 
+}
+html.dark .report-text-secondary {
+  color: #9ca3af !important; 
+}
+
+.report-text-primary {
+  color: #374151; 
+}
+html.dark .report-text-primary {
+  color: #d1d5db !important; 
+}
+
+.report-image-container {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+html.dark .report-image-container {
+  background-color: #374151 !important; 
+  border: 1px solid #4b5563 !important;
+}
+
+.prediction-box {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+}
+html.dark .prediction-box {
+  background-color: #4b5563 !important; 
+  border: 1px solid #6b7280 !important;
+  color: #f9fafb !important;
+}
+

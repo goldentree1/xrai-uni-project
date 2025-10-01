@@ -149,13 +149,10 @@ button:hover {
   margin-bottom: 0.25rem;
 }
 
-/* ---------------------------------------------------- */
-/* X-RAY PAGE DARK MODE OVERRIDES                       */
-/* ---------------------------------------------------- */
-/* Body and General Text */
+/* X-RAY PAGE DARK MODE  */
 html.dark body {
-    background-color: #111827 !important; /* Very dark background */
-    color: #f9fafb !important;            /* Light text */
+    background-color: #111827 !important; 
+    color: #f9fafb !important;            
 }
 
 /* Wrapper and Title */

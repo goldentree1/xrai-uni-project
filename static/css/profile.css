@@ -1,13 +1,9 @@
-/* ----------------- Base Profile Styling ----------------- */
-
-/* General Section Styling */
 section {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Section Titles */
 section h1,
 section h2 {
   color: #111827;
@@ -18,7 +14,6 @@ section h2 {
   transition: color 0.3s ease;
 }
 
-/* Cards in Grid */
 section .grid > div {
   background-color: #ffffff;
   border-radius: 1rem;
@@ -30,7 +25,6 @@ section .grid > div {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Forms and Inputs */
 form {
   display: flex;
   flex-direction: column;
@@ -56,7 +50,6 @@ form {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
-/* Primary Buttons */
 .btn-primary {
   padding: 0.75rem 1.5rem;
   background-color: #3b82f6;
@@ -73,15 +66,12 @@ form {
   transform: translateY(-2px);
 }
 
-/* Paragraphs */
 p {
   color: #6b7280;
   font-size: 0.9rem;
   text-align: center;
   margin-top: 1.5rem;
 }
-
-/* ----------------- Base Profile Wrapper ----------------- */
 
 .profile-wrapper {
   display: flex;
@@ -108,19 +98,16 @@ p {
 
 /* ----------------- Dark Mode ----------------- */
 
-/* Body & Section Backgrounds */
 html.dark body {
-  background-color: #111827;
-  color: #e5e7eb;
+  background-color: #111827 !important;
+  color: #e5e7eb !important;
 }
 
-/* Section Titles in Dark Mode */
 html.dark h1,
 html.dark h2 {
-  color: #f9fafb;
+  color: #f9fafb !important;
 }
 
-/* Cards & Forms in Dark Mode */
 html.dark .grid > div,
 html.dark .profile-wrapper,
 html.dark #profile-edit {
@@ -129,7 +116,6 @@ html.dark #profile-edit {
   box-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
-/* Inputs, selects, textareas in Dark Mode */
 html.dark input,
 html.dark select,
 html.dark textarea {
@@ -145,25 +131,24 @@ html.dark textarea:focus {
   box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
 }
 
-/* Buttons in Dark Mode */
 html.dark button,
 html.dark a {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Primary Action Buttons */
 html.dark #edit-profile-btn,
-html.dark #profile-edit button[type="submit"] {
-  background-color: #2563eb;
-  color: #ffffff;
+html.dark #profile-edit button[type="submit"],
+html.dark .btn-primary {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
 }
 
 html.dark #edit-profile-btn:hover,
-html.dark #profile-edit button[type="submit"]:hover {
-  background-color: #1e40af;
+html.dark #profile-edit button[type="submit"]:hover,
+html.dark .btn-primary:hover {
+  background-color: #1e40af !important;
 }
 
-/* Cancel Button */
 html.dark #cancel-edit {
   background-color: #4b5563;
   color: #f9fafb;
@@ -173,7 +158,6 @@ html.dark #cancel-edit:hover {
   background-color: #6b7280;
 }
 
-/* Links / Change Password / Minor Buttons */
 html.dark .grid a {
   background-color: #1f2937;
   color: #60a5fa;
@@ -184,7 +168,6 @@ html.dark .grid a:hover {
   color: #3b82f6;
 }
 
-/* Other Dark Mode Elements */
 html.dark .homepage-card {
   background-color: #1f2937;
 }
@@ -192,4 +175,14 @@ html.dark .homepage-card {
 html.dark .feedback-box {
   background: #1e3a8a;
   color: #e0e7ff;
+}
+
+/* Specific fix for the Change Password form container */
+html.dark .password-form-container {
+  background-color: #1f2937 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .profile-wrapper label {
+  color: #f9fafb !important;
 }

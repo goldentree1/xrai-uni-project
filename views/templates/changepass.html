@@ -18,7 +18,7 @@
     <section class="profile-wrapper py-10 px-6 max-w-2xl mx-auto">
     <h1 class="text-3xl font-bold mb-6">Update Your Password</h1>
 
-    <form method="post" action="/users/update-password" class="space-y-4 bg-white p-6 rounded shadow-md">
+    <form method="post" action="/users/update-password" class="space-y-4 p-6 rounded shadow-md password-form-container">
         <!-- Current Password -->
         <div>
             <label for="current_password" class="block font-medium">Current Password</label>
@@ -88,5 +88,7 @@
             });
         });
     </script>
+        <script src="{{ url_for('static', path='js/theme.js') }}"></script>
+
 </body>
 </html>
