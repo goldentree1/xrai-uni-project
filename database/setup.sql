@@ -116,7 +116,7 @@ create table patient (
 -- Table containin the infomation about an x-ray upload
 create table upload (
 	upload_id serial,
-	upload_name varchar(50)
+	upload_name varchar(300)
 		constraint upload_name_NN not null,
 	upload_notes text,
 	upload_owner integer,

@@ -165,6 +165,16 @@ def fetch_xray_byID(xray_id:int, db:Session) -> list:
 
     return [], []
 
+'''
+Function: memory_to_base64 takes a memory view which is the memory address of an image and converts to a Base 64 String
+Params:
+    image: memoryview
+        a memory address of an image to be converted to base 64
+Returns:
+    return: str
+        base64 image string to be used in the web html
+
+'''
 def memory_to_base64(image : memoryview) -> str:
     image_bytes = image.tobytes()
     image_b64 = base64.b64encode(image_bytes).decode('utf-8')
@@ -234,8 +244,6 @@ def patients_xray_page(xrayId, request: Request, db:Session = Depends(get_db)):
         if permission:
             upload_details, xray_list =fetch_xray_byID(xrayId, db)
             upload_details,xray_list  = formatPaitentData(upload_details, xray_list)
-            print(xray_list[0]['prediction'])
-
             return templates.TemplateResponse(
                 "patientxrays.html",
                 {
