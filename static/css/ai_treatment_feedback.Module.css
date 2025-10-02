@@ -179,7 +179,38 @@ html.dark .homepage-card {
   background-color: #1f2937;
 }
 
+html.dark strong {
+  color: #8c9199;
+}
+
+html.dark .feedback-box h2 {
+  color: #8c9199;
+}
+
+
+html.dark .ai-output{
+  color:white
+}
+
 html.dark .feedback-box {
   background: #1e3a8a;
   color: #e0e7ff;
+}
+
+html.dark .feedback-box, em {
+  background: #1e3a8a;
+  color: black
+}
+
+html.dark .loading-content {
+  background: #374151;
+  color: #f9fafb;
+}
+html.dark .spinner {
+  border: 6px solid #4b5563;
+  border-top: 6px solid #2563eb;
+}
+
+html.dark #loadingModal {
+  background-color: rgba(0, 0, 0, 0.7);
 }

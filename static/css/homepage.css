@@ -116,13 +116,16 @@
 }
 
 .homepage-card h2 {
+  background-color: #f0f8ff;
+  color: #1f2937;
   font-size: 1.25rem;
   font-weight: 600;
 }
 
 .homepage-card p {
+  background-color: #f0f8ff;
+  color: #1f2937;
   font-size: 0.875rem;
-  color: #f3f4f6;
 }
 
 .homepage-card:hover {
@@ -182,6 +185,16 @@ html.dark .homepage-card {
   color: #f9fafb;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); 
 }
+html.dark .homepage-card h2{
+  color: #f0f8ff;
+  background-color: #111827;
+
+}
+html.dark .homepage-card p{
+  color: #f0f8ff;
+  background-color: #111827;
+
+}
 
 html.dark .homepage-card::after {
   background: rgba(255, 255, 255, 0.1); 
@@ -213,10 +226,7 @@ html.dark #chat-popup {
   color: #f9fafb !important;           
 }
 
-/* Conversation List Item Styles (reusing Tailwind classes based on your JS) */
-.p-2.border-b {
-  /* Set a default style here if needed, but Tailwind handles light mode */
-}
+
 html.dark .p-2.border-b {
   border-color: #374151 !important; 
   background-color: #1f2937 !important; 
@@ -232,14 +242,12 @@ html.dark #chat-window {
   background-color: #1f2937 !important; 
 }
 
-/* FIX: Ensure chat messages text is visible (gray-300) */
 html.dark #chat-messages {
   background-color: #1f2937 !important; 
 }
 
-/* THE CRUCIAL FIX: Target all elements inside the message area and force light text color */
 html.dark #chat-messages * {
-    color: #d1d5db !important; 
+    color: black !important; 
 }
 
 
