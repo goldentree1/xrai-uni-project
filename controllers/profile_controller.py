@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from database.db import get_db
 from models.user_model import User
 from utils.xrai_send_email import xrai_send_email, xrai_recovery_email
-from fastapi import APIRouter, Form, HTTPException, Depends, Request
+from fastapi import APIRouter, Form, HTTPException, Depends, Request,status
 from sqlalchemy.orm import Session
 from models.user_model import User
 from models.user_auth_model import UserAuth
@@ -129,3 +129,33 @@ async def resetpass_submit(
 
     # Redirect to login page with a success message
     return RedirectResponse(url="/login?reset=success", status_code=303)
+
+
+@router.post("/users/delete-account")
+def delete_account(
+    request: Request,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user_from_session)
+):
+    if not user:
+        raise HTTPException(status_code=401, detail="Not logged in")
+
+    # Only allow patients to delete
+    if not user.patient:
+        raise HTTPException(status_code=403, detail="Only patients can delete their account")
+
+    try:
+        # Delete cascades via ORM relationships if set up
+        db.delete(user)  # Delete the User, assuming cascade on Patient & related
+        db.commit()
+
+        # Clear session so they’re logged out
+        request.session.clear()
+
+        return RedirectResponse(
+            url="/",  # or login page
+            status_code=status.HTTP_303_SEE_OTHER
+        )
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Failed to delete account: {e}")

@@ -62,10 +62,16 @@
                     </label>
                     </div>
                     {% if user.patient %}
-                    <button class="w-full bg-red-500 text-white hover:bg-red-600 px-4 py-3 rounded-lg shadow transition">
-                      Delete Account
-                    </button>
-                  {% endif %}
+                    <form method="post" action="/users/delete-account" 
+                    onsubmit="return confirm('Are you sure you want to permanently delete your account? This cannot be undone.');">
+                <button type="submit"
+                        class="w-full bg-red-500 text-white hover:bg-red-600 px-4 py-3 rounded-lg shadow transition">
+                  Delete Account
+                </button>
+              </form>
+              
+                    {% endif %}
+                    
 
         </div>
 
