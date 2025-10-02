@@ -19,6 +19,7 @@
 
             <button type="submit">Login</button>
         </form>
+        <p id="error" class="error"></p>
         <p>Don't have an account? <a href="/signup">Sign up</a></p>
     </div>
 
@@ -38,17 +39,21 @@
                 credentials: "include"   // ✅ important: include cookies
             });
 
+            const errorBox = document.getElementById("error");
+
             if (response.ok) {
                 const user = await response.json();
                 alert("Login successful! Welcome " + user.username);
                 window.location.href = "/"; // redirect somewhere
             } else {
                 const error = await response.json();
+                errorBox.textContent = error.detail || "Login failed";
                 alert("Error: " + error.detail);
             }
         });
-        
+
     </script>
-    
+
 </body>
+
 </html>
