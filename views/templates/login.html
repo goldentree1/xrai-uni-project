@@ -40,15 +40,17 @@
             });
 
             const errorBox = document.getElementById("error");
+            errorBox.style.display = "none";
 
             if (response.ok) {
                 const user = await response.json();
                 alert("Login successful! Welcome " + user.username);
                 window.location.href = "/"; // redirect somewhere
             } else {
-                const error = await response.json();
-                errorBox.textContent = error.detail || "Login failed";
-                alert("Error: " + error.detail);
+                const error = await response.text();
+                errorBox.textContent = error;
+                errorBox.style.display = "block";
+
             }
         });
 

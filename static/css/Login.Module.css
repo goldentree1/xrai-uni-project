@@ -32,7 +32,7 @@ input {
 }
 
 .error {
-    display: block;
+    display: none;
     color: #e63946;
     background: #ffe5e9;
     border: 1px solid #e63946;
