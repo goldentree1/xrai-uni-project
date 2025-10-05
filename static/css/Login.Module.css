@@ -1,10 +1,10 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    height: 100vh; 
+    height: 100vh;
     display: flex;
-    justify-content: center; 
-    align-items: center;    
+    justify-content: center;
+    align-items: center;
     background-color: #f7f7f7;
 }
 
@@ -14,7 +14,7 @@ body {
     padding: 30px;
     background: white;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 h2 {
@@ -32,14 +32,20 @@ input {
 }
 
 .error {
-    color: red;
+    display: none;
+    color: #e63946;
+    background: #ffe5e9;
+    border: 1px solid #e63946;
+    border-radius: 6px;
+    padding: 0.6rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
     text-align: center;
-    margin-bottom: 10px;
 }
 
 .form-container input,
 .form-container button {
-    width: 100%;            
+    width: 100%;
     padding: 10px;
     margin-top: 10px;
     border: 1px solid #ddd;
@@ -63,12 +69,12 @@ input {
 /* DARK MODE OVERRIDES */
 
 html.dark body {
-    background-color: #111827 !important; 
+    background-color: #111827 !important;
     color: #f9fafb !important;
 }
 
 html.dark .form-container {
-  
+
     background: #1f2937 !important;
     box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1) !important;
 }
@@ -81,14 +87,14 @@ html.dark h2 {
 html.dark input,
 html.dark .form-container input {
     /* Invert input field colors */
-    background-color: #374151 !important; 
-    border: 1px solid #4b5563 !important; 
-    color: #f9fafb !important;            
+    background-color: #374151 !important;
+    border: 1px solid #4b5563 !important;
+    color: #f9fafb !important;
 }
 
 /* Error messages */
 html.dark .error {
-    color: #f87171 !important; 
+    color: #f87171 !important;
 }
 
 /* Buttons */
@@ -98,5 +104,5 @@ html.dark .form-container button {
 }
 
 html.dark .form-container button:hover {
-    background-color: #1e40af !important; 
+    background-color: #1e40af !important;
 }
