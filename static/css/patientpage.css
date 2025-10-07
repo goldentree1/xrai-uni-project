@@ -67,7 +67,7 @@
 .xray-sidepannel {
   width: 350px;
   min-width: 200px;
-  background: #ffffff;
+  background: #f3f4f6;
   border-right: 1px solid #e5e7eb;
   padding: 1rem;
   box-sizing: border-box;
@@ -100,6 +100,10 @@
   border-color: #2563eb;
 }
 
+
+.xray-search{
+  background-color: #f3f4f6;
+}
 
 .xray-main { align-items: stretch; }
 .xray-sidepannel { align-self: stretch; }
