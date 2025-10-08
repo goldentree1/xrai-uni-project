@@ -1,16 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>X-ray Feedback Generator</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+{% extends "base.html" %}
 
-    <link rel="stylesheet" href="/static/css/ai_treatment_feedback.Module.css">
-    <link rel="stylesheet" href="/static/css/loading.Module.css">
-</head>
-<body>
-    {% include "navbar.html" %}
+{% block head %}
+<title>X-Ray Feedback Generator - XRAI</title>
+<link rel="stylesheet" href="/static/css/ai_treatment_feedback.Module.css">
+<link rel="stylesheet" href="/static/css/loading.Module.css">
+{% endblock %}
 
+{% block content %}
     <header>
         <h1>🩻 X-ray Feedback Generator</h1>
         <p>Enter your X-ray description below to get AI-powered treatment suggestions.</p>
@@ -50,14 +46,13 @@
         <p>⚕️ Powered by AI — Not a substitute for professional medical advice.</p>
     </footer>
 
+    {% include "chat_window.html" %}
+{% endblock %}
+    
+{% block extra_scripts %}
     <script>
         function showLoading() {
             document.getElementById("loadingModal").style.display = "flex";
         }
     </script>
-    {% include "chat_window.html" %}
-    <script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-
-</body>
-</html>
+{% endblock %}
