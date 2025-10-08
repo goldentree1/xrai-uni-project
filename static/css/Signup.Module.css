@@ -183,3 +183,22 @@ html.dark .form-container button:hover {
     text-align: center;
     animation: fadeIn 0.3s ease-out forwards;
 }
+
+
+html.dark .popup-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+html.dark .popup-box {
+    background-color: #1f2937 !important; 
+    color: #f9fafb !important; 
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .popup-box h2 {
+    color: #4ade80 !important; 
+}
+
+html.dark .popup-box p {
+    color: #d1d5db !important; 
+}
