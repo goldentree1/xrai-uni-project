@@ -77,11 +77,12 @@ Xray_AI_Project/
 │
 ├── AI/ # Trained YOLO model artefacts for X-ray object detection
 ├── controllers/ # API and page routing
-├── controllers/ # API and page routing
+├── database/ # SQL for database setup and population
 ├── models/ # database models and AI models
-├── views/ # HTML templates (extend 'base.html')
+├── views/ # HTML templates and components
 ├── static/ # Static assets (CSS, JS, images)
-├── uploads/ # Uploaded images dir - we might want to change this?
+├── uploads/ # Uploaded images directory
+│
 ├── main.py # Main application entrypoint
 └── README.md # Project documentation
 ```
