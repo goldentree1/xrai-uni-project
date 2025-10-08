@@ -75,20 +75,14 @@
             roleSelect.addEventListener("change", async () => {
                 const role = roleSelect.value;
 
-                // Show specialization only for Doctor
                 specializationContainer.style.display = role === "doctor" ? "block" : "none";
 
-                // Show healthcare provider for Doctor or Patient
                 if (role === "doctor" || role === "patient") {
                     healthcareContainer.style.display = "block";
-
-                    // Fetch providers from backend API
-                    const res = await fetch("/providers"); // You need a backend endpoint that returns providers
+                    const res = await fetch("/providers");
                     if (res.ok) {
                         const providers = await res.json();
-                        // Clear current options
                         healthcareSelect.innerHTML = '<option value="">Select Provider</option>';
-                        // Populate dropdown
                         providers.forEach(p => {
                             const opt = document.createElement("option");
                             opt.value = p.healthcare_id;
@@ -105,12 +99,11 @@
                 e.preventDefault();
 
                 const email = document.getElementById("email").value.trim();
-
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(email)) {
-                        alert("Please enter a valid email address.");
-                        return;
-}
+                if (!emailRegex.test(email)) {
+                    alert("Please enter a valid email address.");
+                    return;
+                }
 
                 const data = {
                     username: document.getElementById("username").value,
@@ -126,11 +119,11 @@
 
                 if (data.role === "doctor") {
                     data.specialization = document.getElementById("specialization").value;
-                    data.healthcare_provider_id = parseInt(healthcareSelect.value); // doctor field
+                    data.healthcare_provider_id = parseInt(healthcareSelect.value);
                 }
 
                 if (data.role === "patient") {
-                    data.patient_healthcare_provider_id = parseInt(healthcareSelect.value); // patient field
+                    data.patient_healthcare_provider_id = parseInt(healthcareSelect.value);
                 }
 
                 const response = await fetch("/users/signup", {
@@ -140,8 +133,32 @@
                 });
 
                 if (response.ok) {
-                    alert("Signup success!");
-                    window.location.href = "/"; 
+                    const user = await response.json();
+
+                    // ✅ Popup success message
+                    const popup = document.createElement("div");
+                    popup.innerHTML = `
+                        <div class="popup-overlay">
+                            <div class="popup-box">
+                                <h2 class="text-2xl font-semibold text-green-600 mb-3">Signup Successful!</h2>
+                                <p class="text-gray-700">Welcome aboard, <strong>${data.username}</strong></p>
+                                <p class="mt-4 text-gray-500 text-sm">Redirecting in <span id="redirect-count">3</span> seconds...</p>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(popup);
+
+                    // ✅ Countdown and redirect
+                    let seconds = 3;
+                    const countdown = setInterval(() => {
+                        seconds--;
+                        document.getElementById("redirect-count").textContent = seconds;
+                        if (seconds <= 0) {
+                            clearInterval(countdown);
+                            window.location.href = "/";
+                        }
+                    }, 1000);
+
                 } else {
                     const error = await response.json();
                     let message = "";
@@ -154,6 +171,7 @@
                 }
             });
         </script>
+
 
         <p>Already have an account? <a href="/login">Login</a></p>
     </div>
