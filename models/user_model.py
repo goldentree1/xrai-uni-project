@@ -38,7 +38,7 @@ class User(Base):
 
     # Relationships
     doctor_profile = relationship("Doctor", back_populates="user", uselist=False)
-    patient_profile = relationship("Patient",back_populates="user",uselist=False,cascade="all, delete-orphan")
+    patient_profile = relationship("Patient", back_populates="user", uselist=False, cascade="all, delete-orphan")
     auth = relationship(
         "UserAuth",
         back_populates="user",
@@ -61,7 +61,7 @@ class Patient(Base):
     __tablename__ = "patient"
     __table_args__ = {"schema": SCHEMA}
 
-    user_id = Column(Integer,ForeignKey(f"{SCHEMA}.users.user_id", ondelete="CASCADE"), primary_key=True)
+    user_id = Column(Integer, ForeignKey(f"{SCHEMA}.users.user_id", ondelete="CASCADE"), primary_key=True)
     patientnotes = Column(Text, nullable=True)  # our postgres db has column name patientNotes,
     healthcare_provider_id = Column("healthcare_provider", Integer, ForeignKey(f"{SCHEMA}.healthcare_provider.healthcare_id"), nullable=True)
 

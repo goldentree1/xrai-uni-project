@@ -3,10 +3,8 @@ from models.user_model import User, Doctor, Patient
 from models.user_schema import UserCreate
 from sqlalchemy import func
 from fastapi import APIRouter, Form, HTTPException, Depends, Request
-from sqlalchemy.orm import Session
-from models.user_model import User
 from models.user_auth_model import UserAuth
-from models.user_schema import UserCreate, UserResponse, UserLogin, LoginResponse
+from models.user_schema import UserResponse, UserLogin, LoginResponse
 from database.db import get_db
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates

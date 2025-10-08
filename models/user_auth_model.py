@@ -18,5 +18,3 @@ class UserAuth(Base):
     last_login = Column(DateTime(timezone=True))
     failed_logins = Column(Integer, default=0)
     user = relationship("User", back_populates="auth")
-
-    

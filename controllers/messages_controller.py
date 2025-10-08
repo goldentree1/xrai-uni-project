@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Form, HTTPException, Request
+from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 from database.db import get_db
@@ -48,7 +48,7 @@ def list_users(request: Request, db: Session = Depends(get_db)):
             "patients": patients
         }
     )
-    
+
 @router.get("/chat/{user_id}/{other_user_id}")
 async def chat_page(request: Request, user_id: int, other_user_id: int, db: Session = Depends(get_db)):
     """
