@@ -26,7 +26,7 @@
         <p><a href="/account-recovery">Forgot your password?</a></p>
     </div>
 
-    <script>
+        <script>
         document.getElementById("login-form").addEventListener("submit", async (e) => {
             e.preventDefault();
 
@@ -39,7 +39,7 @@
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(data),
-                credentials: "include"   // ✅ important: include cookies
+                credentials: "include"
             });
 
             const errorBox = document.getElementById("error");
@@ -47,17 +47,36 @@
 
             if (response.ok) {
                 const user = await response.json();
-                alert("Login successful! Welcome " + user.username);
-                window.location.href = "/"; // redirect somewhere
+
+                const popup = document.createElement("div");
+                popup.innerHTML = `
+                    <div class="popup-overlay">
+                        <div class="popup-box">
+                            <h2 class="text-2xl font-semibold text-green-600 mb-3">Login Successful!</h2>
+                            <p class="text-gray-700">Welcome back, <strong>${user.username}</strong></p>
+                            <p class="mt-4 text-gray-500 text-sm">Redirecting in <span id="redirect-count">3</span> seconds...</p>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(popup);
+
+                let seconds = 3;
+                const countdown = setInterval(() => {
+                    seconds--;
+                    document.getElementById("redirect-count").textContent = seconds;
+                    if (seconds <= 0) {
+                        clearInterval(countdown);
+                        window.location.href = "/";
+                    }
+                }, 1000);
             } else {
                 const error = await response.text();
                 errorBox.textContent = error;
                 errorBox.style.display = "block";
-
             }
         });
-
     </script>
+
     <script src="{{ url_for('static', path='js/theme.js') }}"></script>
 
 
