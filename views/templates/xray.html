@@ -1,18 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>X-RAI - X-ray Upload</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+{% extends "base.html" %}
+  
+{% block head %}
+  <title>X-Ray Upload - XRAI</title>
   <link rel="stylesheet" href="{{ url_for('static', path='css/xray.css') }}">
   <link rel="stylesheet" href="/static/css/loading.Module.css">
-  <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
-</head>
-<body class="min-h-screen flex flex-col">
+{% endblock %}
 
-  {% include "navbar.html" %}
-
+{% block content %}
   <div class="xray-wrapper max-w-3xl mx-auto py-12 relative">
     <h1 class="xray-title mb-8">X-ray Upload</h1>
 
@@ -39,8 +33,6 @@
       </form>
 
       <div id="results" class="mt-8 hidden"></div>
-
-
     </div>
   </div>
   <div id="loadingModal">
@@ -49,8 +41,11 @@
           <p>AI is analyzing your X-Ray, this may take a minute...</p>
       </div>
   </div>
-  
-  <script>
+{%endblock%}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
+<script>
   function showLoading() {
     document.getElementById("loadingModal").style.display = "flex";
   }
@@ -72,9 +67,7 @@
     });
     return json;
 }
-
 </script>
-
 <script>
 // --- Patient search autocomplete ---
 const patientSearch = document.getElementById("patientSearch");
@@ -351,7 +344,4 @@ uploadForm.addEventListener("submit", async (event) => {
   }
 });
 </script>
-<script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

@@ -1,20 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - X-RAI</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='css/profile.css') }}">
+{% extends "base.html" %}
 
+{% block head %}
+<title>X-RAI - Home</title>
+<link rel="stylesheet" href="{{ url_for('static', path='css/profile.css') }}">
+{% endblock %}
 
-      <!-- Tailwind CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-</head>
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
-    
-    {% include "navbar.html" %}
-
+{% block content %}
     <section class="profile-wrapper py-10 px-6 max-w-2xl mx-auto">
     <h1 class="text-3xl font-bold mb-6">Update Your Password</h1>
 
@@ -42,6 +33,9 @@
         </div>
     </form>
     </section>
+{% endblock %}
+
+{% block extra_scripts %}
     <script>
         document.addEventListener('DOMContentLoaded', () => {
         const form = document.querySelector('form[action="/users/update-password"]');
@@ -88,7 +82,4 @@
             });
         });
     </script>
-        <script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

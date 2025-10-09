@@ -1,20 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile Dashboard - X-RAI</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
+{% block head %}
+<title>Profile Dashboard - X-RAI</title>
+ <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', path='css/patientXray.css') }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
+{% endblock %}
 
-<body class="bg-gray-100 min-h-screen flex flex-col">
-
-  {% include "navbar.html" %}
-
+{% block content %}
   <div class="xray-main xray-xraypage">
     <!-- Image Related Stuff -->
     <div class="xray-image-block">
@@ -94,7 +87,9 @@
       </form>
     </div>
   </div>
+{% endblock %}
 
+{% block extra_scripts %}
 <script>
   // Image cycling functionality
   let currentImageIndex = 0;
@@ -144,8 +139,4 @@
     }
   }
 </script>
-
-</body>
-<script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</html>
+{% endblock %}
