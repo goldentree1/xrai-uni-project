@@ -62,7 +62,7 @@
                     <option value="">Select Provider</option>
                 </select>
             </div>
-
+            <p id="error" class="error"></p>
             <button type="submit">Sign Up</button>
         </form>
 
@@ -131,7 +131,8 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(data),
                 });
-
+                const errorBox = document.getElementById("error");
+                errorBox.style.display = "none";
                 if (response.ok) {
                     const user = await response.json();
 
@@ -160,14 +161,9 @@
                     }, 1000);
 
                 } else {
-                    const error = await response.json();
-                    let message = "";
-                    if (Array.isArray(error.detail)) {
-                        message = error.detail.map(e => e.msg).join(", ");
-                    } else {
-                        message = error.detail;
-                    }
-                    alert("Error: " + message);
+                    const error = await response.text();
+                    errorBox.textContent = error;
+                    errorBox.style.display = "block";
                 }
             });
         </script>

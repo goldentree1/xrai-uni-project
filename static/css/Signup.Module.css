@@ -32,9 +32,15 @@ input {
 }
 
 .error {
-    color: red;
+    display: none;
+    color: #e63946;
+    background: #ffe5e9;
+    border: 1px solid #e63946;
+    border-radius: 6px;
+    padding: 0.6rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
     text-align: center;
-    margin-bottom: 10px;
 }
 
 .form-container input,
@@ -103,7 +109,7 @@ input {
 /* DARK MODE OVERRIDES */
 
 html.dark body {
-    background-color: #111827 !important; 
+    background-color: #111827 !important;
     color: #f9fafb !important;
 }
 
@@ -121,9 +127,9 @@ html.dark input,
 html.dark .form-container input,
 html.dark .form-container select {
     /* Invert input field colors */
-    background-color: #374151 !important; 
-    border: 1px solid #4b5563 !important; 
-    color: #f9fafb !important;            
+    background-color: #374151 !important;
+    border: 1px solid #4b5563 !important;
+    color: #f9fafb !important;
 }
 
 /* Select Options (The dropdown content) */
@@ -134,18 +140,18 @@ html.dark .form-container select option {
 
 /* Error messages */
 html.dark .error {
-    color: #f87171 !important; 
+    color: #f87171 !important;
 }
 
 /* Buttons */
 html.dark .form-container button {
-    background-color: #2563eb !important; 
+    background-color: #2563eb !important;
     color: white !important;
     border: none !important;
 }
 
 html.dark .form-container button:hover {
-    background-color: #1e40af !important; 
+    background-color: #1e40af !important;
 }
 
 @keyframes fadeIn {
@@ -190,15 +196,15 @@ html.dark .popup-overlay {
 }
 
 html.dark .popup-box {
-    background-color: #1f2937 !important; 
-    color: #f9fafb !important; 
+    background-color: #1f2937 !important;
+    color: #f9fafb !important;
     box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1) !important;
 }
 
 html.dark .popup-box h2 {
-    color: #4ade80 !important; 
+    color: #4ade80 !important;
 }
 
 html.dark .popup-box p {
-    color: #d1d5db !important; 
+    color: #d1d5db !important;
 }
