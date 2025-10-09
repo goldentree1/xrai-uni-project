@@ -33,9 +33,9 @@ def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
                    u.upload_date,
                    us.first_name,
                    us.last_name
-            FROM upload u
-            JOIN doctors d ON u.upload_owner = d.user_id
-            JOIN users us ON d.user_id = us.user_id
+            FROM lyaan760.upload u
+            JOIN lyaan760.doctors d ON u.upload_owner = d.user_id
+            JOIN lyaan760.users us ON d.user_id = us.user_id
             WHERE d.healthcare_provider = (
                 SELECT healthcare_provider
                 FROM doctors
