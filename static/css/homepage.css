@@ -210,13 +210,11 @@ html.dark .card {
 }
 
 html.dark .navbar {
-  background-color: #1f2937 !important;
-  box-shadow: 0 4px 6px -1px rgba(255, 255, 255, 0.1);
+  background-color: #111827 !important;
+  box-shadow: 0 4px 6px -1px rgba(255, 255, 255, 0.01);
 }
 
-html.dark .navbar .text-blue-600 {
-  color: #93c5fd !important; 
-}
+
 
 /* CHAT WIDGET DARK MODE STYLES */
 

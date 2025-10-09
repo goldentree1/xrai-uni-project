@@ -108,3 +108,112 @@
 .xray-main { align-items: stretch; }
 .xray-sidepannel { align-self: stretch; }
 
+/* DARK MODE */
+
+html.dark {
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+/* Card look */
+html.dark .xray-card {
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-left: 5px solid #3b82f6;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+html.dark .xray-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  transform: translateY(-2px);
+}
+
+/* Info layout */
+html.dark .xray-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ID */
+html.dark .xray-id {
+  color: #9ca3af;
+}
+
+/* Filename */
+html.dark .xray-name {
+  color: #f9fafb;
+}
+
+/* Doctor */
+html.dark .xray-doctor {
+  color: #d1d5db;
+}
+
+/* Date */
+html.dark .xray-date {
+  color: #9ca3af;
+}
+
+/* Page Split */
+html.dark .xray-main {
+  display: flex;
+  gap: .5rem;
+  align-items: stretch;
+  background-color: #111827;
+}
+
+/* Side panel */
+html.dark .xray-sidepannel {
+  width: 350px;
+  min-width: 200px;
+  background: #111827;
+  border-right: 1px solid #374151;
+  padding: 1rem;
+  box-sizing: border-box;
+  position: sticky;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+/* Main content */
+html.dark .xray-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Filter buttons */
+html.dark .filter-button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e5e7eb;
+}
+html.dark .filter-button:hover {
+  background: #374151;
+}
+
+/* Active filter */
+html.dark .active-filter {
+  border-color: #60a5fa;
+  background-color: #1e40af;
+  color: #f9fafb;
+}
+
+/* Search bar */
+html.dark .xray-search {
+  background-color: #374151;
+  color: #e5e7eb;
+}
+
+/* Alignments */
+html.dark .xray-main { align-items: stretch; }
+html.dark .xray-sidepannel { align-self: stretch; }
+
+html.dark input{
+  background-color: #374151;
+  color: #e5e7eb;
+}
+
+html.dark nav{
+  background-color: #111827;
+}

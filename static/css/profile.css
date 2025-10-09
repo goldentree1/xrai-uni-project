@@ -177,7 +177,6 @@ html.dark .feedback-box {
   color: #e0e7ff;
 }
 
-/* Specific fix for the Change Password form container */
 html.dark .password-form-container {
   background-color: #1f2937 !important;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6) !important;
@@ -185,4 +184,8 @@ html.dark .password-form-container {
 
 html.dark .profile-wrapper label {
   color: #f9fafb !important;
+}
+
+html.dark div {
+  background-color: #1f2937;
 }
