@@ -1,178 +1,170 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base-no-nav.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Sign Up</title>
-    <link rel="stylesheet" href="/static/css/Signup.Module.css">
-    <script src="https://cdn.tailwindcss.com"></script>
+{% block head %}
+  <title>Sign Up - XRAI</title>
+  <link rel="stylesheet" href="/static/css/Signup.Module.css" />
+{% endblock %}
 
-</head>
+{% block content %}
+  <div class="form-container">
+    <h2>Sign Up</h2>
+    <form action="/users/signup" method="post" id="signup-form">
+      <label for="username">Username:</label>
+      <input type="text" id="username" placeholder="Username" required />
 
-<body>
-    <div class="form-container">
-        <h2>Sign Up</h2>
-        <form action="/users/signup" method="post" id="signup-form">
+      <label for="password">Password:</label>
+      <input type="password" id="password" placeholder="Password" required />
 
-            <label for="username">Username:</label>
-            <input type="text" id="username" placeholder="Username" required>
+      <label for="first_name">First Name:</label>
+      <input type="text" id="first_name" placeholder="First Name" required />
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" placeholder="Password" required>
+      <label for="last_name">Last Name:</label>
+      <input type="text" id="last_name" placeholder="Last Name" required />
 
-            <label for="first_name">First Name:</label>
-            <input type="text" id="first_name" placeholder="First Name" required>
+      <label for="email">Email:</label>
+      <input type="text" id="email" placeholder="Email" required />
 
-            <label for="last_name">Last Name:</label>
-            <input type="text" id="last_name" placeholder="Last Name" required>
+      <label for="date_of_birth">Date of birth:</label>
+      <input type="date" id="date_of_birth" required />
 
-            <label for="email">Email:</label>
-            <input type="text" id="email" placeholder="Email" required>
+      <label for="address">Address:</label>
+      <input type="text" id="address" required />
 
-            <label for="date_of_birth">Date of birth:</label>
-            <input type="date" id="date_of_birth" required>
+      <div class="form-row">
+        <select id="role" required>
+          <option value="">Select Role</option>
+          <option value="doctor">Doctor</option>
+          <option value="patient">Patient</option>
+        </select>
 
-            <label for="address">Address:</label>
-            <input type="text" id="address" required>
+        <select id="gender" required>
+          <option value="">Select Gender</option>
+          <option value="M">Male</option>
+          <option value="F">Female</option>
+        </select>
+      </div>
 
-            <div class="form-row">
-                <select id="role" required>
-                    <option value="">Select Role</option>
-                    <option value="doctor">Doctor</option>
-                    <option value="patient">Patient</option>
-                </select>
+      <!-- Specialization (visible only for Doctor) -->
+      <div class="form-row" id="specialization-container" style="display:none;">
+        <label for="specialization">Specialization:</label>
+        <input type="text" id="specialization" placeholder="Specialization" />
+      </div>
 
-                <select id="gender" required>
-                    <option value="">Select Gender</option>
-                    <option value="M">Male</option>
-                    <option value="F">Female</option>
-                </select>
-            </div>
+      <!-- Healthcare provider dropdown (will populate dynamically) -->
+      <div class="form-row" id="healthcare-container" style="display:none;">
+        <label for="healthcare_provider">Healthcare Provider:</label>
+        <select id="healthcare_provider">
+          <option value="">Select Provider</option>
+        </select>
+      </div>
+      <p id="error" class="error"></p>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>
+      Already have an account? <a href="/login">Login</a>
+    </p>
+  </div>
+{% endblock %}
 
-            <!-- Specialization (visible only for Doctor) -->
-            <div class="form-row" id="specialization-container" style="display:none;">
-                <label for="specialization">Specialization:</label>
-                <input type="text" id="specialization" placeholder="Specialization">
-            </div>
-
-            <!-- Healthcare provider dropdown (will populate dynamically) -->
-            <div class="form-row" id="healthcare-container" style="display:none;">
-                <label for="healthcare_provider">Healthcare Provider:</label>
-                <select id="healthcare_provider">
-                    <option value="">Select Provider</option>
-                </select>
-            </div>
-            <p id="error" class="error"></p>
-            <button type="submit">Sign Up</button>
-        </form>
-
-        <script>
-            const roleSelect = document.getElementById("role");
-            const healthcareContainer = document.getElementById("healthcare-container");
-            const specializationContainer = document.getElementById("specialization-container");
-            const healthcareSelect = document.getElementById("healthcare_provider");
-
-            roleSelect.addEventListener("change", async () => {
-                const role = roleSelect.value;
-
-                specializationContainer.style.display = role === "doctor" ? "block" : "none";
-
-                if (role === "doctor" || role === "patient") {
-                    healthcareContainer.style.display = "block";
-                    const res = await fetch("/providers");
-                    if (res.ok) {
-                        const providers = await res.json();
-                        healthcareSelect.innerHTML = '<option value="">Select Provider</option>';
-                        providers.forEach(p => {
-                            const opt = document.createElement("option");
-                            opt.value = p.healthcare_id;
-                            opt.textContent = p.healthcare_name;
-                            healthcareSelect.appendChild(opt);
-                        });
-                    }
-                } else {
-                    healthcareContainer.style.display = "none";
-                }
-            });
-
-            document.getElementById("signup-form").addEventListener("submit", async (e) => {
-                e.preventDefault();
-
-                const email = document.getElementById("email").value.trim();
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    alert("Please enter a valid email address.");
-                    return;
-                }
-
-                const data = {
-                    username: document.getElementById("username").value,
-                    password: document.getElementById("password").value,
-                    email: email,
-                    first_name: document.getElementById("first_name").value,
-                    last_name: document.getElementById("last_name").value,
-                    date_of_birth: document.getElementById("date_of_birth").value,
-                    address: document.getElementById("address").value,
-                    role: document.getElementById("role").value,
-                    gender: document.getElementById("gender").value,
-                };
-
-                if (data.role === "doctor") {
-                    data.specialization = document.getElementById("specialization").value;
-                    data.healthcare_provider_id = parseInt(healthcareSelect.value);
-                }
-
-                if (data.role === "patient") {
-                    data.patient_healthcare_provider_id = parseInt(healthcareSelect.value);
-                }
-
-                const response = await fetch("/users/signup", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(data),
-                });
-                const errorBox = document.getElementById("error");
-                errorBox.style.display = "none";
-                if (response.ok) {
-                    const user = await response.json();
-
-                    // ✅ Popup success message
-                    const popup = document.createElement("div");
-                    popup.innerHTML = `
-                        <div class="popup-overlay">
-                            <div class="popup-box">
-                                <h2 class="text-2xl font-semibold text-green-600 mb-3">Signup Successful!</h2>
-                                <p class="text-gray-700">Welcome aboard, <strong>${data.username}</strong></p>
-                                <p class="mt-4 text-gray-500 text-sm">Redirecting in <span id="redirect-count">3</span> seconds...</p>
+{% block extra_scripts %}
+  <script>
+    const roleSelect = document.getElementById('role')
+    const healthcareContainer = document.getElementById('healthcare-container')
+    const specializationContainer = document.getElementById('specialization-container')
+    const healthcareSelect = document.getElementById('healthcare_provider')
+    
+    roleSelect.addEventListener('change', async () => {
+      const role = roleSelect.value
+    
+      specializationContainer.style.display = role === 'doctor' ? 'block' : 'none'
+    
+      if (role === 'doctor' || role === 'patient') {
+        healthcareContainer.style.display = 'block'
+        const res = await fetch('/providers')
+        if (res.ok) {
+          const providers = await res.json()
+          healthcareSelect.innerHTML = '<option value="">Select Provider</option>'
+          providers.forEach((p) => {
+            const opt = document.createElement('option')
+            opt.value = p.healthcare_id
+            opt.textContent = p.healthcare_name
+            healthcareSelect.appendChild(opt)
+          })
+        }
+      } else {
+        healthcareContainer.style.display = 'none'
+      }
+    })
+    
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault()
+    
+      const email = document.getElementById('email').value.trim()
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.')
+        return
+      }
+    
+      const data = {
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value,
+        email: email,
+        first_name: document.getElementById('first_name').value,
+        last_name: document.getElementById('last_name').value,
+        date_of_birth: document.getElementById('date_of_birth').value,
+        address: document.getElementById('address').value,
+        role: document.getElementById('role').value,
+        gender: document.getElementById('gender').value
+      }
+    
+      if (data.role === 'doctor') {
+        data.specialization = document.getElementById('specialization').value
+        data.healthcare_provider_id = parseInt(healthcareSelect.value)
+      }
+    
+      if (data.role === 'patient') {
+        data.patient_healthcare_provider_id = parseInt(healthcareSelect.value)
+      }
+    
+      const response = await fetch('/users/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      const errorBox = document.getElementById('error')
+      errorBox.style.display = 'none'
+      if (response.ok) {
+        const user = await response.json()
+    
+        // ✅ Popup success message
+        const popup = document.createElement('div')
+        popup.innerHTML = `
+                            <div class="popup-overlay">
+                                <div class="popup-box">
+                                    <h2 class="text-2xl font-semibold text-green-600 mb-3">Signup Successful!</h2>
+                                    <p class="text-gray-700">Welcome aboard, <strong>${data.username}</strong></p>
+                                    <p class="mt-4 text-gray-500 text-sm">Redirecting in <span id="redirect-count">3</span> seconds...</p>
+                                </div>
                             </div>
-                        </div>
-                    `;
-                    document.body.appendChild(popup);
-
-                    // ✅ Countdown and redirect
-                    let seconds = 3;
-                    const countdown = setInterval(() => {
-                        seconds--;
-                        document.getElementById("redirect-count").textContent = seconds;
-                        if (seconds <= 0) {
-                            clearInterval(countdown);
-                            window.location.href = "/";
-                        }
-                    }, 1000);
-
-                } else {
-                    const error = await response.text();
-                    errorBox.textContent = error;
-                    errorBox.style.display = "block";
-                }
-            });
-        </script>
-
-
-        <p>Already have an account? <a href="/login">Login</a></p>
-    </div>
-    <script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</body>
-
-</html>
+                        `
+        document.body.appendChild(popup)
+    
+        // ✅ Countdown and redirect
+        let seconds = 3
+        const countdown = setInterval(() => {
+          seconds--
+          document.getElementById('redirect-count').textContent = seconds
+          if (seconds <= 0) {
+            clearInterval(countdown)
+            window.location.href = '/'
+          }
+        }, 1000)
+      } else {
+        const error = await response.text()
+        errorBox.textContent = error
+        errorBox.style.display = 'block'
+      }
+    })
+  </script>
+{% endblock %}

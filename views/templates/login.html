@@ -1,15 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base-no-nav.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Login</title>
-    <link rel="stylesheet" href="/static/css/Login.Module.css">
-    <script src="https://cdn.tailwindcss.com"></script>
+{% block head %}
+  <title>Login - XRAI</title>
+  <link rel="stylesheet" href="/static/css/Login.Module.css">
+{% endblock %}
 
-</head>
-
-<body>
+{% block content %}
     <div class="form-container">
         <h2>Login</h2>
         <form id="login-form">
@@ -25,7 +21,9 @@
         <p>Don't have an account? <a href="/signup">Sign up</a></p>
         <p><a href="/account-recovery">Forgot your password?</a></p>
     </div>
+{% endblock %}
 
+{% block extra_scripts %}
         <script>
         document.getElementById("login-form").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -76,10 +74,4 @@
             }
         });
     </script>
-
-    <script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-
-</body>
-
-</html>
+{% endblock %}

@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base-no-nav.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Login</title>
-    <link rel="stylesheet" href="/static/css/Login.Module.css">
-</head>
+{% block head %}
+<title>Account Recovery - XRAI</title>
+<link rel="stylesheet" href="/static/css/Login.Module.css">
+{% endblock %}
 
-<body>
+{% block content %}
     <div class="form-container">
         <h2>Password Recovery</h2>
         
@@ -21,7 +19,8 @@
 
         <p><a href="/login">Back to Login</a></p>
     </div>
-
+{% endblock %}
+{% block extra_scripts %}
     <script>
         document.getElementById("request-reset-form").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -44,7 +43,4 @@
             }
         });
     </script>
-        <script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}
