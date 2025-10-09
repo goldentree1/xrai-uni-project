@@ -8,8 +8,6 @@
 * @param {{hoverBoxCb:(idx:number)=>any}} callbacks
 */
 function xraiImg(container, xraiJson, imgSrc, callbacks) {
-    // container.classList.add("relative");
-
     // wrapper that shrinks to the image’s natural size
     const wrapper = document.createElement("div");
     wrapper.className = "relative inline-block";
@@ -44,7 +42,13 @@ function xraiImg(container, xraiJson, imgSrc, callbacks) {
         const trueWidth = imgElement.naturalWidth;
         const trueHeight = imgElement.naturalHeight;
 
-        boxes = (xraiJson.results?.[0]?.predictions || []).map((pred, i) => {
+        // yea this got really messy bc of different pages having different info
+        // try clean up later
+        boxes = (
+            xraiJson.results?.[0]?.predictions 
+            || xraiJson.prediction[0] 
+            || []).map((pred, i) => {
+            
             const { x1, y1, x2, y2 } = pred.box;
             const x1Rel = x1 / trueWidth;
             const y1Rel = y1 / trueHeight;
