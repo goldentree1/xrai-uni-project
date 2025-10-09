@@ -21,7 +21,7 @@
             <!-- Personal Info Card -->
             <div class="bg-white shadow-lg rounded-xl p-6 flex flex-col items-center">
                 <div class="mb-4">
-                    <img src="{{ user.avatar_url if user.avatar_url else url_for('static', path='images/avatar-placeholder.png') }}"
+                    <img src="{{ user.avatar_url if user.avatar_url else url_for('static', path='images/avatar-placeholder.svg') }}"
                         alt="Avatar" class="w-24 h-24 rounded-full border-2 border-blue-600">
                 </div>
                 <h2 class="text-xl font-semibold text-gray-700">{{ user.first_name }} {{ user.last_name }}</h2>
@@ -62,16 +62,16 @@
                     </label>
                     </div>
                     {% if user.patient %}
-                    <form method="post" action="/users/delete-account" 
+                    <form method="post" action="/users/delete-account"
                     onsubmit="return confirm('Are you sure you want to permanently delete your account? This cannot be undone.');">
                 <button type="submit"
                         class="w-full bg-red-500 text-white hover:bg-red-600 px-4 py-3 rounded-lg shadow transition">
                   Delete Account
                 </button>
               </form>
-              
+
                     {% endif %}
-                    
+
 
         </div>
 
