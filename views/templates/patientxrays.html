@@ -66,26 +66,26 @@
         <div class="meta"><strong>Paitent:</strong> {{ paitent_name or 'Unknown' }}</div>
       </div>
 
-      <!-- notes form: posts to same URL (action="") -->
-      <form method="post" action="" class="notes-form">
-        <!-- Upload notes -->
+
+      <form method="post" action="/patients/{{ uploadDetails.id }}/update" class="notes-form">
+        <input type="hidden" id="xray-id-input" name="xray_id" value="{% if xrayList and xrayList|length > 0 %}{{ xrayList[0].id }}{% endif %}">
+
         <div class="upload-details">
           <label for="upload-notes" class="section-title">Upload notes</label>
           <textarea id="upload-notes" name="upload_notes" class="notes-input" rows="8" placeholder="Enter upload notes...">{{ uploadDetails.notes or '' }}</textarea>
         </div>
 
-        <!-- Image notes -->
         <div class="image-details">
           <label for="image-notes" class="section-title">Image notes</label>
           <textarea id="image-notes" name="image_notes" class="notes-input" rows="8" placeholder="Enter image notes...">{% if xrayList and xrayList|length > 0 %}{{ xrayList[0].notes or '' }}{% endif %}</textarea>
         </div>
 
-        <!-- Save / cancel -->
+
         <div class="save-block">
-          <button type="button" class="btn btn-primary">Save</button>
+          <button type="submit" class="btn btn-primary">Save</button>
           <a href="/patients" class="btn btn-secondary">Back</a>
         </div>
-      </form>
+       </form>
     </div>
   </div>
 {% endblock %}
@@ -99,7 +99,7 @@
     json.forEach(result => {
         let preds = result.prediction;
         if (Array.isArray(preds) && preds.length === 1 && typeof preds[0] === 'string') {
-            try { preds = JSON.parse(preds[0]); } 
+            try { preds = JSON.parse(preds[0]); }
             catch(e){ console.error(e); preds = []; }
         }
         console.log(preds)
@@ -138,8 +138,11 @@
       document.getElementById('image-notes').value = currentXray.notes || '';
       document.getElementById('image-id').textContent = currentXray.id;
       document.getElementById('image-date').textContent = currentXray.date;
-    }
-  }
+      // set hidden form field for which xray image is active
+      const hidden = document.getElementById('xray-id-input');
+      if (hidden) hidden.value = currentXray.id;
+     }
+   }
 
   function togglePrediction() {
     const overlay = document.getElementById('prediction-overlay');
