@@ -1,18 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>X-RAI - X-ray Upload</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+{% extends "base.html" %}
+  
+{% block head %}
+  <title>X-Ray Upload - XRAI</title>
   <link rel="stylesheet" href="{{ url_for('static', path='css/xray.css') }}">
   <link rel="stylesheet" href="/static/css/loading.Module.css">
-  <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
-</head>
-<body class="min-h-screen flex flex-col">
+{% endblock %}
 
-  {% include "navbar.html" %}
-
+{% block content %}
   <div class="xray-wrapper max-w-3xl mx-auto py-12 relative">
     <h1 class="xray-title mb-8">X-ray Upload</h1>
 
@@ -39,8 +33,6 @@
       </form>
 
       <div id="results" class="mt-8 hidden"></div>
-
-
     </div>
   </div>
   <div id="loadingModal">
@@ -49,8 +41,11 @@
           <p>AI is analyzing your X-Ray, this may take a minute...</p>
       </div>
   </div>
-  
-  <script>
+{%endblock%}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
+<script>
   function showLoading() {
     document.getElementById("loadingModal").style.display = "flex";
   }
@@ -72,9 +67,7 @@
     });
     return json;
 }
-
 </script>
-
 <script>
 // --- Patient search autocomplete ---
 const patientSearch = document.getElementById("patientSearch");
@@ -236,7 +229,7 @@ uploadForm.addEventListener("submit", async (event) => {
 
       let predictionsHtml = predictions.length ? predictions.map((p,idx) => {
         return `
-          <div id="pred-info-${idx}" class="border p-2 mb-1 rounded bg-gray-50">
+          <div id="pred-info-${index}-${idx}" class="border p-2 mb-1 rounded bg-gray-50">
             <strong>${idx+1}: ${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
             Box: x1:${p.box.x1.toFixed(1)}, y1:${p.box.y1.toFixed(1)}, x2:${p.box.x2.toFixed(1)}, y2:${p.box.y2.toFixed(1)}
           </div>
@@ -278,13 +271,13 @@ uploadForm.addEventListener("submit", async (event) => {
           hoverBoxCb: (idx) => {
             // remove highlight from all
             predictions.forEach((_, j) => {
-              const el = document.querySelector(`#pred-info-${j}`);
+              const el = document.querySelector(`#pred-info-${index}-${j}`);
               if (el) el.classList.remove("text-green-500");
             });
 
             // -1 means nothing selected, otherwise its the idx of item
             if (idx >= 0) {
-              const target = document.querySelector(`#pred-info-${idx}`);
+              const target = document.querySelector(`#pred-info-${index}-${idx}`);
               if (target) target.classList.add("text-green-500");
             }
 
@@ -294,18 +287,18 @@ uploadForm.addEventListener("submit", async (event) => {
       );
       // highlight xrai bounding boxes on hover corresponding div
       predictions.forEach((_, j) => {
-        const infoEl = document.querySelector(`#pred-info-${j}`);
+        const infoEl = document.querySelector(`#pred-info-${index}-${j}`);
         if (!infoEl) return;
 
         infoEl.addEventListener("mouseenter", () => {
           boundingBoxStuff.highlightBox(j);
-          const target = document.querySelector(`#pred-info-${j}`);
+          const target = document.querySelector(`#pred-info-${index}-${j}`);
           if (target) target.classList.add("text-green-500");
         });
         infoEl.addEventListener("mouseleave", () => {
           boundingBoxStuff.highlightBox(-1);
             predictions.forEach((_, k) => {
-            const el = document.querySelector(`#pred-info-${k}`);
+            const el = document.querySelector(`#pred-info-${index}-${k}`);
             if (el) el.classList.remove("text-green-500");
           });
         });
@@ -351,7 +344,4 @@ uploadForm.addEventListener("submit", async (event) => {
   }
 });
 </script>
-<script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

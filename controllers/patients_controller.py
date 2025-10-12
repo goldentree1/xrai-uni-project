@@ -6,6 +6,9 @@ from sqlalchemy import text
 from database.db import get_db
 from models.user_model import User
 import base64 # used for image
+import os
+
+DB_SCHEMA = os.getenv('DB_SCHEMA', 'lyaan760')
 
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")
@@ -28,6 +31,7 @@ def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
     xrayList = []
     if user_session and 'user_id' in user_session:
         sql = text("""
+            SET search_path TO :schema ;
             SELECT u.upload_id,
                    u.upload_name,
                    u.upload_date,
@@ -45,7 +49,7 @@ def get_xray_list(request: Request , db: Session = Depends(get_db)) -> list:
 
         try:
             #Executes the query above and returns all results from the upload table.
-            results = db.execute(sql, {"doctor_id": user_session['user_id']})
+            results = db.execute(sql, {'schema':f'{DB_SCHEMA}' ,"doctor_id": user_session['user_id']})
             xrayList = results.fetchall()
             return xrayList
         except Exception as e:
@@ -96,6 +100,7 @@ def check_xray_permission(xray_id:int , user_id:int, doctor:bool ,db: Session) -
     if doctor:
         try:
             sql = text("""
+                SET search_path TO :schema ;
                 SELECT EXISTS (
                     SELECT 1
                     FROM upload u
@@ -105,7 +110,7 @@ def check_xray_permission(xray_id:int , user_id:int, doctor:bool ,db: Session) -
                     AND d_owner.healthcare_provider = d_checker.healthcare_provider
                 ) AS same_provider;
             """)
-            results = db.execute(sql, {"doctor_id": user_id, "xray_id": xray_id})
+            results = db.execute(sql, {'schema':f'{DB_SCHEMA}' ,"doctor_id": user_id, "xray_id": xray_id})
             permission = results.fetchone()[0]
             #Permission granted return early
             if permission:
@@ -125,7 +130,7 @@ def check_xray_permission(xray_id:int , user_id:int, doctor:bool ,db: Session) -
             ) AS is_owner;
         """)
 
-        results = db.execute(sql, {"user_id": user_id, "xray_id": xray_id})
+        results = db.execute(sql, {'schema':f'{DB_SCHEMA}' ,"user_id": user_id, "xray_id": xray_id})
         permission = results.fetchone()[0]
 
 
@@ -140,6 +145,7 @@ def fetch_xray_byID(xray_id:int, db:Session) -> list:
     if xray_id:
         try:
             sql = text("""
+                SET search_path TO :schema ;
                 SELECT u.* ,
                     us.first_name,
                     us.last_name
@@ -147,15 +153,16 @@ def fetch_xray_byID(xray_id:int, db:Session) -> list:
                 JOIN users us ON us.user_id = u.upload_owner
                 WHERE u.upload_id = :xray_id ;
             """)
-            results = db.execute(sql, {"xray_id": xray_id})
+            results = db.execute(sql, {'schema':f'{DB_SCHEMA}' ,"xray_id": xray_id})
             upload_list = results.fetchone()
 
             sql = text("""
+                SET search_path TO :schema ;
                 SELECT *
                 FROM xray_image
                 WHERE upload_id = :xray_id ;
             """)
-            results = db.execute(sql, {"xray_id": xray_id})
+            results = db.execute(sql, {'schema':f'{DB_SCHEMA}' ,"xray_id": xray_id})
             xray_image_list = results.fetchall()
 
             return upload_list, xray_image_list

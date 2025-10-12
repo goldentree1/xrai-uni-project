@@ -9,7 +9,7 @@ class Upload(Base):
     __table_args__ = {"schema": SCHEMA}
 
     upload_id = Column(Integer, primary_key=True)
-    upload_name = Column(String(50), nullable=False)
+    upload_name = Column(String(300), nullable=False)
     upload_notes = Column(Text)
     upload_owner = Column(Integer, ForeignKey(f"{SCHEMA}.users.user_id"))
     upload_date = Column(Date)

@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Reset Password</title>
+{% extends 'base-no-nav.html' %}
+
+{% block head %}
+  <title>Reset Password - XRAI</title>
+  <link rel="stylesheet" href="/static/css/Signup.Module.css" />
+{% endblock %}
+
+{% block content %}
     <link rel="stylesheet" href="/static/css/Login.Module.css">
-</head>
-<body>
     <div class="form-container">
         <h2>Reset Your Password</h2>
         <form method="POST" action="/resetpass">
@@ -20,7 +21,4 @@
             <button type="submit">Reset Password</button>
         </form>
     </div>
-    <script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

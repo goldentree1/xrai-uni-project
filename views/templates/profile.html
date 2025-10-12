@@ -1,17 +1,11 @@
-<!DOCTYPE html>
-<html lang="en" class="">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Dashboard - X-RAI</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{{ url_for('static', path='css/profile.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body class="bg-gray-100 min-h-screen flex flex-col text-gray-900">
+{% block head %}
+<title>Profile - X-RAI</title>
+<link rel="stylesheet" href="{{ url_for('static', path='css/profile.css') }}">
+{% endblock %}
 
-    {% include "navbar.html" %}
-
+{% block content %}
     <section class="max-w-5xl mx-auto mt-12 p-6">
 
         <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">Profile Dashboard</h1>
@@ -21,7 +15,7 @@
             <!-- Personal Info Card -->
             <div class="bg-white shadow-lg rounded-xl p-6 flex flex-col items-center">
                 <div class="mb-4">
-                    <img src="{{ user.avatar_url if user.avatar_url else url_for('static', path='images/avatar-placeholder.png') }}"
+                    <img src="{{ user.avatar_url if user.avatar_url else url_for('static', path='images/avatar-placeholder.svg') }}"
                         alt="Avatar" class="w-24 h-24 rounded-full border-2 border-blue-600">
                 </div>
                 <h2 class="text-xl font-semibold text-gray-700">{{ user.first_name }} {{ user.last_name }}</h2>
@@ -62,10 +56,16 @@
                     </label>
                     </div>
                     {% if user.patient %}
-                    <button class="w-full bg-red-500 text-white hover:bg-red-600 px-4 py-3 rounded-lg shadow transition">
-                      Delete Account
-                    </button>
-                  {% endif %}
+                    <form method="post" action="/users/delete-account"
+                    onsubmit="return confirm('Are you sure you want to permanently delete your account? This cannot be undone.');">
+                <button type="submit"
+                        class="w-full bg-red-500 text-white hover:bg-red-600 px-4 py-3 rounded-lg shadow transition">
+                  Delete Account
+                </button>
+              </form>
+
+                    {% endif %}
+
 
         </div>
 
@@ -139,7 +139,9 @@
         </form>
 
     </section>
+{% endblock %}
 
+{%block extra_scripts%}
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const profileCard = document.querySelector('.grid .bg-white.shadow-lg.rounded-xl.p-6');
@@ -171,7 +173,4 @@
             });
         });
     </script>
-<script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

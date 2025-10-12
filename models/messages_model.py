@@ -1,9 +1,7 @@
 from sqlalchemy import Column, Integer, Text, ForeignKey, TIMESTAMP, func
-from sqlalchemy.orm import relationship
 from database.db import Base
 from pydantic import BaseModel
 from datetime import datetime
-from models import user_model
 import os
 
 SCHEMA = os.getenv("DB_SCHEMA")  # schema from .env

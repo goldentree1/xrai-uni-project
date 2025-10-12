@@ -18,10 +18,9 @@ from controllers import (
     treatment_feedback_controller,
     myreports_controller,
     messages_controller,
-    patients_controller
+    patients_controller,
+    user_controller
 )
-from routes.user_routes import router as user_router
-
 load_dotenv()
 
 app = FastAPI()
@@ -50,7 +49,7 @@ app.include_router(treatment_feedback_controller.router)
 app.include_router(myreports_controller.router)
 app.include_router(messages_controller.router)
 app.include_router(patients_controller.router)
-app.include_router(user_router)
+app.include_router(user_controller.router)
 
 templates = Jinja2Templates(directory="views/templates")
 

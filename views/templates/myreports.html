@@ -1,15 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Reports - X-RAI</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}" />
-</head>
-<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+{% extends "base.html" %}
 
-  {% include "navbar.html" %}
+{% block head %}
+<title>My Reports - X-RAI</title>
+<link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}" />
+{% endblock %}
+
+{% block content %}
 
   <section class="container mx-auto py-12 px-4 flex-1">
     <h1 class="text-3xl font-bold mb-8">My Reports</h1>
@@ -111,7 +107,9 @@
     <p class="text-gray-600">You have no reports yet.</p>
     {% endif %}
   </section>
+{% endblock %}
 
+{% block extra_scripts %}
   <script>
   document.addEventListener("DOMContentLoaded", () => {
     // Delete upload
@@ -138,8 +136,4 @@
     });
   });
   </script>
-      <script src="{{ url_for('static', path='js/theme.js') }}"></script>
-
-
-</body>
-</html>
+{% endblock %}

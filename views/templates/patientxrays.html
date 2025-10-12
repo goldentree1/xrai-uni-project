@@ -1,20 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile Dashboard - X-RAI</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
+{% block head %}
+<title>Patient X-Ray - X-RAI</title>
+ <link rel="stylesheet" href="{{ url_for('static', path='css/patientpage.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', path='css/patientXray.css') }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
+{% endblock %}
 
-<body class="bg-gray-100 min-h-screen flex flex-col">
-
-  {% include "navbar.html" %}
-
+{% block content %}
   <div class="xray-main xray-xraypage">
     <!-- Image Related Stuff -->
     <div class="xray-image-block">
@@ -25,7 +18,8 @@
 
       <div class="xray-image-inner">
         {% if xrayList and xrayList|length > 0 %}
-         <img id="xray-display" src="{{ xrayList[0].imageB64 }}" alt="xray image">
+         <div id="xrai-img-container" class="flex justify-center mx-auto max-w-2xl relative">
+         </div>
         {% endif %}
       </div>
 
@@ -88,22 +82,59 @@
 
         <!-- Save / cancel -->
         <div class="save-block">
-          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-primary">Save</button>
           <a href="/patients" class="btn btn-secondary">Back</a>
         </div>
       </form>
     </div>
   </div>
+{% endblock %}
 
+{% block extra_scripts %}
+<script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 <script>
+
+  function normalizeXraiJson(rawJson) {
+    const json = JSON.parse(JSON.stringify(rawJson));
+    json.forEach(result => {
+        let preds = result.prediction;
+        if (Array.isArray(preds) && preds.length === 1 && typeof preds[0] === 'string') {
+            try { preds = JSON.parse(preds[0]); } 
+            catch(e){ console.error(e); preds = []; }
+        }
+        console.log(preds)
+        preds = JSON.parse(preds).map(p => typeof p === 'string' ? JSON.parse(p) : p);
+        result.prediction = preds;
+    });
+    return json;
+  }
+
   // Image cycling functionality
   let currentImageIndex = 0;
   const xrayList = {{ xrayList | tojson }};
 
+  console.log(xrayList)
+  const xraiImgData = normalizeXraiJson(xrayList)
+  console.log(xraiImgData)
+
+  const xraiImgContainer = document.querySelector("#xrai-img-container");
+  xraiImg(
+    xraiImgContainer,
+    xraiImgData[currentImageIndex],
+    xraiImgData[currentImageIndex].imageB64
+  );
+
   function updateDisplay() {
     if (xrayList && xrayList.length > 0) {
       const currentXray = xrayList[currentImageIndex];
-      document.getElementById('xray-display').src = currentXray.imageB64;
+      xraiImgContainer.innerHTML = "";
+      xraiImg(
+        xraiImgContainer,
+        xraiImgData[currentImageIndex],
+        xraiImgData[currentImageIndex].imageB64,{
+          hoverBoxCb:()=>{}
+        }
+      );
       document.getElementById('image-notes').value = currentXray.notes || '';
       document.getElementById('image-id').textContent = currentXray.id;
       document.getElementById('image-date').textContent = currentXray.date;
@@ -144,7 +175,4 @@
     }
   }
 </script>
-
-</body>
-
-</html>
+{% endblock %}

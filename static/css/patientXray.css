@@ -252,3 +252,105 @@
 
 
 
+
+/* DARK MODE */
+html.dark {
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+html.dark body{
+  background-color: #111827;
+
+}
+
+
+html.dark .xray-image-block {
+  background: #1f2937;
+  border: 1px solid #374151;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+html.dark .xray-image-inner img {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59,130,246,0.25);
+}
+
+html.dark .xray-info-block {
+  background: transparent;
+}
+
+html.dark .section-title {
+  color: #f9fafb;
+}
+
+html.dark .notes-input {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: #e5e7eb;
+}
+
+html.dark .notes-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+}
+
+html.dark .btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #f9fafb;
+}
+
+html.dark .btn-primary:hover {
+  background: #1d4ed8;
+}
+
+html.dark .btn-secondary {
+  background: transparent;
+  color: #d1d5db;
+  border: 1px solid #2563eb;
+}
+
+html.dark .btn-secondary:hover {
+  background: #1f2937;
+}
+
+html.dark .image-footer {
+  backdrop-filter: blur(6px);
+}
+
+html.dark .footer-item {
+  color: #9ca3af;
+}
+
+html.dark .footer-item strong {
+  color: #f9fafb;
+}
+
+html.dark .prediction-content {
+  background: #1f2937;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+}
+
+html.dark .raw-prediction {
+  background: #111827;
+  border: 1px solid #374151;
+  color: #d1d5db;
+}
+
+html.dark .prediction-header {
+  border-bottom: 1px solid #374151;
+}
+
+html.dark .prediction-header h3 {
+  color: #f9fafb;
+}
+
+html.dark .close-btn {
+  color: #9ca3af;
+}
+
+html.dark .close-btn:hover {
+  color: #f9fafb;
+}

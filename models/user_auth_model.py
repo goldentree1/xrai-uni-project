@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime
 from sqlalchemy.sql import func
 from database.db import Base
+from sqlalchemy.orm import relationship
 import os
 
 class UserAuth(Base):
@@ -16,3 +17,4 @@ class UserAuth(Base):
     created = Column(DateTime(timezone=True), server_default=func.now())
     last_login = Column(DateTime(timezone=True))
     failed_logins = Column(Integer, default=0)
+    user = relationship("User", back_populates="auth")
