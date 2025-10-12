@@ -36,7 +36,7 @@
   max-height: 80vh;
   object-fit: contain;
   display: block;
-  border: .1rem solid #2563eb;
+  border: .1rem solid #2564eb80;
   box-shadow: 0 4px 12px rgba(37,99,235,0.12);
 }
 
@@ -127,10 +127,12 @@
 }
 
 /* secondary (link-like cancel) */
-.btn-secondary {
-  background: transparent;
+
+.save-block .btn-secondary{
+  margin-right: .5rem;
+  border: 1px solid #2564eb80;
+  background: #f3f4f6;
   color: #374151;
-  border: 1px solid #2563eb;
 }
 
 .btn-secondary:hover {
@@ -171,8 +173,10 @@
 }
 
 .footer-item .btn-secondary {
-  margin-right:  .5rem;
-  border: #ffffff;
+  margin-right: .5rem;
+  border: 1px solid #2564eb80;
+  background: #f3f4f6;
+  color: #374151;
 }
 
 /* Prediction overlay */

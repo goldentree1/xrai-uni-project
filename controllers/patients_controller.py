@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Request, Depends
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from sqlalchemy import text
@@ -236,8 +236,56 @@ def patients_page(request: Request, xray_unformmated = Depends(get_xray_list)):
         }
     )
 
+@router.post('/patients/{xrayId}/update', response_class=HTMLResponse)
+async def update_notes(xrayId, request: Request, db:Session = Depends(get_db)):
+    # check session and permission
+    user_session = request.session.get('user')
+    if not user_session or 'user_id' not in user_session:
+        return HTMLResponse('Not logged in', status_code=401)
 
+    permission = check_xray_permission(int(xrayId), user_session['user_id'], user_session.get('role') == 'doctor', db)
+    if not permission:
+        return HTMLResponse('Forbidden', status_code=403)
 
+    form = await request.form()
+    # read fields
+    upload_notes = form.get('upload_notes')
+    image_notes = form.get('image_notes')
+    xray_id = form.get('xray_id')
+
+    try:
+        # update upload notes (upload_id is xrayId)
+        if upload_notes is not None:
+            sql = text("""
+                SET search_path TO :schema ;
+                UPDATE upload
+                SET upload_notes = :notes
+                WHERE upload_id = :upload_id;
+            """)
+            db.execute(sql, {'schema': f'{DB_SCHEMA}', 'notes': upload_notes, 'upload_id': int(xrayId)})
+
+        # update xray image notes if provided
+        if xray_id:
+            try:
+                xi = int(xray_id)
+                sql2 = text("""
+                    SET search_path TO :schema ;
+                    UPDATE xray_image
+                    SET notes = :notes
+                    WHERE xray_id = :xray_id;
+                """)
+                db.execute(sql2, {'schema': f'{DB_SCHEMA}', 'notes': image_notes, 'xray_id': xi})
+            except ValueError:
+                pass
+
+        db.commit()
+    except Exception as e:
+        print(f"Failed to update notes: {e}")
+        # on error, return to page with a 500 or a message
+        return HTMLResponse('Failed to update notes', status_code=500)
+
+    # redirect back to the xray page (Post/Redirect/Get)
+    return RedirectResponse(url=f"/patients/{xrayId}", status_code=303)
 
 @router.get("/patients/{xrayId}", response_class=HTMLResponse)
 def patients_xray_page(xrayId, request: Request, db:Session = Depends(get_db)):
