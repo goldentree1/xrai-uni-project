@@ -19,7 +19,8 @@ from controllers import (
     myreports_controller,
     messages_controller,
     patients_controller,
-    user_controller
+    user_controller,
+    user_guide_controller
 )
 load_dotenv()
 
@@ -50,6 +51,7 @@ app.include_router(myreports_controller.router)
 app.include_router(messages_controller.router)
 app.include_router(patients_controller.router)
 app.include_router(user_controller.router)
+app.include_router(user_guide_controller.router)
 
 templates = Jinja2Templates(directory="views/templates")
 
