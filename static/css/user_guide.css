@@ -1,6 +1,4 @@
-/* ------------------------------
-   User Guide Styles (Scoped)
------------------------------- */
+
 .user-guide {
     font-family: "Segoe UI", Arial, sans-serif;
     color: #222;
@@ -121,4 +119,66 @@
     .user-guide main {
         padding: 0 1rem 2rem;
     }
+}
+
+html.dark body {
+  background: #111827 !important;
+  color: #f9fafb !important;
+}
+
+/* Dark mode */
+html.dark .user-guide {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+/* Header */
+html.dark .user-guide header {
+    background-color: #1f2937 !important;
+    color: #f9fafb !important;
+    box-shadow: 0 2px 6px rgba(255,255,255,0.1) !important;
+}
+
+/* Section cards */
+html.dark .user-guide section {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+    box-shadow: 0 2px 6px rgba(255,255,255,0.05) !important;
+}
+
+/* Headings */
+html.dark .user-guide h2 {
+    color: #60a5fa !important;
+    border-bottom-color: #3b82f6 !important;
+}
+
+html.dark .user-guide h3 {
+    color: #93c5fd !important;
+}
+
+/* Links */
+html.dark .user-guide a {
+    color: #60a5fa !important;
+}
+
+html.dark .user-guide a:hover {
+    text-decoration: underline;
+    color: #93c5fd !important;
+}
+
+/* FAQ items */
+html.dark .user-guide .faq-item {
+    background-color: #374151 !important;
+    border-left-color: #3b82f6 !important;
+}
+
+html.dark .user-guide .faq-item h3 {
+    color: #93c5fd !important;
+}
+
+/* Footer */
+html.dark .user-guide footer {
+    background-color: #1f2937 !important;
+    color: #f9fafb !important;
+    border-top-color: #3b82f6 !important;
 }
