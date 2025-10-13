@@ -6,6 +6,12 @@ from utils.auth import get_current_user
 from models.upload_model import Upload, UploadAccess, XrayImage
 from models.user_model import User
 import base64
+from datetime import datetime, date
+
+def date_tostring(value):
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+    return value
 
 router = APIRouter()
 templates = Jinja2Templates(directory="views/templates")
@@ -48,7 +54,7 @@ def my_reports_page(
                 "upload_id": row.upload_id,
                 "upload_name": row.upload_name,
                 "upload_notes": row.upload_notes,
-                "upload_date": row.upload_date,
+                "upload_date": date_tostring(row.upload_date),
                 "images": []
             }
 
