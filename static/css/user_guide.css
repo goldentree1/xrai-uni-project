@@ -1,0 +1,124 @@
+/* ------------------------------
+   User Guide Styles (Scoped)
+------------------------------ */
+.user-guide {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #222;
+    background-color: #f7faff;
+    line-height: 1.6;
+}
+
+/* Header */
+.user-guide header {
+    background-color: #1e3a8a;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.user-guide header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.user-guide header p {
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* Main sections */
+.user-guide main {
+    max-width: 825px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.user-guide section {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+}
+
+.user-guide h2 {
+    color: #1e40af;
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Lists */
+.user-guide ol,
+.user-guide ul {
+    margin-left: 1.5rem;
+    padding-left: 0.5rem;
+}
+
+.user-guide li {
+    margin-bottom: 0.4rem;
+}
+
+/* Links */
+.user-guide a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.user-guide a:hover {
+    text-decoration: underline;
+}
+
+/* FAQ */
+.user-guide .faq-item {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #f1f0f0;
+    border-left: 4px solid #3b82f6;
+    border-radius: 6px;
+}
+
+.user-guide .faq-item h3 {
+    color: #1e3a8a;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.user-guide .faq-item p {
+    margin: 0;
+}
+
+/* Footer */
+.user-guide footer {
+    background-color: #1e3a8a;
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+    border-top: 3px solid #3b82f6;
+    margin-top: 2rem;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .user-guide header h1 {
+        font-size: 1.7rem;
+    }
+
+    .user-guide section {
+        padding: 1.25rem;
+    }
+
+    .user-guide h2 {
+        font-size: 1.3rem;
+    }
+
+    .user-guide main {
+        padding: 0 1rem 2rem;
+    }
+}
