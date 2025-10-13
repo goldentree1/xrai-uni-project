@@ -107,57 +107,53 @@ html.dark .form-container button:hover {
     background-color: #1e40af !important;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-.animate-fadeIn {
-    animation: fadeIn 0.3s ease-out forwards;
-}
-
+/* Popup Overlay */
 .popup-overlay {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 50;
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    z-index: 50 !important;
 }
 
+/* Popup Box */
 .popup-box {
-    background-color: white;
-    border-radius: 1rem;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    padding: 2rem;
-    max-width: 24rem;
-    width: 100%;
-    text-align: center;
-    animation: fadeIn 0.3s ease-out forwards;
+    background-color: white !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    padding: 2rem !important;
+    max-width: 24rem !important;
+    width: 100% !important;
+    text-align: center !important;
+    animation: fadeIn 0.3s ease-out forwards !important;
 }
 
+/* Popup Titles and Text */
+.popup-box h2 {
+    color: #16a34a !important; /* green */
+}
 
+.popup-box p {
+    color: #374151 !important; /* dark gray */
+}
+
+/* DARK MODE OVERRIDES */
 html.dark .popup-overlay {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.6) !important;
 }
 
 html.dark .popup-box {
     background-color: #1f2937 !important; 
-    color: #f9fafb !important; 
+    color: #f9fafb !important;
     box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1) !important;
 }
 
 html.dark .popup-box h2 {
-    color: #4ade80 !important; 
+    color: #4ade80 !important; /* lime green */
 }
 
 html.dark .popup-box p {
-    color: #d1d5db !important; 
+    color: #d1d5db !important; /* light gray */
 }
