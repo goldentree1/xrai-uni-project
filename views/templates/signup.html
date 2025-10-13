@@ -138,17 +138,21 @@
         const user = await response.json()
     
         // ✅ Popup success message
-        const popup = document.createElement('div')
-        popup.innerHTML = `
-                            <div class="popup-overlay">
-                                <div class="popup-box">
-                                    <h2 class="text-2xl font-semibold text-green-600 mb-3">Signup Successful!</h2>
-                                    <p class="text-gray-700">Welcome aboard, <strong>${data.username}</strong></p>
-                                    <p class="mt-4 text-gray-500 text-sm">Redirecting in <span id="redirect-count">3</span> seconds...</p>
-                                </div>
+        const popup = document.createElement("div");
+                popup.innerHTML = `
+                    <div class="custom-popup">
+                        <div class="popup-overlay fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                            <div class="popup-box bg-white rounded-lg p-6 shadow-lg max-w-sm w-full text-center">
+                                <h2 class="popup-title text-2xl font-semibold text-green-600 mb-3">Login Successful!</h2>
+                                <p class="popup-message text-gray-700">Welcome back, <strong>${data.username}</strong></p>
+                                <p class="popup-redirect mt-4 text-gray-500 text-sm">
+                                    Redirecting in <span id="redirect-count">3</span> seconds...
+                                </p>
                             </div>
-                        `
-        document.body.appendChild(popup)
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(popup);
     
         // ✅ Countdown and redirect
         let seconds = 3
