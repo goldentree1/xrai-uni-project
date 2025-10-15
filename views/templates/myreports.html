@@ -1,133 +1,156 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
 {% block head %}
-<title>My Reports - X-RAI</title>
-<link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}" />
-<script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
+  <title>My Reports - X-RAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}" />
+  <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 {% endblock %}
 
 {% block content %}
-
   <section class="container mx-auto py-12 px-4 flex-1">
     <h1 class="text-3xl font-bold mb-8">My Reports</h1>
 
     {% if reports %}
-    <div id="reportsContainer" class="space-y-10">
-      {% for report in reports %}
-      <div class="bg-white shadow-lg rounded-xl p-6 report-block" data-upload-id="{{ report.upload_id }}">
-        <h2 class="text-2xl font-semibold mb-2">{{ report.upload_name }}</h2>
-        <p class="text-sm text-gray-500 mb-4">Uploaded on {{ report.upload_date }}</p>
+      <div id="reportsContainer" class="space-y-10">
+        {% for report in reports %}
+          <div class="bg-white shadow-lg rounded-xl p-6 report-block" data-upload-id="{{ report.upload_id }}">
+            <h2 class="text-2xl font-semibold mb-2">{{ report.upload_name }}</h2>
+            <p class="text-sm text-gray-500 mb-4">Uploaded on {{ report.upload_date }}</p>
 
-        {% if report.upload_notes %}
-        <p class="mb-4 text-gray-700 italic">“{{ report.upload_notes }}”</p>
-        {% endif %}
+            {% if report.upload_notes %}
+              <p class="mb-4 text-gray-700 italic">“{{ report.upload_notes }}”</p>
+            {% endif %}
 
-        {% if report.images %}
-        <div class="grid md:grid-cols-2 gap-6">
-          {% for img in report.images %}
-          <div class="border rounded-lg shadow p-4 flex flex-col">
-            
-            <div id="xrai-img-{{ img.xray_id }}" class="xrai-img-div flex relative justify-center rounded-lg mb-3 mx-auto "></div>
+            {% if report.images %}
+              <div class="grid md:grid-cols-2 gap-6">
+                {% for img in report.images %}
+                  <div class="border rounded-lg shadow p-4 flex flex-col">
+                    <div id="xrai-img-{{ img.xray_id }}" class="xrai-img-div flex relative justify-center rounded-lg mb-3 mx-auto"></div>
 
-            <!-- Image Info -->
-            <div class="flex-1">
-              <h3 class="text-lg font-semibold mb-1">X-ray #{{ img.xray_id }}</h3>
+                    <!-- Image Info -->
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold mb-1">X-ray #{{ img.xray_id }}</h3>
 
-              {% if img.bone_name %}
-              <p class="text-sm text-gray-600 mb-1">Bone: {{ img.bone_name }}</p>
-              {% endif %}
+                      {% if img.bone_name %}
+                        <p class="text-sm text-gray-600 mb-1">Bone: {{ img.bone_name }}</p>
+                      {% endif %}
 
-              <p class="text-sm text-gray-600 mb-1">
-                Fracture:
-                {% if img.predictions and img.predictions != "[]" and img.predictions != '["[]"]' %}
-                  <span class="text-red-600 font-semibold">Yes</span>
-                {% else %}
-                  <span class="text-green-600 font-semibold">No</span>
-                {% endif %}
-              </p>
+                      <p class="text-sm text-gray-600 mb-1">
+                        Fracture:{% if img.predictions and img.predictions != '[]' and img.predictions != '["[]"]' %}
+                          <span class="text-red-600 font-semibold">Yes</span>
+                        {% else %}
+                          <span class="text-green-600 font-semibold">No</span>
+                        {% endif %}
+                      </p>
 
-              {% if img.notes %}
-              <p class="text-sm italic mt-2">Doctor notes: {{ img.notes }}</p>
-              {% endif %}
+                      {% if img.notes %}
+                        <p class="text-sm italic mt-2">Doctor notes: {{ img.notes }}</p>
+                      {% endif %}
 
-              <!-- YOLO Predictions -->
-              <div class="mt-2 text-gray-700">
-                <strong>Predictions:</strong>
-                <div id="predictions-{{ img.xray_id }}"></div>
-                <script>
-                  (function() {
-                    const container = document.getElementById("predictions-{{ img.xray_id }}");
-                    let raw = `{{ img.predictions | safe }}`;
-                    console.log("RAWWW", raw)
-                    let preds = [];
-                    let currThingy = "predictions-{{ img.xray_id }}"
-
-                    try {
-                      // Remove outer [" ... "] wrapper if present
-                      if (raw.startsWith('["') && raw.endsWith('"]')) {
-                        raw = raw.slice(2, -2).replace(/\\"/g, '"'); // unescape inner quotes
-                      }
-
-                      // Parse the cleaned JSON string
-                      preds = JSON.parse(raw);
-                      console.log("P!!",preds);
-
-                      // bounding box
-                      const imgDiv = document.getElementById("xrai-img-{{ img.xray_id }}");
-                      const imgSrc = "data:image/png;base64,{{ img.image_base64 }}";
-
-                      if (imgDiv) {
-                        const xraiData = {
-                          file: "xray_{{ img.xray_id }}.png",
-                          results: [{ speed: null, predictions: preds }]
-                        };
-                        xraiImg(imgDiv, xraiData, imgSrc,{
-                          hoverBoxCb: (idx) => {
-                              if(idx < 0 ) return;
-                              const hoverThis = `#pred-info-${container.id}-${idx}`
-                              console.log(hoverThis);
-                              const item = document.querySelector(hoverThis);
-                              console.log(!!item)
-                          }
-                        });
-                      }
-
-                      // Render each prediction
-                      preds.forEach((p,idx) => {
-                        const div = document.createElement("div");
-                        div.id = `pred-info-${container.id}-${idx}`
-                        div.className = "border p-2 mb-1 rounded bg-gray-50";
-                        div.innerHTML = `<strong>${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
-                                         Box: x1:${p.box.x1.toFixed(1)}, y1:${p.box.y1.toFixed(1)}, x2:${p.box.x2.toFixed(1)}, y2:${p.box.y2.toFixed(1)}`;
-                        container.appendChild(div);
-                      });
-
-                    } catch(e) {
-                      // Fallback: show raw string
-                      const pre = document.createElement("pre");
-                      pre.className = "border p-2 rounded bg-gray-50 text-sm overflow-x-auto";
-                      pre.textContent = raw;
-                      container.appendChild(pre);
-                      console.error("Failed to parse predictions for xray {{ img.xray_id }}", e);
-                    }
-                  })();
-                </script>
+                      <!-- YOLO Predictions -->
+                      <div class="mt-2 text-gray-700">
+                        <strong>Predictions:</strong>
+                        <div id="predictions-{{ img.xray_id }}"></div>
+                        <script>
+                          ;(function () {
+                            const container = document.getElementById('predictions-{{ img.xray_id }}')
+                            let raw = `{{ img.predictions | safe }}`
+                            console.log('RAWWW', raw)
+                            let preds = []
+                          
+                            try {
+                              // Remove outer [" ... "] wrapper if present
+                              if (raw.startsWith('["') && raw.endsWith('"]')) {
+                                raw = raw.slice(2, -2).replace(/\\"/g, '"') // unescape inner quotes
+                              }
+                          
+                              // Parse the cleaned JSON string
+                              preds = JSON.parse(raw)
+                              console.log('P!!', preds)
+                          
+                              // bounding box
+                              const imgDiv = document.getElementById('xrai-img-{{ img.xray_id }}')
+                              const imgSrc = 'data:image/png;base64,{{ img.image_base64 }}'
+                          
+                              let boundingBoxes = null
+                              if (imgDiv) {
+                                const xraiData = {
+                                  file: 'xray_{{ img.xray_id }}.png',
+                                  results: [{ speed: null, predictions: preds }]
+                                }
+                                boundingBoxes = xraiImg(imgDiv, xraiData, imgSrc, {
+                                  hoverBoxCb: (idx) => {
+                                    const others = document.querySelectorAll('.pred-info-item')
+                                    for (const o of others) {
+                                      o.classList.remove('text-green-500')
+                                    }
+                                    if (idx < 0) return
+                                    const hoverThis = `#pred-info-${container.id}-${idx}`
+                                    console.log(hoverThis)
+                                    const item = document.querySelector(hoverThis)
+                                    console.log(!!item)
+                                    item.classList.add('text-green-500')
+                                    console.log('OTHERSLEN', others.length)
+                                  }
+                                })
+                              }
+                          
+                              // Render each prediction
+                              preds.forEach((p, idx) => {
+                                const div = document.createElement('div')
+                                div.id = `pred-info-${container.id}-${idx}`
+                                div.className = 'pred-info-item border p-2 mb-1 rounded bg-gray-50 cursor-pointer'
+                                div.innerHTML = `<strong>${p.name}</strong> - Confidence: ${(p.confidence * 100).toFixed(1)}%<br>
+                                                                                                                       Box: x1:${p.box.x1.toFixed(1)}, y1:${p.box.y1.toFixed(1)}, x2:${p.box.x2.toFixed(1)}, y2:${p.box.y2.toFixed(1)}`
+                                container.appendChild(div)
+                              })
+                          
+                              // reverse highlight
+                              preds.forEach((_, idx) => {
+                                const infoEl = document.querySelector(`#pred-info-${container.id}-${idx}`)
+                                if (!infoEl || !boundingBoxes) return
+                          
+                                infoEl.addEventListener('mouseenter', () => {
+                                  if (boundingBoxes.highlightBox) {
+                                    boundingBoxes.highlightBox(idx)
+                                  }
+                                  infoEl.classList.add('text-green-500');
+                                })
+                          
+                                infoEl.addEventListener('mouseleave', () => {
+                                  if (boundingBoxes.highlightBox) {
+                                    boundingBoxes.highlightBox(-1)
+                                  }
+                                  // remove green highlight from all
+                                  const others = document.querySelectorAll('.pred-info-item')
+                                  others.forEach((el) => el.classList.remove('text-green-500'))
+                                })
+                              })
+                            } catch (e) {
+                              // Fallback: show raw string
+                              const pre = document.createElement('pre')
+                              pre.className = 'border p-2 rounded bg-gray-50 text-sm overflow-x-auto'
+                              pre.textContent = raw
+                              container.appendChild(pre)
+                              console.error('Failed to parse predictions for xray {{ img.xray_id }}', e)
+                            }
+                          })()
+                        </script>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
               </div>
+            {% else %}
+              <p class="text-gray-500">No images uploaded yet for this report.</p>
+            {% endif %}
 
-            </div>
+            <button class="deleteUpload mt-4 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Delete Upload</button>
           </div>
-          {% endfor %}
-        </div>
-        {% else %}
-        <p class="text-gray-500">No images uploaded yet for this report.</p>
-        {% endif %}
-
-        <button class="deleteUpload mt-4 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Delete Upload</button>
+        {% endfor %}
       </div>
-      {% endfor %}
-    </div>
     {% else %}
-    <p class="text-gray-600">You have no reports yet.</p>
+      <p class="text-gray-600">You have no reports yet.</p>
     {% endif %}
   </section>
 {% endblock %}
@@ -135,29 +158,29 @@
 {% block extra_scripts %}
   <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
   <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    // Delete upload
-    document.querySelectorAll(".deleteUpload").forEach(btn => {
-      btn.addEventListener("click", async e => {
-        const block = e.target.closest(".report-block");
-        const uploadId = block.getAttribute("data-upload-id");
-        if (!uploadId) return;
-
-        if (!confirm("Are you sure you want to delete this upload?")) return;
-
-        try {
-          const res = await fetch(`/delete-upload/${uploadId}`, { method: "DELETE" });
-          if (res.ok) block.remove();
-          else {
-            const data = await res.json();
-            alert(data.detail || "Failed to delete upload.");
+    document.addEventListener('DOMContentLoaded', () => {
+      // Delete upload
+      document.querySelectorAll('.deleteUpload').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          const block = e.target.closest('.report-block')
+          const uploadId = block.getAttribute('data-upload-id')
+          if (!uploadId) return
+    
+          if (!confirm('Are you sure you want to delete this upload?')) return
+    
+          try {
+            const res = await fetch(`/delete-upload/${uploadId}`, { method: 'DELETE' })
+            if (res.ok) block.remove()
+            else {
+              const data = await res.json()
+              alert(data.detail || 'Failed to delete upload.')
+            }
+          } catch (err) {
+            console.error(err)
+            alert('Error deleting upload.')
           }
-        } catch(err) {
-          console.error(err);
-          alert("Error deleting upload.");
-        }
-      });
-    });
-  });
+        })
+      })
+    })
   </script>
 {% endblock %}
