@@ -39,7 +39,7 @@
 
               <p class="text-sm text-gray-600 mb-1">
                 Fracture:
-                {% if img.fracture %}
+                {% if img.predictions and img.predictions != "[]" and img.predictions != '["[]"]' %}
                   <span class="text-red-600 font-semibold">Yes</span>
                 {% else %}
                   <span class="text-green-600 font-semibold">No</span>
@@ -58,7 +58,9 @@
                   (function() {
                     const container = document.getElementById("predictions-{{ img.xray_id }}");
                     let raw = `{{ img.predictions | safe }}`;
+                    console.log("RAWWW", raw)
                     let preds = [];
+                    let currThingy = "predictions-{{ img.xray_id }}"
 
                     try {
                       // Remove outer [" ... "] wrapper if present
@@ -68,6 +70,7 @@
 
                       // Parse the cleaned JSON string
                       preds = JSON.parse(raw);
+                      console.log("P!!",preds);
 
                       // bounding box
                       const imgDiv = document.getElementById("xrai-img-{{ img.xray_id }}");
@@ -78,12 +81,21 @@
                           file: "xray_{{ img.xray_id }}.png",
                           results: [{ speed: null, predictions: preds }]
                         };
-                        xraiImg(imgDiv, xraiData, imgSrc);
+                        xraiImg(imgDiv, xraiData, imgSrc,{
+                          hoverBoxCb: (idx) => {
+                              if(idx < 0 ) return;
+                              const hoverThis = `#pred-info-${container.id}-${idx}`
+                              console.log(hoverThis);
+                              const item = document.querySelector(hoverThis);
+                              console.log(!!item)
+                          }
+                        });
                       }
 
                       // Render each prediction
-                      preds.forEach(p => {
+                      preds.forEach((p,idx) => {
                         const div = document.createElement("div");
+                        div.id = `pred-info-${container.id}-${idx}`
                         div.className = "border p-2 mb-1 rounded bg-gray-50";
                         div.innerHTML = `<strong>${p.name}</strong> - Confidence: ${(p.confidence*100).toFixed(1)}%<br>
                                          Box: x1:${p.box.x1.toFixed(1)}, y1:${p.box.y1.toFixed(1)}, x2:${p.box.x2.toFixed(1)}, y2:${p.box.y2.toFixed(1)}`;
