@@ -7,9 +7,11 @@ COSC345-Software enginnering group 10 project repository
 
 ## Install / run locally
 
+Make sure Python (version >= 3.12) is installed. 
+Clone this project and enter the project directory.
+
 ### Setup:
 
-Make sure Python is installed first (version >= 3.12). 
 
 1. (optional) Setup Python Virtual Environment for project for managing dependencies:
 ```bash
@@ -23,7 +25,7 @@ bash setup.sh
 ```
 
 3. Set up an enviroment file with following contents:
-```
+```bash
 DB_CONNECTION=replace with database
 DB_HOST=replace with database url
 DB_PORT=replace with database port
@@ -32,11 +34,19 @@ DB_USERNAME=replace with your user name
 DB_PASSWORD=replace with your password
 DB_SCHEMA=replace with the schema
 SECRET_KEY=replace with a secret key (32-bit randomly generated string)
+# get gemini key here: https://aistudio.google.com/app/api-keys
 GEMINI_API_KEY=replace with google gemini api key (for ai chatbot only)
-SENDGRID_API_KEY=replace with sendgrid api key (for xrai password recovery only)
+# ONLY needed for xrai.me password recovery (will be hard to replicate locally as a valid domain must be setup in Sendgrid with DNS - but should work fine on deployed website)
+SENDGRID_API_KEY=replace with sendgrid api key
 ```
 
 Put this in '.env' file in the root of project.
+
+Or alternatively:
+```bash
+cp .env.example .env
+# then fill out .env
+```
 
 ### How to run:
 Start the server:
@@ -55,7 +65,7 @@ Otago's firewall blocks our [deployed website](https://xrai.me)!
 This means you will need to test the deployment **outside** of Otago's network (and use Gmail address if testing out password recovery feature, which sends an email from our domain).
 
 The scripts used on the deployed server are in [_gcp_scripts](./_gcp_scripts/) if you are interested. 
-Wireguard VPN was setup for Otago Postgres access, service files keep the app running, and we have the domain [xrai.me](https://xrai.me/) pointing to the VM's IP address with SSL fully-configured (with HTTP redirects).
+Wireguard VPN was setup for Otago Postgres access, service files keep the app running, and we have the domain [xrai.me](https://xrai.me/) pointing to the VM's IP address with SSL fully-configured with Nginx (with HTTP redirects).
 
 This SSH command was used to update the deployment:
 ```bash
@@ -68,7 +78,7 @@ ssh -i "$SSH_KEY" gitlabci@35.189.26.151 \
 ## Technical Documentation
 
 ### Overview
-XRAI is a web-based Python application that allows patients and doctors to upload X-ray images, have them analyzed by AI to detect issues such as fractures, and receive LLM-generated feedback on the injuries.
+XRAI is a web-based Python application that allows patients and doctors to upload X-ray images, have them analyzed by AI to detect issues such as fractures, and receive LLM-generated feedback on the injuries. There is an emphasis on communication - with doctors and patients able to message one another and save notes.
 
 ### Project Structure
 ```text
