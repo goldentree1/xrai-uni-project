@@ -3,6 +3,7 @@
 {% block head %}
 <title>My Reports - X-RAI</title>
 <link rel="stylesheet" href="{{ url_for('static', path='css/homepage.css') }}" />
+<script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -25,10 +26,8 @@
         <div class="grid md:grid-cols-2 gap-6">
           {% for img in report.images %}
           <div class="border rounded-lg shadow p-4 flex flex-col">
-            <!-- X-ray Image -->
-            <img src="data:image/png;base64,{{ img.image_base64 }}" 
-                 alt="X-ray {{ img.xray_id }}" 
-                 class="rounded-lg mb-3 max-h-80 object-contain" />
+            
+            <div id="xrai-img-{{ img.xray_id }}" class="xrai-img-div flex relative justify-center rounded-lg mb-3 mx-auto "></div>
 
             <!-- Image Info -->
             <div class="flex-1">
@@ -70,6 +69,18 @@
                       // Parse the cleaned JSON string
                       preds = JSON.parse(raw);
 
+                      // bounding box
+                      const imgDiv = document.getElementById("xrai-img-{{ img.xray_id }}");
+                      const imgSrc = "data:image/png;base64,{{ img.image_base64 }}";
+
+                      if (imgDiv) {
+                        const xraiData = {
+                          file: "xray_{{ img.xray_id }}.png",
+                          results: [{ speed: null, predictions: preds }]
+                        };
+                        xraiImg(imgDiv, xraiData, imgSrc);
+                      }
+
                       // Render each prediction
                       preds.forEach(p => {
                         const div = document.createElement("div");
@@ -110,6 +121,7 @@
 {% endblock %}
 
 {% block extra_scripts %}
+  <script src="{{ url_for('static', path='js/xrai-img.js') }}"></script>
   <script>
   document.addEventListener("DOMContentLoaded", () => {
     // Delete upload
