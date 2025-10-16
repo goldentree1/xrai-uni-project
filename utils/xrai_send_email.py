@@ -18,7 +18,7 @@ def xrai_recovery_email(key="thingy"):
         <p>A password reset was requested for the account associated with this email. If you did not request this, you can safely ignore this message.</p>
 
         <p style="text-align: center;">
-            <a href="https://xrai.me/resetpass?key={key}" 
+            <a href="https://xrai.me/resetpass?key={key}"
                style="display: inline-block; padding: 12px 24px; background-color: #007BFF; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">
                Reset Password
             </a>
@@ -38,10 +38,11 @@ def xrai_recovery_email(key="thingy"):
 
 def xrai_send_email(to_emails, subject, content):
     message = Mail(
-    from_email='no_reply@xrai.me',
-    to_emails=to_emails,
-    subject=subject,
-    html_content=content)
+        from_email='no_reply@xrai.me',
+        to_emails=to_emails,
+        subject=subject,
+        html_content=content
+    )
     try:
         apiKey = os.getenv('SENDGRID_API_KEY')
         if apiKey is None:
@@ -49,7 +50,7 @@ def xrai_send_email(to_emails, subject, content):
         sg = SendGridAPIClient(apiKey)
         # sg.set_sendgrid_data_residency("eu")
         # uncomment the above line if you are sending mail using a regional EU subuser
-        response = sg.send(message)
+        sg.send(message)
         # print(response.status_code)
         # print(response.body)
         # print(response.headers)
