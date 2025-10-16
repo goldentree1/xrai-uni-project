@@ -1,19 +1,13 @@
 import secrets
 from datetime import datetime, timedelta, timezone
-from fastapi import APIRouter, Request, Depends
-from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from database.db import get_db
 from models.user_model import User
 from utils.xrai_send_email import xrai_send_email, xrai_recovery_email
-from fastapi import APIRouter, Form, HTTPException, Depends, Request,status
-from sqlalchemy.orm import Session
-from models.user_model import User
+from fastapi import APIRouter, Form, HTTPException, Depends, Request, status
 from models.user_auth_model import UserAuth
-from database.db import get_db
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-from fastapi.templating import Jinja2Templates
 import bcrypt
 
 router = APIRouter()
@@ -47,7 +41,8 @@ def profile_changepass_page(req: Request, user: User = Depends(get_current_user_
         "changepass.html",
         {"request": req, "user": user}
     )
-    
+
+
 # account recovery (lost password) stuff:
 account_recovery_map = {}
 
@@ -57,7 +52,7 @@ def account_recovery_page(req: Request):
         "account-recovery.html",
         {"request": req}
     )
-    
+
 @router.post("/account-recovery", response_class=HTMLResponse)
 async def account_recovery_endpoint(req: Request):
     data = await req.json()  # <-- parse JSON body
@@ -71,25 +66,25 @@ async def account_recovery_endpoint(req: Request):
     print(account_recovery_map)
     if success:
         return JSONResponse(
-            {"detail": "Password recovery email sent", "success": success}, 
+            {"detail": "Password recovery email sent", "success": success},
             status_code=200
         )
     else:
         return JSONResponse(
-            {"detail": "Failed to send recovery email", "success": success}, 
+            {"detail": "Failed to send recovery email", "success": success},
             status_code=500
         )
- 
+
 # -------------------- RESET PASSWORD PAGE --------------------
 @router.get("/resetpass", response_class=HTMLResponse)
-async def resetpass_page(req:Request, key: str):
+async def resetpass_page(req: Request, key: str):
     info = account_recovery_map.get(key)
     if not info or info[1] < datetime.now(timezone.utc):
         raise HTTPException(status_code=400, detail="Invalid or expired reset key")
 
     return templates.TemplateResponse(
         "resetpass.html",
-        {"request":req, "key": key}
+        {"request": req, "key": key}
     )
 
 # -------------------- HANDLE RESET PASSWORD SUBMIT --------------------
